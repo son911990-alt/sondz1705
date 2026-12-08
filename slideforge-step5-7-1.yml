@@ -1,0 +1,315 @@
+name: SLIDEFORGE Step 5.7.1 Production CI
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_asset_url:
+        description: "Exact Step 5.7 Release asset URL (optional; falls back to repository variable)"
+        required: false
+        type: string
+  push:
+    branches:
+      - ci/step-5-7-production-quality
+
+permissions:
+  contents: read
+
+concurrency:
+  group: slideforge-step-5-7-1-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  production-verification:
+    name: Verify exact Step 5.7 source in clean Python 3.13
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      EXPECTED_SOURCE_SHA256: fa3691fee45d4e09b59291b1f66121d6f7b0f9036ea996e6db10fdb50f513eb4
+      SOURCE_ASSET_NAME: SLIDEFORGE_STEP5_7_SOURCE.zip
+      REPOSITORY: son911990-alt/sondz1705
+      CI_EVIDENCE: ${{ github.workspace }}/ci-evidence
+
+    steps:
+      - name: Create evidence directory
+        shell: bash
+        run: mkdir -p "$CI_EVIDENCE"/{logs,reports,rendered,source}
+
+      - name: Resolve and validate Release asset URL
+        id: source
+        env:
+          INPUT_SOURCE_URL: ${{ inputs.source_asset_url }}
+          REPOSITORY_SOURCE_URL: ${{ vars.SLIDEFORGE_SOURCE_ASSET_URL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="${INPUT_SOURCE_URL:-}"
+          if [[ -z "$URL" ]]; then URL="${REPOSITORY_SOURCE_URL:-}"; fi
+          if [[ -z "$URL" ]]; then
+            echo "::error::source_asset_url input and SLIDEFORGE_SOURCE_ASSET_URL repository variable are both empty."
+            exit 1
+          fi
+          python - "$URL" "$REPOSITORY" "$SOURCE_ASSET_NAME" "$GITHUB_OUTPUT" <<'PY'
+          import re, sys
+          from urllib.parse import urlparse, unquote
+          url, repo, asset, output = sys.argv[1:]
+          p = urlparse(url)
+          expected_prefix = f"/{repo}/releases/download/"
+          if p.scheme != "https" or p.netloc != "github.com" or p.query or p.fragment:
+              raise SystemExit("URL must be a plain HTTPS github.com Release asset URL.")
+          if not p.path.startswith(expected_prefix):
+              raise SystemExit("URL is not a Release asset belonging to the configured repository.")
+          tail = p.path[len(expected_prefix):].split("/")
+          if len(tail) != 2 or not tail[0] or unquote(tail[1]) != asset:
+              raise SystemExit("URL must identify exactly the Step 5.7 source asset filename.")
+          if not re.fullmatch(r"[A-Za-z0-9._-]+", tail[0]):
+              raise SystemExit("Release tag contains unsupported characters.")
+          with open(output, "a", encoding="utf-8") as f:
+              f.write(f"url={url}\n")
+              f.write(f"tag={tail[0]}\n")
+          PY
+          printf '%s\n' "$URL" > "$CI_EVIDENCE/source_asset_url.txt"
+
+      - name: Verify Release metadata and exact asset identity
+        id: release_metadata
+        env:
+          SOURCE_URL: ${{ steps.source.outputs.url }}
+          RELEASE_TAG: ${{ steps.source.outputs.tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error \
+            "https://api.github.com/repos/${REPOSITORY}/releases/tags/${RELEASE_TAG}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            -o "$CI_EVIDENCE/release_metadata.json"
+          python - "$CI_EVIDENCE/release_metadata.json" "$SOURCE_URL" "$SOURCE_ASSET_NAME" "$EXPECTED_SOURCE_SHA256" <<'PY'
+          import json, sys
+          path, url, name, expected = sys.argv[1:]
+          data = json.load(open(path, encoding="utf-8"))
+          matches = [a for a in data.get("assets", []) if a.get("name") == name]
+          if len(matches) != 1:
+              raise SystemExit(f"Expected exactly one {name} asset in the selected Release; found {len(matches)}.")
+          asset = matches[0]
+          if asset.get("browser_download_url") != url:
+              raise SystemExit("Release asset URL does not exactly match the configured URL.")
+          digest = asset.get("digest")
+          if digest and digest != "sha256:" + expected:
+              raise SystemExit("GitHub Release metadata digest disagrees with the pinned source SHA-256.")
+          if asset.get("state") != "uploaded":
+              raise SystemExit("Release asset is not in uploaded state.")
+          print("Release metadata identity: PASS")
+          PY
+
+      - name: Download pinned Step 5.7 source archive
+        id: download_source
+        env:
+          SOURCE_URL: ${{ steps.source.outputs.url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --retry-all-errors \
+            --connect-timeout 20 --max-time 600 \
+            "$SOURCE_URL" -o "$CI_EVIDENCE/source/$SOURCE_ASSET_NAME"
+          printf '%s  %s\n' "$EXPECTED_SOURCE_SHA256" "$CI_EVIDENCE/source/$SOURCE_ASSET_NAME" \
+            | sha256sum --check --strict
+          unzip -t "$CI_EVIDENCE/source/$SOURCE_ASSET_NAME" \
+            | tee "$CI_EVIDENCE/logs/source_zip_integrity.log"
+
+      - name: Set up Python 3.13
+        id: python_setup
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          check-latest: true
+
+      - name: Install system rendering and OCR dependencies
+        id: system_deps
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            libreoffice poppler-utils tesseract-ocr tesseract-ocr-eng
+          libreoffice --version | tee "$CI_EVIDENCE/logs/libreoffice_version.log"
+          pdftoppm -v 2>&1 | tee "$CI_EVIDENCE/logs/poppler_version.log"
+          tesseract --version | head -n 1 | tee "$CI_EVIDENCE/logs/tesseract_version.log"
+
+      - name: Extract only after source hash verification
+        id: extract_source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/verified-source"
+          unzip -q "$CI_EVIDENCE/source/$SOURCE_ASSET_NAME" -d "$GITHUB_WORKSPACE/verified-source"
+          test -f "$GITHUB_WORKSPACE/verified-source/pyproject.toml"
+          test -f "$GITHUB_WORKSPACE/verified-source/STEP5_7_DEMO_BUILD.py"
+          test -d "$GITHUB_WORKSPACE/verified-source/tests"
+
+      - name: Create isolated virtual environment and install all dependencies
+        id: install_deps
+        working-directory: verified-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$GITHUB_WORKSPACE/.venv-step57"
+          "$GITHUB_WORKSPACE/.venv-step57/bin/python" -m pip install --upgrade pip
+          "$GITHUB_WORKSPACE/.venv-step57/bin/python" -m pip install -e ".[test,ocr]" \
+            2>&1 | tee "$CI_EVIDENCE/logs/dependency_install.log"
+          "$GITHUB_WORKSPACE/.venv-step57/bin/python" -m pip freeze \
+            > "$CI_EVIDENCE/reports/python_dependencies.txt"
+
+      - name: Run all 161 tests
+        id: regression_tests
+        working-directory: verified-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$GITHUB_WORKSPACE/.venv-step57/bin/python" -m pytest -q \
+            2>&1 | tee "$CI_EVIDENCE/logs/pytest_161.log"
+          grep -Eq '(^|[[:space:]])161 passed([,[:space:]]|$)' \
+            "$CI_EVIDENCE/logs/pytest_161.log"
+
+      - name: Build demo and render final PPTX to PDF and PNG
+        id: demo_build
+        working-directory: verified-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$GITHUB_WORKSPACE/.venv-step57/bin/python" STEP5_7_DEMO_BUILD.py \
+            2>&1 | tee "$CI_EVIDENCE/logs/demo_build.log"
+          OUT="$GITHUB_WORKSPACE/verified-source/output/step5_7"
+          test -s "$OUT/SLIDEFORGE_STEP5_7_REAL_WORLD_DEMO.pptx"
+          test -s "$OUT/SLIDEFORGE_STEP5_7_REAL_WORLD_DEMO.pdf"
+          test -s "$OUT/STEP5_7_CONTACT_SHEET.jpg"
+          test -s "$OUT/STEP5_7_FINAL_VERIFICATION.json"
+          test -s "$OUT/STEP5_7_DOCUMENT_INGESTION_REPORT.json"
+          test -s "$OUT/STEP5_7_SOURCE_TRACEABILITY_REPORT.json"
+          test -s "$OUT/STEP5_7_DATA_INTEGRITY_REPORT.json"
+          test -s "$OUT/STEP5_7_PERFORMANCE_REPORT.json"
+          find "$OUT/rendered" -maxdepth 1 -type f -name 'slide-*.png' -size +0c \
+            | sort > "$CI_EVIDENCE/reports/png_files.txt"
+          test "$(wc -l < "$CI_EVIDENCE/reports/png_files.txt")" -eq 8
+          cp "$OUT"/*.json "$CI_EVIDENCE/reports/"
+          cp "$OUT"/*.pptx "$CI_EVIDENCE/"
+          cp "$OUT"/*.pdf "$CI_EVIDENCE/"
+          cp "$OUT"/*.jpg "$CI_EVIDENCE/"
+          cp "$OUT"/rendered/slide-*.png "$CI_EVIDENCE/rendered/"
+
+      - name: Verify final PPTX, source traces, charts and click-only policy
+        id: final_validation
+        working-directory: verified-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$GITHUB_WORKSPACE/.venv-step57/bin/python" - <<'PY' \
+            2>&1 | tee "$CI_EVIDENCE/logs/final_artifact_validation.log"
+          import json, zipfile
+          from pathlib import Path
+          from lxml import etree
+          from pptx import Presentation
+          from slideforge.pptx_builder.interaction import inspect_interaction_policy
+          out = Path("output/step5_7")
+          pptx = out / "SLIDEFORGE_STEP5_7_REAL_WORLD_DEMO.pptx"
+          prs = Presentation(pptx)
+          assert len(prs.slides) == 8, f"Expected 8 slides, got {len(prs.slides)}"
+          charts = sum(1 for s in prs.slides for sh in s.shapes if sh.has_chart)
+          assert charts >= 1, "No native PowerPoint chart found"
+          with zipfile.ZipFile(pptx) as z:
+              assert z.testzip() is None, "PPTX ZIP integrity failure"
+              for n in z.namelist():
+                  if n.endswith((".xml", ".rels")):
+                      etree.fromstring(z.read(n))
+              xml = b"".join(z.read(n) for n in z.namelist() if n.endswith(".xml"))
+          assert b"advTm" not in xml, "Autoplay timing attribute found"
+          policy = inspect_interaction_policy(pptx)
+          assert policy.get("valid") is True, f"Click-only policy failed: {policy}"
+          trace = json.loads((out / "STEP5_7_SOURCE_TRACEABILITY_REPORT.json").read_text())
+          assert trace, "Source traceability report is empty"
+          assert (out / "STEP5_7_DOCUMENT_INGESTION_REPORT.json").is_file()
+          assert (out / "STEP5_7_DATA_INTEGRITY_REPORT.json").is_file()
+          print(json.dumps({"slides":len(prs.slides),"native_charts":charts,
+                            "click_only":policy.get("valid"),"xml_parts_valid":True,
+                            "source_traceability":"present"},indent=2))
+          PY
+
+      - name: Re-extract exact archive independently and rerun 161 tests
+        id: fresh_extraction
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/fresh-extraction"
+          unzip -q "$CI_EVIDENCE/source/$SOURCE_ASSET_NAME" -d "$GITHUB_WORKSPACE/fresh-extraction"
+          cd "$GITHUB_WORKSPACE/fresh-extraction"
+          test -f pyproject.toml
+          python -m venv "$GITHUB_WORKSPACE/.venv-fresh-step57"
+          "$GITHUB_WORKSPACE/.venv-fresh-step57/bin/python" -m pip install --upgrade pip
+          "$GITHUB_WORKSPACE/.venv-fresh-step57/bin/python" -m pip install -e ".[test,ocr]" \
+            2>&1 | tee "$CI_EVIDENCE/logs/fresh_dependency_install.log"
+          "$GITHUB_WORKSPACE/.venv-fresh-step57/bin/python" -m pytest -q \
+            2>&1 | tee "$CI_EVIDENCE/logs/fresh_extraction_161.log"
+          grep -Eq '(^|[[:space:]])161 passed([,[:space:]]|$)' \
+            "$CI_EVIDENCE/logs/fresh_extraction_161.log"
+
+      - name: Create CI execution report and SHA-256 manifest
+        if: always()
+        env:
+          URL_CHECK: ${{ steps.source.outcome }}
+          RELEASE_CHECK: ${{ steps.release_metadata.outcome }}
+          SOURCE_DOWNLOAD: ${{ steps.download_source.outcome }}
+          PYTHON_SETUP: ${{ steps.python_setup.outcome }}
+          SYSTEM_DEPS: ${{ steps.system_deps.outcome }}
+          SOURCE_EXTRACT: ${{ steps.extract_source.outcome }}
+          DEPENDENCY_INSTALL: ${{ steps.install_deps.outcome }}
+          REGRESSION_TESTS: ${{ steps.regression_tests.outcome }}
+          DEMO_BUILD: ${{ steps.demo_build.outcome }}
+          FINAL_VALIDATION: ${{ steps.final_validation.outcome }}
+          FRESH_EXTRACTION: ${{ steps.fresh_extraction.outcome }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$CI_EVIDENCE" "$GITHUB_RUN_ID" "$GITHUB_SHA" <<'PY'
+          import json, sys, hashlib, os
+          from pathlib import Path
+          root=Path(sys.argv[1]); run_id=sys.argv[2]; commit=sys.argv[3]
+          statuses={
+            "url_validation":os.getenv("URL_CHECK","unknown"),
+            "release_asset_identity":os.getenv("RELEASE_CHECK","unknown"),
+            "source_download_and_sha256":os.getenv("SOURCE_DOWNLOAD","unknown"),
+            "python_3_13_setup":os.getenv("PYTHON_SETUP","unknown"),
+            "system_ocr_render_dependencies":os.getenv("SYSTEM_DEPS","unknown"),
+            "verified_source_extraction":os.getenv("SOURCE_EXTRACT","unknown"),
+            "isolated_dependency_install":os.getenv("DEPENDENCY_INSTALL","unknown"),
+            "tests_161":os.getenv("REGRESSION_TESTS","unknown"),
+            "demo_build_and_render":os.getenv("DEMO_BUILD","unknown"),
+            "pptx_trace_chart_clickonly_validation":os.getenv("FINAL_VALIDATION","unknown"),
+            "fresh_extraction_tests_161":os.getenv("FRESH_EXTRACTION","unknown")
+          }
+          passed=all(v=="success" for v in statuses.values())
+          report={
+            "step":"5.7.1",
+            "status":"CI_PASS" if passed else "CI_FAILED_OR_BLOCKED",
+            "acceptance_status":"ACCEPTED_CI" if passed else "BLOCKED",
+            "github_actions":{"run_id":run_id,"commit":commit,"url":f"https://github.com/son911990-alt/sondz1705/actions/runs/{run_id}"},
+            "source":{"filename":"SLIDEFORGE_STEP5_7_SOURCE.zip","expected_sha256":"fa3691fee45d4e09b59291b1f66121d6f7b0f9036ea996e6db10fdb50f513eb4","verified_before_extract":statuses["source_download_and_sha256"]=="success"},
+            "step_outcomes":statuses,
+            "powerpoint_desktop_runtime":"BLOCKED_NOT_TESTED"
+          }
+          (root/"CI_EXECUTION_REPORT.json").write_text(json.dumps(report,indent=2)+"\n")
+          files=sorted(p for p in root.rglob("*") if p.is_file() and p.name!="SHA256SUMS.txt")
+          lines=[f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(root).as_posix()}" for p in files]
+          (root/"SHA256SUMS.txt").write_text("\n".join(lines)+"\n")
+          PY
+          (
+            cd "$CI_EVIDENCE"
+            sha256sum --check --strict SHA256SUMS.txt
+          )
+
+      - name: Upload complete evidence bundle, including failure logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SLIDEFORGE-STEP5-7-1-CI-${{ github.run_id }}
+          path: ci-evidence/
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 30
