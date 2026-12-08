@@ -1,0 +1,356 @@
+name: SLIDEFORGE AI Step 5.5.2.2 CI Verification Script Repair
+
+on:
+  push:
+    branches:
+      - ci/step-5-5-3-4-deployment
+  workflow_dispatch:
+    inputs:
+      source_asset_url:
+        description: Optional GitHub Release asset URL; falls back to repository variable SLIDEFORGE_SOURCE_ASSET_URL
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_ARCHIVE: SLIDEFORGE_STEP5_5_1_SOURCE.zip
+  EXPECTED_SOURCE_SHA256: fa83cff553d7b250399fa55df902250bc1e823aa63c88ea877a144b14e00eace
+  SOURCE_DIR: ci_source/slideforge_step5_4
+  EVIDENCE_DIR: ci-evidence
+
+jobs:
+  clean-install:
+    name: Python 3.13 isolated environment
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          # Deliberately no pip cache: the dependency manifest is inside the
+          # source archive, not at the repository root.
+
+      - name: Download original source ZIP from GitHub Release asset
+        shell: bash
+        env:
+          SOURCE_ASSET_URL: ${{ inputs.source_asset_url || vars.SLIDEFORGE_SOURCE_ASSET_URL }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE_DIR"
+          python - <<'PY'
+          import os
+          from urllib.parse import urlparse
+          raw = os.environ.get("SOURCE_ASSET_URL", "").strip()
+          assert raw, "Source asset URL missing: provide workflow_dispatch input or repository variable SLIDEFORGE_SOURCE_ASSET_URL"
+          u = urlparse(raw)
+          assert u.scheme == "https" and u.netloc == "github.com", "Only HTTPS github.com Release asset URLs are accepted"
+          assert "/son911990-alt/sondz1705/releases/download/" in u.path, "Asset URL must belong to son911990-alt/sondz1705 release"
+          assert u.path.endswith("/SLIDEFORGE_STEP5_5_1_SOURCE.zip"), "Unexpected asset filename"
+          PY
+          curl --fail --location --retry 3 --retry-all-errors "$SOURCE_ASSET_URL" --output "$SOURCE_ARCHIVE"
+          test -s "$SOURCE_ARCHIVE"
+
+      - name: Verify source archive SHA-256 before extraction
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE_DIR"
+          test -f "$SOURCE_ARCHIVE"
+          actual_sha256="$(sha256sum "$SOURCE_ARCHIVE" | awk '{print $1}')"
+          printf 'expected=%s\nactual=%s\n' "$EXPECTED_SOURCE_SHA256" "$actual_sha256" | tee "$EVIDENCE_DIR/source-integrity-check.txt"
+          if [[ "$actual_sha256" != "$EXPECTED_SOURCE_SHA256" ]]; then
+            echo "::error::Step 5.5.1 source archive SHA-256 mismatch; refusing extraction."
+            exit 1
+          fi
+          echo "SOURCE_ARCHIVE_SHA256_VERIFIED=true" | tee "$EVIDENCE_DIR/source-integrity-marker.txt"
+          sha256sum "$SOURCE_ARCHIVE" > "$EVIDENCE_DIR/source-zip.sha256"
+
+      - name: Install render system tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y libreoffice poppler-utils
+          python --version | tee "$EVIDENCE_DIR/python-version.txt"
+          libreoffice --version | tee "$EVIDENCE_DIR/libreoffice-version.txt"
+          pdftoppm -v 2> "$EVIDENCE_DIR/poppler-version.txt"
+
+      - name: Extract verified Step 5.5.1 source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f "$EVIDENCE_DIR/source-integrity-marker.txt"
+          grep -qx 'SOURCE_ARCHIVE_SHA256_VERIFIED=true' "$EVIDENCE_DIR/source-integrity-marker.txt"
+          mkdir -p ci_source
+          unzip -q "$SOURCE_ARCHIVE" -d ci_source
+          test -f "$SOURCE_DIR/pyproject.toml"
+          test -f "$SOURCE_DIR/STEP5_5_DEMO_BUILD.py"
+          test -f "$SOURCE_DIR/STEP5_5_VERIFY.py"
+
+      - name: Create clean virtual environment and install project test extra
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$SOURCE_DIR"
+          python -m venv .venv
+          grep -q '^include-system-site-packages = false$' .venv/pyvenv.cfg
+          .venv/bin/python -m pip install --upgrade pip 2>&1 | tee "$GITHUB_WORKSPACE/$EVIDENCE_DIR/pip-bootstrap-install.log"
+          .venv/bin/python -m pip install -e ".[test]" 2>&1 | tee "$GITHUB_WORKSPACE/$EVIDENCE_DIR/installation.log"
+          .venv/bin/python -m pip freeze | tee "$GITHUB_WORKSPACE/$EVIDENCE_DIR/dependency-versions.txt"
+          .venv/bin/python -c 'import sys; print(sys.version); print(sys.executable); assert sys.prefix != sys.base_prefix'
+          printf 'CLEAN_INSTALL_SUCCEEDED=true\n' > "$GITHUB_WORKSPACE/$EVIDENCE_DIR/clean-install-marker.txt"
+
+      - name: Run complete test suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$SOURCE_DIR"
+          .venv/bin/python -m pytest -q 2>&1 | tee "$GITHUB_WORKSPACE/$EVIDENCE_DIR/full-test.log"
+          grep -Eq '(^|[[:space:]])123 passed([,[:space:]]|$)' "$GITHUB_WORKSPACE/$EVIDENCE_DIR/full-test.log"
+          printf 'PYTEST_123_PASS=true\n' > "$GITHUB_WORKSPACE/$EVIDENCE_DIR/test-marker.txt"
+
+      - name: Build demo PPTX from source
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$SOURCE_DIR"
+          .venv/bin/python STEP5_5_DEMO_BUILD.py 2>&1 | tee "$GITHUB_WORKSPACE/$EVIDENCE_DIR/build.log"
+          test -s output/SLIDEFORGE_STEP5_5_CONTENT_STORYTELLING_DEMO.pptx
+          printf 'PPTX_BUILD_SUCCEEDED=true\n' > "$GITHUB_WORKSPACE/$EVIDENCE_DIR/build-marker.txt"
+
+      - name: Render PDF and PNG previews from freshly built PPTX
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$SOURCE_DIR"
+          mkdir -p output/step5_5_rendered
+          libreoffice --headless --convert-to pdf --outdir output/step5_5_rendered output/SLIDEFORGE_STEP5_5_CONTENT_STORYTELLING_DEMO.pptx 2>&1 | tee "$GITHUB_WORKSPACE/$EVIDENCE_DIR/pdf-render.log"
+          test -s output/step5_5_rendered/SLIDEFORGE_STEP5_5_CONTENT_STORYTELLING_DEMO.pdf
+          pdftoppm -png -r 110 output/step5_5_rendered/SLIDEFORGE_STEP5_5_CONTENT_STORYTELLING_DEMO.pdf output/step5_5_rendered/slide 2>&1 | tee "$GITHUB_WORKSPACE/$EVIDENCE_DIR/png-render.log"
+          .venv/bin/python tools/create_contact_sheet.py 2>&1 | tee "$GITHUB_WORKSPACE/$EVIDENCE_DIR/contact-sheet.log"
+          .venv/bin/python - <<'PY' | tee "$GITHUB_WORKSPACE/$EVIDENCE_DIR/render-counts.log"
+          from pathlib import Path
+          from pypdf import PdfReader
+          root = Path('output/step5_5_rendered')
+          pdf = root / 'SLIDEFORGE_STEP5_5_CONTENT_STORYTELLING_DEMO.pdf'
+          pages = len(PdfReader(str(pdf)).pages)
+          pngs = list(root.glob('slide-*.png'))
+          print(f'PDF pages: {pages}')
+          print(f'PNG previews: {len(pngs)}')
+          assert pages == 15, f'Expected 15 PDF pages, got {pages}'
+          assert len(pngs) == 15, f'Expected 15 PNG previews, got {len(pngs)}'
+          PY
+          printf 'PDF_AND_PNG_RENDER_SUCCEEDED=true\n' > "$GITHUB_WORKSPACE/$EVIDENCE_DIR/render-marker.txt"
+
+      - name: Run release verifier and validate its actual JSON schema
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$SOURCE_DIR"
+          .venv/bin/python STEP5_5_VERIFY.py 2>&1 | tee "$GITHUB_WORKSPACE/$EVIDENCE_DIR/verification.log"
+          test -s output/STEP5_5_FINAL_VERIFICATION.json
+          cp output/STEP5_5_FINAL_VERIFICATION.json "$GITHUB_WORKSPACE/$EVIDENCE_DIR/raw-step5-verifier-report.json"
+          .venv/bin/python - <<'PY' | tee "$GITHUB_WORKSPACE/$EVIDENCE_DIR/ci-verification-summary.log"
+          import json, os, sys, importlib.metadata
+          import re
+          from pathlib import Path
+
+          source_report = Path('output/STEP5_5_FINAL_VERIFICATION.json')
+          report = json.loads(source_report.read_text(encoding='utf-8'))
+
+          # Validate against the real Step 5.5.1 verifier schema:
+          # valid; render.pdf_pages/render.png_count;
+          # pptx.slides/native_editable_charts/source_trace_footers/
+          # click_only_policy.valid (click_only_policy is an object).
+          assert report.get('valid') is True, 'verifier valid must be true'
+          pptx = report.get('pptx')
+          render = report.get('render')
+          assert isinstance(pptx, dict), 'pptx must be an object'
+          assert isinstance(render, dict), 'render must be an object'
+          assert render.get('pdf_pages') == 15, f"render.pdf_pages expected 15, got {render.get('pdf_pages')!r}"
+          assert render.get('png_count') == 15, f"render.png_count expected 15, got {render.get('png_count')!r}"
+          assert pptx.get('slides') == 15, f"pptx.slides expected 15, got {pptx.get('slides')!r}"
+          assert pptx.get('native_editable_charts') == 3, f"pptx.native_editable_charts expected 3, got {pptx.get('native_editable_charts')!r}"
+          assert pptx.get('source_trace_footers') == 15, f"pptx.source_trace_footers expected 15, got {pptx.get('source_trace_footers')!r}"
+          click_policy = pptx.get('click_only_policy')
+          assert isinstance(click_policy, dict), 'pptx.click_only_policy must be an object'
+          assert click_policy.get('valid') is True, f"pptx.click_only_policy.valid must be true, got {click_policy.get('valid')!r}"
+          timed_parts = pptx.get('timed_advancement_parts')
+          assert timed_parts == [], f'no_autoplay_timing failed; timed advancement parts: {timed_parts!r}'
+          policy_slides = click_policy.get('slides')
+          assert isinstance(policy_slides, list) and len(policy_slides) == 15, 'click-only slide policy must enumerate all 15 slides'
+          assert all(s.get('timed_advance') is False for s in policy_slides), 'At least one slide allows timed advancement'
+
+          expected_dependencies = ['python-pptx','Pillow','pypdf','lxml','pytest','python-docx','openpyxl','reportlab']
+          dependencies = {name: importlib.metadata.version(name) for name in expected_dependencies}
+          evidence_root = Path(os.environ['GITHUB_WORKSPACE'], os.environ['EVIDENCE_DIR'])
+          required_markers = {
+              'clean_install': evidence_root / 'clean-install-marker.txt',
+              'pytest': evidence_root / 'test-marker.txt',
+              'build': evidence_root / 'build-marker.txt',
+              'render': evidence_root / 'render-marker.txt'
+          }
+          for label, marker in required_markers.items():
+              assert marker.is_file(), f'Missing required CI evidence marker: {label}'
+          assert 'CLEAN_INSTALL_SUCCEEDED=true' in required_markers['clean_install'].read_text()
+          assert 'PYTEST_123_PASS=true' in required_markers['pytest'].read_text()
+          assert 'PPTX_BUILD_SUCCEEDED=true' in required_markers['build'].read_text()
+          assert 'PDF_AND_PNG_RENDER_SUCCEEDED=true' in required_markers['render'].read_text()
+          test_log = (evidence_root / 'full-test.log').read_text(encoding='utf-8')
+          assert re.search(r'(^|\s)123 passed([,\s]|$)', test_log), 'Full pytest log does not prove 123 passed'
+          acceptance = {
+              'clean_install': True,
+              'pytest_123_passed': True,
+              'build_succeeded': True,
+              'render_succeeded': True,
+              'pdf_pages_15': render['pdf_pages'] == 15,
+              'png_previews_15': render['png_count'] == 15,
+              'slides_15': pptx['slides'] == 15,
+              'native_editable_charts_3': pptx['native_editable_charts'] == 3,
+              'source_trace_footers_15': pptx['source_trace_footers'] == 15,
+              'click_only_policy_valid': click_policy['valid'] is True,
+              'no_autoplay_timing': timed_parts == [] and all(s.get('timed_advance') is False for s in policy_slides),
+              'verifier_valid': report['valid'] is True
+          }
+          acceptance['all_met'] = all(acceptance.values())
+          assert acceptance['all_met'] is True, 'One or more CI acceptance conditions are not met'
+          report['acceptance'] = acceptance
+          report['ci_execution'] = {
+              'provider': 'GitHub Actions',
+              'run_id': os.environ.get('GITHUB_RUN_ID'),
+              'run_attempt': os.environ.get('GITHUB_RUN_ATTEMPT'),
+              'repository': os.environ.get('GITHUB_REPOSITORY'),
+              'commit': os.environ.get('GITHUB_SHA'),
+              'python_target': '3.13',
+              'python_version': sys.version,
+              'python_executable': sys.executable,
+              'dependency_versions': dependencies,
+              'clean_install_marker_verified': Path(os.environ['GITHUB_WORKSPACE'], os.environ['EVIDENCE_DIR'], 'clean-install-marker.txt').is_file(),
+              'pytest_marker_verified': Path(os.environ['GITHUB_WORKSPACE'], os.environ['EVIDENCE_DIR'], 'test-marker.txt').is_file()
+          }
+          report['ci_schema_validation'] = {
+              'valid': report['valid'],
+              'render.pdf_pages': render['pdf_pages'],
+              'render.png_count': render['png_count'],
+              'pptx.slides': pptx['slides'],
+              'pptx.native_editable_charts': pptx['native_editable_charts'],
+              'pptx.source_trace_footers': pptx['source_trace_footers'],
+              'pptx.click_only_policy.valid': click_policy['valid']
+          }
+          report_path = Path(os.environ['GITHUB_WORKSPACE'], os.environ['EVIDENCE_DIR'], 'final-verification-report.json')
+          report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+          print(json.dumps(report['ci_schema_validation'], ensure_ascii=False, indent=2))
+          PY
+          printf 'VERIFICATION_SCHEMA_VALIDATED=true\n' > "$GITHUB_WORKSPACE/$EVIDENCE_DIR/verification-marker.txt"
+
+      - name: Package complete CI evidence and verify manifest
+        if: always()
+        shell: bash
+        env:
+          CI_JOB_STATUS: ${{ job.status }}
+          CI_RUN_ID: ${{ github.run_id }}
+          CI_RUN_ATTEMPT: ${{ github.run_attempt }}
+          CI_REPOSITORY: ${{ github.repository }}
+          CI_COMMIT: ${{ github.sha }}
+        run: |
+          set +e
+          mkdir -p "$EVIDENCE_DIR"
+          cat > "$EVIDENCE_DIR/ci-run-metadata.txt" <<EOF
+          run_id=$CI_RUN_ID
+          run_attempt=$CI_RUN_ATTEMPT
+          repository=$CI_REPOSITORY
+          commit=$CI_COMMIT
+          job_status_at_packaging=$CI_JOB_STATUS
+          python=$(python --version 2>&1)
+          source_asset_url_configured=$([ -n "${SOURCE_ASSET_URL:-}" ] && echo true || echo false)
+          EOF
+          # Copy every required deliverable that was actually produced.
+          mkdir -p "$EVIDENCE_DIR/deliverables/pptx" "$EVIDENCE_DIR/deliverables/pdf" "$EVIDENCE_DIR/deliverables/png" "$EVIDENCE_DIR/reports"
+          PPTX="$SOURCE_DIR/output/SLIDEFORGE_STEP5_5_CONTENT_STORYTELLING_DEMO.pptx"
+          PDF="$SOURCE_DIR/output/step5_5_rendered/SLIDEFORGE_STEP5_5_CONTENT_STORYTELLING_DEMO.pdf"
+          test -s "$PPTX" && cp "$PPTX" "$EVIDENCE_DIR/deliverables/pptx/" || true
+          test -s "$PDF" && cp "$PDF" "$EVIDENCE_DIR/deliverables/pdf/" || true
+          if test -d "$SOURCE_DIR/output/step5_5_rendered"; then
+            find "$SOURCE_DIR/output/step5_5_rendered" -maxdepth 1 -type f -name 'slide-*.png' -print0 | while IFS= read -r -d '' f; do cp "$f" "$EVIDENCE_DIR/deliverables/png/"; done
+            test ! -f "$SOURCE_DIR/output/step5_5_rendered/STEP5_5_CONTACT_SHEET.jpg" || cp "$SOURCE_DIR/output/step5_5_rendered/STEP5_5_CONTACT_SHEET.jpg" "$EVIDENCE_DIR/deliverables/"
+          fi
+          test ! -s "$SOURCE_DIR/output/STEP5_5_FINAL_VERIFICATION.json" || cp "$SOURCE_DIR/output/STEP5_5_FINAL_VERIFICATION.json" "$EVIDENCE_DIR/reports/raw-step5-verifier-report.json"
+          # Preserve source output reports, text logs and JSON reports if present.
+          if test -d "$SOURCE_DIR/output"; then
+            find "$SOURCE_DIR/output" -maxdepth 2 -type f \( -name '*.json' -o -name '*.txt' -o -name '*.log' \) -print0 | while IFS= read -r -d '' f; do
+              base=$(basename "$f")
+              cp -n "$f" "$EVIDENCE_DIR/reports/$base" 2>/dev/null || true
+            done
+          fi
+          # Build inventory and acceptance evidence before hashing.
+          python - <<'PY' > "$EVIDENCE_DIR/artifact-packaging-audit.json"
+          import json
+          from pathlib import Path
+          root=Path('ci-evidence')
+          pptx=list((root/'deliverables/pptx').glob('*.pptx'))
+          pdf=list((root/'deliverables/pdf').glob('*.pdf'))
+          png=list((root/'deliverables/png').glob('slide-*.png'))
+          audit={
+            'pptx_count':len(pptx), 'pdf_count':len(pdf), 'png_preview_count':len(png),
+            'required_pptx_present':len(pptx)==1,
+            'required_pdf_present':len(pdf)==1,
+            'required_png_count':len(png)==15,
+            'packaging_complete':len(pptx)==1 and len(pdf)==1 and len(png)==15,
+            'files_before_manifest':sorted(str(p.relative_to(root)) for p in root.rglob('*') if p.is_file() and p.name!='SHA256SUMS.txt')
+          }
+          print(json.dumps(audit,ensure_ascii=False,indent=2))
+          PY
+          cd "$GITHUB_WORKSPACE"
+          : > "$EVIDENCE_DIR/SHA256SUMS.txt"
+          (cd "$EVIDENCE_DIR" && find . -type f ! -name 'SHA256SUMS.txt' -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+          (cd "$EVIDENCE_DIR" && sha256sum --check SHA256SUMS.txt)
+          exit 0
+
+      - name: Upload complete CI evidence
+        if: always()
+        id: upload_evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: SLIDEFORGE_STEP5_5_3_6_CI_EVIDENCE_run-${{ github.run_id }}
+          path: ci-evidence/
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Download uploaded artifact for post-upload verification
+        if: always()
+        uses: actions/download-artifact@v4
+        with:
+          name: SLIDEFORGE_STEP5_5_3_6_CI_EVIDENCE_run-${{ github.run_id }}
+          path: ci-evidence-downloaded/
+
+      - name: Enforce artifact packaging acceptance
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s ci-evidence-downloaded/artifact-packaging-audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('ci-evidence-downloaded/artifact-packaging-audit.json')
+          raw=p.read_text(encoding='utf-8')
+          audit=json.loads(raw)
+          assert audit['pptx_count']==1, f"Expected 1 PPTX in artifact, got {audit['pptx_count']}"
+          assert audit['pdf_count']==1, f"Expected 1 PDF in artifact, got {audit['pdf_count']}"
+          assert audit['png_preview_count']==15, f"Expected 15 PNG previews in artifact, got {audit['png_preview_count']}"
+          manifest=Path('ci-evidence-downloaded/SHA256SUMS.txt')
+          assert manifest.is_file() and manifest.stat().st_size>0, 'SHA256SUMS.txt missing'
+          import subprocess
+          subprocess.run(['sha256sum','--check','SHA256SUMS.txt'],cwd='ci-evidence-downloaded',check=True)
+          expected={'./'+x for x in audit['files_before_manifest']}
+          actual={line.split('  ',1)[1] for line in manifest.read_text().splitlines() if '  ' in line}
+          assert expected==actual, f'Manifest coverage mismatch: missing={sorted(expected-actual)}, extra={sorted(actual-expected)}'
+          print('ARTIFACT_PACKAGE_ACCEPTANCE=PASS')
+          PY
+          
