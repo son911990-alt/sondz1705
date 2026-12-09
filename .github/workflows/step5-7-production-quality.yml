@@ -16,13 +16,13 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Install OCR and rendering system dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y libreoffice poppler-utils tesseract-ocr
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.13'
       - name: Install project and test dependencies in clean virtual environment
@@ -34,7 +34,14 @@ jobs:
         run: |
           set -o pipefail
           .venv/bin/python -m pytest -q | tee STEP5_7_TEST_LOG.txt
-          grep -Eq '(^|[[:space:]])161 passed([,[:space:]]|$)' STEP5_7_TEST_LOG.txt
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          log=Path('STEP5_7_TEST_LOG.txt').read_text()
+          match=re.search(r'(?m)(\d+) passed(?:,|\s|$)',log)
+          assert match and int(match.group(1)) >= 161, f'Expected at least 161 passing tests; got {match.group(1) if match else "no summary"}'
+          assert not re.search(r'(?m)\b\d+ failed\b',log), 'Pytest reported failures'
+          PY
       - name: Build multi-source demo and render final PPTX
         run: .venv/bin/python STEP5_7_DEMO_BUILD.py | tee STEP5_7_BUILD_LOG.txt
       - name: Verify acceptance invariants
@@ -51,6 +58,9 @@ jobs:
           assert v['pptx']['native_charts'] >= 1
           assert v['pptx']['click_only'] is True
           assert v['pptx']['autoplay_attributes'] == 0
+          assert v['pptx']['editable_shapes'] >= 134
+          assert v['pptx']['morph_declarations'] >= 2
+          assert v['pptx']['animation_effect_nodes'] > 0
           assert v['render']['pdf_pages'] == v['render']['png_count'] == v['pptx']['slides']
           assert zipfile.ZipFile(p).testzip() is None
           prs=Presentation(p)
@@ -58,6 +68,10 @@ jobs:
           assert (out/'STEP5_7_SOURCE_TRACEABILITY_REPORT.json').is_file()
           assert (out/'STEP5_7_DATA_INTEGRITY_REPORT.json').is_file()
           assert (out/'STEP5_7_PERFORMANCE_REPORT.json').is_file()
+          visual=json.loads((out/'STEP5_7_VISUAL_QUALITY_REPORT.json').read_text())
+          assert visual.get('visual_review_status') == 'AUTOMATED_STRUCTURAL_REVIEW_ONLY; human contact-sheet and PowerPoint review remain required'
+          assert all(s['density'] != 'sparse' for s in visual['slides']), 'A demo slide remains structurally under-filled'
+          assert not any(w.get('code') in {'TITLE_OVER_IMAGE_WITHOUT_BACKPLATE','SOURCE_TRACE_FONT_TOO_SMALL'} for w in visual['warnings'])
           PY
       - name: Package source archive and evidence
         if: always()
@@ -90,10 +104,17 @@ jobs:
           unzip -q SLIDEFORGE_STEP5_7_SOURCE.zip -d clean-source
           cd clean-source
           PYTHONPATH=src ../.venv/bin/python -m pytest -q | tee ../ci-evidence/STEP5_7_FRESH_ARCHIVE_TEST_LOG.txt
-          grep -Eq '(^|[[:space:]])161 passed([,[:space:]]|$)' ../ci-evidence/STEP5_7_FRESH_ARCHIVE_TEST_LOG.txt
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          log=Path('../ci-evidence/STEP5_7_FRESH_ARCHIVE_TEST_LOG.txt').read_text()
+          match=re.search(r'(?m)(\d+) passed(?:,|\s|$)',log)
+          assert match and int(match.group(1)) >= 161, f'Expected at least 161 passing tests; got {match.group(1) if match else "no summary"}'
+          assert not re.search(r'(?m)\b\d+ failed\b',log), 'Pytest reported failures in clean extraction'
+          PY
       - name: Upload complete evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: slideforge-step5-7-evidence
           path: ci-evidence/

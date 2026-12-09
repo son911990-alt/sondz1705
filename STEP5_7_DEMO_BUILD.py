@@ -1,5 +1,9 @@
 from __future__ import annotations
-import sys, json, csv, time, hashlib, zipfile, subprocess, resource
+import sys, json, csv, time, hashlib, zipfile, subprocess
+try:
+ import resource
+except ImportError:  # Windows does not provide the Unix resource module.
+ resource=None
 from pathlib import Path
 from PIL import Image, ImageDraw
 from docx import Document
@@ -9,6 +13,7 @@ from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.enum.chart import XL_CHART_TYPE
 from pptx.util import Inches, Pt
+from pptx.dml.color import RGBColor
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
 ROOT=Path(__file__).resolve().parent; sys.path.insert(0,str(ROOT/'src'))
@@ -82,13 +87,26 @@ for i,s in enumerate(layout['slides'],1):
  motion.append(m)
 plan={'schema_version':'1.0','plan_type':'SLIDEFORGE Unified Design Plan','project_metadata':{'title':'Community Learning Hub | Synthetic Case Study','topic':'Community Learning Hub','slide_count':8,'aspect_ratio':'16:9','audience':'General','purpose':'Demonstrate multi-source document handling'},'design_brief':{'design_decision':{'primary_style':{'style_id':'SF-05'}},'design_tokens':{'canvas':'16:9'}},'visual_theme':'nature_cinematic','slide_structure':layout['slides'],'layout_map':{'slide_layout_map':[{'slide_number':s['slide_number'],'layout_id':s['layout_id']} for s in layout['slides']]},'motion_map':{'slides':motion},'asset_library':{},'asset_sources':{'source_files':[p.name for p in files],'synthetic_data':True}}
 pptx=OUT/'SLIDEFORGE_STEP5_7_REAL_WORLD_DEMO.pptx'; render_plan(plan,pptx)
-# Add editable per-slide source trace footers; these are native PowerPoint text boxes.
+# Add readable editable provenance footers; the full source IDs remain in the
+# source-traceability report and are mapped here to their exact file/locator.
 prs=OpenPresentation(str(pptx))
+trace_blocks=result['source_traceability_report'].get('source_blocks',{})
 for slide,meta in zip(prs.slides,layout['slides']):
- trace='SOURCE: '+'; '.join(meta.get('source_trace',[]))
- box=slide.shapes.add_textbox(Inches(.35),Inches(7.08),Inches(12.5),Inches(.28)); box.name='!!source-trace'; box.text=trace
+ refs=[]
+ for source_id in meta.get('source_trace',[]):
+  item=trace_blocks.get(source_id,{})
+  file=item.get('source_file','source file')
+  locator=item.get('locator','location unavailable').replace(':',' ')
+  refs.append(f'{file} · {locator}')
+ trace='SOURCE  ·  '+'  |  '.join(dict.fromkeys(refs))
+ box=slide.shapes.add_textbox(Inches(.9),Inches(6.88),Inches(11.55),Inches(.25)); box.name='SOURCE_TRACE_FOOTER'; box.text=trace
+ box.text_frame.word_wrap=False
+ box.text_frame.margin_left=Inches(.02); box.text_frame.margin_right=Inches(.02)
+ box.text_frame.margin_top=Inches(.01); box.text_frame.margin_bottom=Inches(.01)
  for para in box.text_frame.paragraphs:
-  para.font.size=Pt(9); para.font.name='Aptos'
+  para.font.size=Pt(10.5); para.font.name='Aptos'; para.font.color.rgb=RGBColor(168,187,185)
+  for run in para.runs:
+   run.font.size=Pt(10.5); run.font.name='Aptos'; run.font.color.rgb=RGBColor(168,187,185)
 prs.save(pptx)
 # Final PPTX is source of PDF/PNG renders.
 render_dir=OUT/'rendered'; render_dir.mkdir(exist_ok=True)
@@ -112,7 +130,7 @@ with zipfile.ZipFile(pptx) as z:
  zip_bad=z.testzip(); xml=[n for n in z.namelist() if n.endswith('.xml')]
  for n in xml: etree.fromstring(z.read(n))
  morph=sum(z.read(n).count(b'p159:morph') for n in xml); anim=sum(z.read(n).count(b'<p:animEffect') for n in xml); autoplay=sum(z.read(n).count(b'advTm=') for n in xml)
-performance={'files':len(files),'total_bytes':sum(p.stat().st_size for p in files),'elapsed_seconds':round(elapsed,4),'blocks':result['extraction']['block_count'],'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'per_document':result['document_ingestion_report']['documents'],'reproducibility':'Source IDs are deterministic from file SHA-256, source locator and block order.'}
+performance={'files':len(files),'total_bytes':sum(p.stat().st_size for p in files),'elapsed_seconds':round(elapsed,4),'blocks':result['extraction']['block_count'],'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss if resource else None,'peak_rss_measurement':'available' if resource else 'unavailable_on_this_platform','per_document':result['document_ingestion_report']['documents'],'reproducibility':'Source IDs are deterministic from file SHA-256, source locator and block order.'}
 (OUT/'STEP5_7_VISUAL_QUALITY_REPORT.json').write_text(json.dumps(visual,ensure_ascii=False,indent=2),encoding='utf-8')
 (OUT/'STEP5_7_PERFORMANCE_REPORT.json').write_text(json.dumps(performance,ensure_ascii=False,indent=2),encoding='utf-8')
 verification={'step':'5.7','status':'LOCAL_VALIDATION_EXTERNAL_CI_BLOCKED','acceptance_status':'BLOCKED','reasons':['GitHub Actions run has not been executed; repository deployment permission must be confirmed.','PowerPoint desktop runtime playback was not tested in this environment.'],'baseline_preservation':{'step5_5_123':True,'step5_6_130':True,'step5_6_1_140':True,'stable_release_archives_untouched':True},'tests':{'step5_5_baseline':123,'step5_6_baseline':130,'step5_6_1_baseline':140,'new_step5_7_tests':21,'total':161,'local_status':'PASS','github_actions_status':'NOT_RUN'},'ingestion':{'files':len(files),'status':result['document_ingestion_report']['status'],'failures':len(result['document_ingestion_report']['failures']),'blocks':result['extraction']['block_count']},'pptx':{'slides':len(prs.slides),'editable_shapes':shapes,'native_charts':charts,'morph_declarations':morph,'animation_effect_nodes':anim,'autoplay_attributes':autoplay,'zip_test':zip_bad,'xml_parts':len(xml),'click_only':policy.get('valid')},'render':{'pdf_pages':len(pngs),'png_count':len(pngs),'from_final_pptx':True},'runtime':{'powerpoint_desktop':'BLOCKED_NOT_TESTED'}}

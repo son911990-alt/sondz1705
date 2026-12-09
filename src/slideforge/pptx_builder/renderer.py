@@ -82,10 +82,10 @@ def _title(slide,title,kicker,t,number,total):
     tb=_text(slide,title,.9,.88,11.5,.78,VisualDesignEngine.typography({'title':title}),t.ink,True,t.title_font)
     tb.name='!!deck-title'
     _line(slide,.9,1.78,1.62,1.78,t.accent,2.3)
-    _text(slide,f'{number:02d}  /  {total:02d}',11.65,7.02,.85,.24,t.footer_size,t.muted,True,t.body_font,PP_ALIGN.RIGHT)
+    _text(slide,f'{number:02d}  /  {total:02d}',11.65,7.20,.85,.22,10,t.muted,True,t.body_font,PP_ALIGN.RIGHT)
 
 def _footer(slide,topic,t):
-    _text(slide,topic.upper(),.9,7.02,7,.24,t.footer_size,t.muted,True,t.body_font,tracking=40)
+    _text(slide,topic.upper(),.9,7.20,7,.22,10,t.muted,True,t.body_font,tracking=40)
 
 def _body(slide,text,x,y,w,h,t,size=16,bold=False):
     words=len(str(text or '').split()); lines=max(1,int(words*0.58/max(1,w*5.0)))
@@ -163,12 +163,14 @@ def _render_slide(slide,s,lid,idx,total,plan,t,engine):
         # Cinematic opening with full-bleed source photograph and editorial type.
         if image_path and Path(image_path).exists(): _image(slide,image_path,0,0,W,H,focus=(.48,.48))
         else: _shape(slide,'rect',0,0,W,H,t.surface)
-        _shape(slide,'rect',.86,1.02,.055,4.8,t.accent)
-        _kicker(slide,s.get('eyebrow','A VISUAL JOURNEY'),t,1.2,1.08)
-        tb=_text(slide,title,1.18,2.0,9.7,1.5,42,'FFFFFF',True,t.title_font); tb.name='!!deck-title'
-        _text(slide,body,1.22,3.82,7.8,.8,17,'E5EFEB',False,t.body_font)
-        _pill(slide,s.get('tag','FIELD NOTES / VIETNAM'),1.22,5.28,2.5,t,fill=t.surface,color='FFFFFF')
-        _text(slide,'SLIDEFORGE  /  VISUAL STORY',1.22,6.88,6,.24,9,'D3E0DC',True,t.body_font,tracking=80)
+        # A restrained opaque panel separates the headline from the busy illustration.
+        title_panel=_shape(slide,'round',.88,1.62,7.15,3.55,t.background,line=t.line)
+        title_panel.name='!!title-backplate'
+        _shape(slide,'rect',.88,1.62,.055,3.55,t.accent)
+        _kicker(slide,s.get('eyebrow','A VISUAL JOURNEY'),t,1.2,1.92)
+        tb=_text(slide,title,1.2,2.38,6.35,1.25,34,'FFFFFF',True,t.title_font); tb.name='!!deck-title'
+        _text(slide,body,1.22,3.92,6.25,.72,16,'E5EFEB',False,t.body_font)
+        _pill(slide,s.get('tag','FIELD NOTES / VIETNAM'),1.22,4.72,2.5,t,fill=t.surface,color='FFFFFF')
     elif lid=='L-02':
         _title(slide,title,s.get('eyebrow','THE IDEA'),t,idx,total)
         _body(slide,body,.95,2.2,4.55,2.6,t,19)
@@ -217,7 +219,7 @@ def _render_slide(slide,s,lid,idx,total,plan,t,engine):
         headline=_text(slide,title,.9,.85,11.5,.65,28,t.ink,True,t.title_font); headline.name='!!deck-title'
         if image_path and Path(image_path).exists(): _image(slide,image_path,.9,1.75,11.45,4.8,focus=(.5,.48))
         _text(slide,s.get('caption',body),.95,6.48,11.0,.48,10,t.muted,False,t.body_font,italic=True)
-        _text(slide,f'{idx:02d} / {total:02d}',11.65,7.02,.85,.24,9,t.muted,True,t.body_font,PP_ALIGN.RIGHT)
+        _text(slide,f'{idx:02d} / {total:02d}',11.65,7.02,.85,.24,10,t.muted,True,t.body_font,PP_ALIGN.RIGHT)
     elif lid=='L-08':
         _title(slide,title,s.get('eyebrow','TWO WAYS TO TRAVEL'),t,idx,total)
         _comparison(slide,s.get('comparison',[]),t)
@@ -229,7 +231,7 @@ def _render_slide(slide,s,lid,idx,total,plan,t,engine):
         quote_box=_text(slide,s.get('quote',body),1.5,2.1,10.1,2.25,31,t.ink,True,t.title_font); quote_box.name='!!deck-title'
         _line(slide,1.55,5.25,2.35,5.25,t.accent,2)
         _text(slide,s.get('attribution','GHI NHỚ TRÊN MỌI HÀNH TRÌNH'),1.55,5.55,8,.3,10,t.muted,True,t.body_font,tracking=60)
-        _text(slide,f'{idx:02d} / {total:02d}',11.65,7.02,.85,.24,9,t.muted,True,t.body_font,PP_ALIGN.RIGHT)
+        _text(slide,f'{idx:02d} / {total:02d}',11.65,7.02,.85,.24,10,t.muted,True,t.body_font,PP_ALIGN.RIGHT)
     elif lid=='L-10':
         if image_path and Path(image_path).exists(): _image(slide,image_path,7.0,0,6.33,H,focus=(.55,.5))
         _shape(slide,'rect',0,0,7.45,H,t.background)
@@ -243,14 +245,22 @@ def _render_slide(slide,s,lid,idx,total,plan,t,engine):
         _text(slide,s.get('note','Bắt đầu từ lựa chọn nhỏ, lặp lại một cách có ý thức.'),1.0,6.15,10.5,.35,11,t.muted,False,t.body_font)
     elif lid=='L-12':
         if image_path and Path(image_path).exists(): _image(slide,image_path,0,0,W,H,focus=(.5,.5))
-        _kicker(slide,s.get('eyebrow','THE LASTING IMPRESSION'),t,1.0,1.0)
-        closing_title=_text(slide,title,1.0,1.65,10.4,1.3,31,'FFFFFF',True,t.title_font); closing_title.name='!!deck-title'
+        else:
+            _shape(slide,'rect',0,0,W,H,t.background)
+        _shape(slide,'rect',.9,1.0,.055,5.2,t.accent)
+        _shape(slide,'ellipse',9.8,1.25,2.25,2.25,None,t.line)
+        _shape(slide,'ellipse',10.25,1.7,1.35,1.35,None,t.accent_2)
+        _text(slide,f'{idx:02d}',10.55,2.12,.8,.35,17,t.ink,True,t.title_font,align=PP_ALIGN.CENTER)
+        _kicker(slide,s.get('eyebrow','THE LASTING IMPRESSION'),t,1.15,1.1)
+        closing_title=_text(slide,title,1.15,1.72,8.2,1.3,34,'FFFFFF',True,t.title_font); closing_title.name='!!deck-title'
+        _text(slide,body,1.18,3.35,7.9,.9,17,'E5EFEB',False,t.body_font)
         points=s.get('takeaways',[])
         for i,p in enumerate(points[:3]):
-            yy=3.25+i*.72; _shape(slide,'ellipse',1.05,yy+.08,.16,.16,t.accent)
-            _text(slide,p,1.42,yy,9.5,.4,15,'F2F5F1',True,t.body_font)
-        _text(slide,'CẢM ƠN',1.05,6.55,3,.3,10,t.accent,True,t.body_font,tracking=120)
-        _text(slide,f'{idx:02d} / {total:02d}',11.65,7.02,.85,.24,9,'E6ECE8',True,t.body_font,PP_ALIGN.RIGHT)
+            yy=4.55+i*.5; _shape(slide,'ellipse',1.2,yy+.07,.12,.12,t.accent)
+            _text(slide,p,1.48,yy,7.6,.32,13,'F2F5F1',True,t.body_font)
+        _line(slide,1.18,6.25,3.0,6.25,t.accent,1.8)
+        _text(slide,'THANK YOU  ·  KEEP THE EVIDENCE CLOSE',1.18,6.48,7,.25,10,t.accent,True,t.body_font,tracking=60)
+        _text(slide,f'{idx:02d} / {total:02d}',11.65,7.20,.85,.22,10,'E6ECE8',True,t.body_font,PP_ALIGN.RIGHT)
     else:
         _title(slide,title,s.get('eyebrow','FIELD NOTE'),t,idx,total); _body(slide,body,1,2.2,11,3.8,t,18)
     # Stable title identity is retained across scenes for authored continuity.

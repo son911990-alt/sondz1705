@@ -77,6 +77,8 @@ def _slide_visual_review(slide, slide_no: int, sw: int, sh: int, text_chars: int
     density_evidence=[]
     if text_chars < 45 and len(shapes) < 6:
         density_score=68; density_evidence.append('Very few text characters and editable elements; likely under-filled slide.')
+    elif text_chars >= 100 and 6 <= len(shapes) < 15 and occupancy < .27 and not image_count and not any(x.has_chart for x in shapes):
+        density_score=72; density_evidence.append(f'Under-filled composition: occupancy {occupancy:.2f}, {len(shapes)} editable elements, no image or chart; inspect intentional whitespace.')
     elif text_chars > 850 or text_objects > 22 or occupancy > .88:
         density_score=62; density_evidence.append(f'High content load: {text_chars} characters, {text_objects} text objects, occupancy {occupancy:.2f}.')
     elif text_chars > 650 or text_objects > 17 or occupancy > .76:
@@ -183,7 +185,9 @@ def inspect_visual_quality(pptx_path: str | Path, layout_audit: str | Path | Non
                 if raw:
                     text_objects+=1; text_chars+=len(raw)
                     fit=_text_fit(shape)
-                    is_trace=shape.name.startswith('SOURCE_TRACE_')
+                    is_trace=shape.name.startswith('SOURCE_TRACE_') or shape.name.startswith('!!source-trace')
+                    if is_trace and fit and fit['smallest_font_pt'] < 10.5:
+                        warnings.append({'slide':idx,'code':'SOURCE_TRACE_FONT_TOO_SMALL','shape':shape.name,'font_pt':fit['smallest_font_pt'],'recommended_minimum_pt':10.5})
                     if fit and fit['likely_overflow'] and not is_trace:
                         errors.append({'slide':idx,'code':'TEXT_OVERFLOW_RISK','shape':shape.name,**fit})
                     if fit and fit['smallest_font_pt'] < min_body_font_pt and not is_trace:
@@ -219,6 +223,15 @@ def inspect_visual_quality(pptx_path: str | Path, layout_audit: str | Path | Non
                     warnings.append({'slide':idx,'code':'IMAGE_METADATA_UNREADABLE','shape':shape.name,'detail':str(exc)})
         if not text_objects and not slide_images and not any(s.has_chart for s in slide.shapes):
             errors.append({'slide':idx,'code':'EMPTY_CONTENT_SLIDE'})
+        # A title over a picture needs an explicit backing panel for contrast/readability.
+        title_shapes=[s for s in slide.shapes if getattr(s,'has_text_frame',False) and s.text_frame.text.strip() and any(k in s.name.lower() for k in ('deck-title','title','headline'))]
+        pictures=[s for s in slide.shapes if s.shape_type==MSO_SHAPE_TYPE.PICTURE]
+        for title in title_shapes:
+            overlaps=[p for p in pictures if title.left < p.left+p.width and p.left < title.left+title.width and title.top < p.top+p.height and p.top < title.top+title.height]
+            if overlaps:
+                backed=any(p.name=='!!title-backplate' and p.left<=title.left and p.top<=title.top and p.left+p.width>=title.left+title.width and p.top+p.height>=title.top+title.height for p in slide.shapes)
+                if not backed:
+                    warnings.append({'slide':idx,'code':'TITLE_OVER_IMAGE_WITHOUT_BACKPLATE','shape':title.name,'overlapping_images':[p.name for p in overlaps]})
         # Approximate occupied area from union of rectangles (grid sampling avoids double-counting overlays).
         gx=gy=40; occupied_cells=0
         for yy in range(gy):
@@ -227,7 +240,8 @@ def inspect_visual_quality(pptx_path: str | Path, layout_audit: str | Path | Non
                 px=int(sw*(xx+.5)/gx)
                 if any(a<=px<=c and b<=py<=d for a,b,c,d in occupied): occupied_cells+=1
         occupancy=occupied_cells/(gx*gy)
-        density='sparse' if text_chars<45 and len(slide.shapes)<7 else 'dense' if text_chars>850 or text_objects>22 or occupancy>.88 else 'elevated' if text_chars>650 or text_objects>17 or occupancy>.76 else 'balanced'
+        has_chart=any(s.has_chart for s in slide.shapes)
+        density='sparse' if ((text_chars<45 and len(slide.shapes)<7) or (text_chars>=100 and 6<=len(slide.shapes)<15 and occupancy<.27 and not slide_images and not has_chart)) else 'dense' if text_chars>850 or text_objects>22 or occupancy>.88 else 'elevated' if text_chars>650 or text_objects>17 or occupancy>.76 else 'balanced'
         slide_rows.append({'slide':idx,'shape_count':len(slide.shapes),'text_objects':text_objects,
                            'text_characters':text_chars,'images':slide_images,'occupied_area_ratio':round(occupancy,3),
                            'density':density,
@@ -254,7 +268,7 @@ def inspect_visual_quality(pptx_path: str | Path, layout_audit: str | Path | Non
         # Reconstruct body font sizes excluding source trace footer metadata.
         body=[]
         for shp in slide_obj.shapes:
-            if getattr(shp,'has_text_frame',False) and shp.text_frame.text.strip() and not shp.name.startswith('SOURCE_TRACE_'):
+            if getattr(shp,'has_text_frame',False) and shp.text_frame.text.strip() and not (shp.name.startswith('SOURCE_TRACE_') or shp.name.startswith('!!source-trace')):
                 body.extend(_font_sizes(shp))
         visual_reviews.append(_slide_visual_review(slide_obj,idx,sw,sh,row['text_characters'],row['text_objects'],row['images'],body,
             row['occupied_area_ratio']*sw*sh,layout_by_slide.get(idx)))
@@ -269,4 +283,5 @@ def inspect_visual_quality(pptx_path: str | Path, layout_audit: str | Path | Non
             'errors':errors,'warnings':warnings,'slides':slide_rows,'images':images,'layout_analysis':layout,
             'metrics':{'body_text_objects':sum(x['text_objects'] for x in slide_rows),
                        'images':len(images),'total_text_characters':sum(x['text_characters'] for x in slide_rows)},
-            'scope':'Deterministic PPTX geometry, text-fit heuristic, font floor, image effective-resolution, layout diversity, and evidence-backed slide-level visual review. Image-message semantic relevance remains unverified unless asset semantics are supplied; automated scoring is not a substitute for human review in PowerPoint.'}
+            'visual_review_status':'AUTOMATED_STRUCTURAL_REVIEW_ONLY; human contact-sheet and PowerPoint review remain required',
+            'scope':'Deterministic PPTX geometry, title/image backing, under-filled composition, text-fit heuristic, font floor, image effective-resolution, layout diversity, and evidence-backed slide-level visual review. Image-message semantic relevance remains unverified unless asset semantics are supplied; automated scoring is not a substitute for human review in PowerPoint.'}
