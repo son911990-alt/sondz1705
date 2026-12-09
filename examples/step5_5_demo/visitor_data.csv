@@ -1,0 +1,10 @@
+dataset,category,value,unit,year,source,source_date
+international_arrivals,2019,18.0,million_visits,2019,Step 5.4.1 demo sample; synthetic illustrative values,not_applicable
+international_arrivals,2023,12.6,million_visits,2023,Step 5.4.1 demo sample; synthetic illustrative values,not_applicable
+international_arrivals,2024,17.6,million_visits,2024,Step 5.4.1 demo sample; synthetic illustrative values,not_applicable
+entry_mode,air,84.4,percent,2024,Step 5.4.1 demo sample; synthetic illustrative values,not_applicable
+entry_mode,road,14.2,percent,2024,Step 5.4.1 demo sample; synthetic illustrative values,not_applicable
+entry_mode,sea,1.4,percent,2024,Step 5.4.1 demo sample; synthetic illustrative values,not_applicable
+source_market,South Korea,4.5,million_visits,2024,Step 5.4.1 demo sample; synthetic illustrative values,not_applicable
+source_market,China,3.7,million_visits,2024,Step 5.4.1 demo sample; synthetic illustrative values,not_applicable
+source_market,Taiwan,1.29,million_visits,2024,Step 5.4.1 demo sample; synthetic illustrative values,not_applicable

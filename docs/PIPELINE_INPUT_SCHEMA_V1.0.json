@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://slideforge.local/schemas/pipeline-input-v1.0.json",
+  "title": "SLIDEFORGE Pipeline Input V1.0",
+  "type": "object",
+  "required": [
+    "project",
+    "dde",
+    "slides"
+  ],
+  "properties": {
+    "project": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "topic": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "audience": {
+          "type": "string"
+        },
+        "delivery_context": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "aspect_ratio": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "dde": {
+      "type": "object",
+      "required": [
+        "style_scores"
+      ],
+      "properties": {
+        "topic": {
+          "type": "string",
+          "minLength": 1
+        },
+        "style_scores": {
+          "type": "object",
+          "required": [
+            "SF-01",
+            "SF-02",
+            "SF-03",
+            "SF-04",
+            "SF-05",
+            "SF-06",
+            "SF-07",
+            "SF-08",
+            "SF-09",
+            "SF-10"
+          ],
+          "properties": {
+            "SF-01": {
+              "$ref": "#/$defs/styleScore"
+            },
+            "SF-02": {
+              "$ref": "#/$defs/styleScore"
+            },
+            "SF-03": {
+              "$ref": "#/$defs/styleScore"
+            },
+            "SF-04": {
+              "$ref": "#/$defs/styleScore"
+            },
+            "SF-05": {
+              "$ref": "#/$defs/styleScore"
+            },
+            "SF-06": {
+              "$ref": "#/$defs/styleScore"
+            },
+            "SF-07": {
+              "$ref": "#/$defs/styleScore"
+            },
+            "SF-08": {
+              "$ref": "#/$defs/styleScore"
+            },
+            "SF-09": {
+              "$ref": "#/$defs/styleScore"
+            },
+            "SF-10": {
+              "$ref": "#/$defs/styleScore"
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "properties": {
+          "slide_id": {
+            "type": "string"
+          },
+          "slide_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "intent": {
+            "type": "string"
+          },
+          "content_type": {
+            "type": "string"
+          },
+          "content_summary": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "layout_variant": {
+            "type": "string"
+          },
+          "objects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "object_id",
+                "object_type",
+                "bounds"
+              ],
+              "properties": {
+                "object_id": {
+                  "type": "string"
+                },
+                "object_type": {
+                  "type": "string"
+                },
+                "bounds": {
+                  "type": "object",
+                  "required": [
+                    "x",
+                    "y",
+                    "w",
+                    "h"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "y": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "w": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 1
+                    },
+                    "h": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "pipeline": {
+      "type": "object",
+      "properties": {
+        "enable_fallbacks": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "styleScore": {
+      "type": "object",
+      "required": [
+        "topic_fit",
+        "purpose_fit",
+        "audience_fit",
+        "content_shape_fit",
+        "delivery_brand_fit"
+      ],
+      "properties": {
+        "topic_fit": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "purpose_fit": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "audience_fit": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "content_shape_fit": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "delivery_brand_fit": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "notes": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

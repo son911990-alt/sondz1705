@@ -1,0 +1,31 @@
+{
+  "project_title": "Bài học kinh tế: Vai trò doanh nghiệp nhà nước",
+  "topic": "Kinh tế học và vai trò doanh nghiệp nhà nước",
+  "purpose": "Giải thích khái niệm, phân loại và đánh giá vai trò hai chiều",
+  "audience": "Học sinh trung học phổ thông",
+  "delivery_context": "Trình chiếu trong lớp học bằng máy chiếu",
+  "language": "vi-VN",
+  "aspect_ratio": "16:9",
+  "allow_secondary": true,
+  "brand_constraints": {
+    "logo_required": false,
+    "mandatory_colors": [],
+    "font_constraints": []
+  },
+  "motion_profile": "M1 Subtle",
+  "image_direction": "Ưu tiên sơ đồ, icon có nghĩa và hình ảnh minh họa đúng chủ đề; không dùng ảnh stock chung chung.",
+  "assumptions": [],
+  "risk_flags": ["Cần gắn nguồn cho số liệu và ví dụ thực tế trước khi dựng PPTX."],
+  "style_scores": {
+    "SF-01": {"topic_fit": 3, "purpose_fit": 3, "audience_fit": 4, "content_shape_fit": 3, "delivery_brand_fit": 4, "notes": {"overall": "Phong cách tối giản phù hợp giới thiệu, nhưng ít tối ưu cho phân loại học thuật."}},
+    "SF-02": {"topic_fit": 5, "purpose_fit": 5, "audience_fit": 5, "content_shape_fit": 5, "delivery_brand_fit": 4, "notes": {"topic_fit": "Chủ đề kinh tế và khái niệm học thuật khớp trực tiếp.", "purpose_fit": "Cards và comparison hỗ trợ giải thích, phân loại, đánh giá.", "overall": "Phù hợp nhất cho deck học thuật."}},
+    "SF-03": {"topic_fit": 1, "purpose_fit": 2, "audience_fit": 3, "content_shape_fit": 2, "delivery_brand_fit": 3, "notes": {"overall": "Không có trọng tâm thiên nhiên hoặc môi trường."}},
+    "SF-04": {"topic_fit": 2, "purpose_fit": 3, "audience_fit": 4, "content_shape_fit": 3, "delivery_brand_fit": 4, "notes": {"overall": "Có thể dùng cho một quy trình nhưng không cần làm ngôn ngữ chủ đạo."}},
+    "SF-05": {"topic_fit": 3, "purpose_fit": 3, "audience_fit": 3, "content_shape_fit": 3, "delivery_brand_fit": 3, "notes": {"overall": "Có thể hợp với phân tích chính sách dài, nhưng ít trực quan hơn academic cards."}},
+    "SF-06": {"topic_fit": 1, "purpose_fit": 1, "audience_fit": 2, "content_shape_fit": 2, "delivery_brand_fit": 2, "notes": {"overall": "Sắc thái mystery không phù hợp chủ đề."}},
+    "SF-07": {"topic_fit": 2, "purpose_fit": 3, "audience_fit": 4, "content_shape_fit": 3, "delivery_brand_fit": 4, "notes": {"overall": "Có thể vui mắt nhưng không cần playful."}},
+    "SF-08": {"topic_fit": 1, "purpose_fit": 1, "audience_fit": 3, "content_shape_fit": 1, "delivery_brand_fit": 3, "notes": {"overall": "Chỉ phù hợp outro, không phù hợp toàn deck."}},
+    "SF-09": {"topic_fit": 1, "purpose_fit": 1, "audience_fit": 3, "content_shape_fit": 2, "delivery_brand_fit": 3, "notes": {"overall": "Không phải câu chuyện hồi ức."}},
+    "SF-10": {"topic_fit": 4.5, "purpose_fit": 5, "audience_fit": 5, "content_shape_fit": 4, "delivery_brand_fit": 4, "notes": {"overall": "Bổ trợ tốt cho slide giải thích và kết luận hành động."}}
+  }
+}

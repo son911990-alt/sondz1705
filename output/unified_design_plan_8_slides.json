@@ -1,0 +1,2548 @@
+{
+  "schema_version": "1.0",
+  "plan_type": "SLIDEFORGE Unified Design Plan",
+  "generated_at": "2026-12-07T15:39:46.635161+00:00",
+  "project_metadata": {
+    "title": "Hệ thống quản lý tri thức số",
+    "purpose": "Giải thích kiến trúc và quy trình vận hành",
+    "audience": "Học sinh và người mới tìm hiểu công nghệ",
+    "delivery_context": "16:9 classroom presentation",
+    "language": "vi-VN",
+    "aspect_ratio": "16:9",
+    "topic": "Kiến trúc hệ thống quản lý tri thức số",
+    "created_at": null,
+    "slide_count": 8
+  },
+  "design_brief": {
+    "schema_version": "1.0",
+    "engine": "SLIDEFORGE DDE Engine",
+    "generated_at": "2026-12-07T15:39:46.631709+00:00",
+    "project": {
+      "project_title": "Hệ thống quản lý tri thức số",
+      "topic": "Kiến trúc hệ thống quản lý tri thức số",
+      "purpose": "Giải thích kiến trúc và quy trình vận hành",
+      "audience": "Học sinh và người mới tìm hiểu công nghệ",
+      "delivery_context": "16:9 classroom presentation",
+      "language": "vi-VN",
+      "aspect_ratio": "16:9"
+    },
+    "design_decision": {
+      "scoring_formula": "sum((criterion_score / 5) * criterion_weight * 5)",
+      "weights": {
+        "topic_fit": 0.3,
+        "purpose_fit": 0.25,
+        "audience_fit": 0.2,
+        "content_shape_fit": 0.15,
+        "delivery_brand_fit": 0.1
+      },
+      "all_style_scores": [
+        {
+          "style_id": "SF-02",
+          "name": "Academic Cards",
+          "score_0_to_5": 4.92,
+          "criteria": {
+            "topic_fit": {
+              "label": "Topic fit",
+              "score_0_to_5": 5.0,
+              "weight": 0.3,
+              "weighted_contribution": 1.5,
+              "rationale": "Upstream assessment supplied 5/5; no criterion-specific rationale was provided."
+            },
+            "purpose_fit": {
+              "label": "Purpose fit",
+              "score_0_to_5": 5.0,
+              "weight": 0.25,
+              "weighted_contribution": 1.25,
+              "rationale": "Upstream assessment supplied 5/5; no criterion-specific rationale was provided."
+            },
+            "audience_fit": {
+              "label": "Audience fit",
+              "score_0_to_5": 5.0,
+              "weight": 0.2,
+              "weighted_contribution": 1.0,
+              "rationale": "Upstream assessment supplied 5/5; no criterion-specific rationale was provided."
+            },
+            "content_shape_fit": {
+              "label": "Content-shape fit",
+              "score_0_to_5": 4.8,
+              "weight": 0.15,
+              "weighted_contribution": 0.72,
+              "rationale": "Upstream assessment supplied 4.8/5; no criterion-specific rationale was provided."
+            },
+            "delivery_brand_fit": {
+              "label": "Delivery/brand fit",
+              "score_0_to_5": 4.5,
+              "weight": 0.1,
+              "weighted_contribution": 0.45,
+              "rationale": "Upstream assessment supplied 4.5/5; no criterion-specific rationale was provided."
+            }
+          },
+          "selection_notes": null
+        },
+        {
+          "style_id": "SF-01",
+          "name": "Minimal Product Story",
+          "score_0_to_5": 3.7,
+          "criteria": {
+            "topic_fit": {
+              "label": "Topic fit",
+              "score_0_to_5": 3.7,
+              "weight": 0.3,
+              "weighted_contribution": 1.11,
+              "rationale": "Upstream assessment supplied 3.7/5; no criterion-specific rationale was provided."
+            },
+            "purpose_fit": {
+              "label": "Purpose fit",
+              "score_0_to_5": 3.7,
+              "weight": 0.25,
+              "weighted_contribution": 0.925,
+              "rationale": "Upstream assessment supplied 3.7/5; no criterion-specific rationale was provided."
+            },
+            "audience_fit": {
+              "label": "Audience fit",
+              "score_0_to_5": 3.7,
+              "weight": 0.2,
+              "weighted_contribution": 0.74,
+              "rationale": "Upstream assessment supplied 3.7/5; no criterion-specific rationale was provided."
+            },
+            "content_shape_fit": {
+              "label": "Content-shape fit",
+              "score_0_to_5": 3.7,
+              "weight": 0.15,
+              "weighted_contribution": 0.555,
+              "rationale": "Upstream assessment supplied 3.7/5; no criterion-specific rationale was provided."
+            },
+            "delivery_brand_fit": {
+              "label": "Delivery/brand fit",
+              "score_0_to_5": 3.7,
+              "weight": 0.1,
+              "weighted_contribution": 0.37,
+              "rationale": "Upstream assessment supplied 3.7/5; no criterion-specific rationale was provided."
+            }
+          },
+          "selection_notes": null
+        },
+        {
+          "style_id": "SF-10",
+          "name": "Educational Motion",
+          "score_0_to_5": 3.5,
+          "criteria": {
+            "topic_fit": {
+              "label": "Topic fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.3,
+              "weighted_contribution": 1.05,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "purpose_fit": {
+              "label": "Purpose fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.25,
+              "weighted_contribution": 0.875,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "audience_fit": {
+              "label": "Audience fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.2,
+              "weighted_contribution": 0.7,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "content_shape_fit": {
+              "label": "Content-shape fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.15,
+              "weighted_contribution": 0.525,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "delivery_brand_fit": {
+              "label": "Delivery/brand fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.1,
+              "weighted_contribution": 0.35,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            }
+          },
+          "selection_notes": null
+        },
+        {
+          "style_id": "SF-04",
+          "name": "Aqua Morph Narrative",
+          "score_0_to_5": 3.5,
+          "criteria": {
+            "topic_fit": {
+              "label": "Topic fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.3,
+              "weighted_contribution": 1.05,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "purpose_fit": {
+              "label": "Purpose fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.25,
+              "weighted_contribution": 0.875,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "audience_fit": {
+              "label": "Audience fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.2,
+              "weighted_contribution": 0.7,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "content_shape_fit": {
+              "label": "Content-shape fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.15,
+              "weighted_contribution": 0.525,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "delivery_brand_fit": {
+              "label": "Delivery/brand fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.1,
+              "weighted_contribution": 0.35,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            }
+          },
+          "selection_notes": null
+        },
+        {
+          "style_id": "SF-05",
+          "name": "Editorial / Historical",
+          "score_0_to_5": 3.5,
+          "criteria": {
+            "topic_fit": {
+              "label": "Topic fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.3,
+              "weighted_contribution": 1.05,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "purpose_fit": {
+              "label": "Purpose fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.25,
+              "weighted_contribution": 0.875,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "audience_fit": {
+              "label": "Audience fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.2,
+              "weighted_contribution": 0.7,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "content_shape_fit": {
+              "label": "Content-shape fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.15,
+              "weighted_contribution": 0.525,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "delivery_brand_fit": {
+              "label": "Delivery/brand fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.1,
+              "weighted_contribution": 0.35,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            }
+          },
+          "selection_notes": null
+        },
+        {
+          "style_id": "SF-08",
+          "name": "Stage Outro",
+          "score_0_to_5": 3.5,
+          "criteria": {
+            "topic_fit": {
+              "label": "Topic fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.3,
+              "weighted_contribution": 1.05,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "purpose_fit": {
+              "label": "Purpose fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.25,
+              "weighted_contribution": 0.875,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "audience_fit": {
+              "label": "Audience fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.2,
+              "weighted_contribution": 0.7,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "content_shape_fit": {
+              "label": "Content-shape fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.15,
+              "weighted_contribution": 0.525,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "delivery_brand_fit": {
+              "label": "Delivery/brand fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.1,
+              "weighted_contribution": 0.35,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            }
+          },
+          "selection_notes": null
+        },
+        {
+          "style_id": "SF-03",
+          "name": "Cinematic Nature",
+          "score_0_to_5": 3.5,
+          "criteria": {
+            "topic_fit": {
+              "label": "Topic fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.3,
+              "weighted_contribution": 1.05,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "purpose_fit": {
+              "label": "Purpose fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.25,
+              "weighted_contribution": 0.875,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "audience_fit": {
+              "label": "Audience fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.2,
+              "weighted_contribution": 0.7,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "content_shape_fit": {
+              "label": "Content-shape fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.15,
+              "weighted_contribution": 0.525,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "delivery_brand_fit": {
+              "label": "Delivery/brand fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.1,
+              "weighted_contribution": 0.35,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            }
+          },
+          "selection_notes": null
+        },
+        {
+          "style_id": "SF-06",
+          "name": "Sepia Mystery",
+          "score_0_to_5": 3.5,
+          "criteria": {
+            "topic_fit": {
+              "label": "Topic fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.3,
+              "weighted_contribution": 1.05,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "purpose_fit": {
+              "label": "Purpose fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.25,
+              "weighted_contribution": 0.875,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "audience_fit": {
+              "label": "Audience fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.2,
+              "weighted_contribution": 0.7,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "content_shape_fit": {
+              "label": "Content-shape fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.15,
+              "weighted_contribution": 0.525,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "delivery_brand_fit": {
+              "label": "Delivery/brand fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.1,
+              "weighted_contribution": 0.35,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            }
+          },
+          "selection_notes": null
+        },
+        {
+          "style_id": "SF-07",
+          "name": "Pastel Playful",
+          "score_0_to_5": 3.5,
+          "criteria": {
+            "topic_fit": {
+              "label": "Topic fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.3,
+              "weighted_contribution": 1.05,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "purpose_fit": {
+              "label": "Purpose fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.25,
+              "weighted_contribution": 0.875,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "audience_fit": {
+              "label": "Audience fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.2,
+              "weighted_contribution": 0.7,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "content_shape_fit": {
+              "label": "Content-shape fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.15,
+              "weighted_contribution": 0.525,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "delivery_brand_fit": {
+              "label": "Delivery/brand fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.1,
+              "weighted_contribution": 0.35,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            }
+          },
+          "selection_notes": null
+        },
+        {
+          "style_id": "SF-09",
+          "name": "Warm Memory",
+          "score_0_to_5": 3.5,
+          "criteria": {
+            "topic_fit": {
+              "label": "Topic fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.3,
+              "weighted_contribution": 1.05,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "purpose_fit": {
+              "label": "Purpose fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.25,
+              "weighted_contribution": 0.875,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "audience_fit": {
+              "label": "Audience fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.2,
+              "weighted_contribution": 0.7,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "content_shape_fit": {
+              "label": "Content-shape fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.15,
+              "weighted_contribution": 0.525,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            },
+            "delivery_brand_fit": {
+              "label": "Delivery/brand fit",
+              "score_0_to_5": 3.5,
+              "weight": 0.1,
+              "weighted_contribution": 0.35,
+              "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+            }
+          },
+          "selection_notes": null
+        }
+      ],
+      "primary_style": {
+        "style_id": "SF-02",
+        "name": "Academic Cards",
+        "selection_source": "dde_score",
+        "score_0_to_5": 4.92,
+        "selection_rationale": "Highest weighted score among the ten registered styles."
+      },
+      "secondary_style": null,
+      "confidence": "high",
+      "missing_fields": []
+    },
+    "design_tokens": {
+      "palette": {
+        "primary": [
+          "#0D1E39",
+          "#2264AA"
+        ],
+        "secondary": [
+          "#F4F7FB",
+          "#FFFFFF"
+        ],
+        "accent": [
+          "#F5B841"
+        ]
+      },
+      "font_pair": {
+        "title": [
+          "Aptos Display",
+          "Montserrat SemiBold"
+        ],
+        "body": [
+          "Aptos",
+          "Be Vietnam Pro"
+        ]
+      },
+      "spacing": "4 / 8 / 12 / 16 / 24 / 32 / 48 pt",
+      "canvas": "16:9",
+      "safe_area": "5–7% each edge",
+      "grid": "12 logical columns; 2–3% gutter",
+      "typography_reference": {
+        "display": "34–52 pt",
+        "slide_title": "26–34 pt",
+        "section_title": "17–23 pt",
+        "body": "16–21 pt",
+        "caption": "10–13 pt",
+        "data_label": "12–16 pt"
+      }
+    },
+    "style_guidance": {
+      "use_cases": [
+        "lesson",
+        "concept",
+        "economics",
+        "law",
+        "report",
+        "classification",
+        "roles"
+      ],
+      "content_affinity": [
+        "definition",
+        "classification",
+        "pros and cons",
+        "roles",
+        "statistics",
+        "academic"
+      ],
+      "anti_patterns": [
+        "long paragraphs inside cards",
+        "too many cards on one slide"
+      ],
+      "motion_policy": "Fade by default; Morph when cards/charts expand from overview to detail; Push only for linear chapter change."
+    },
+    "narrative_plan": [],
+    "slide_plan": [
+      {
+        "slide_id": "slide-01",
+        "slide_number": 1,
+        "title": "Tổng quan hệ thống",
+        "intent": "opening",
+        "content_type": "statement",
+        "content_summary": "Giới thiệu chủ đề và mục tiêu của bài trình bày.",
+        "text": "Giới thiệu chủ đề và mục tiêu của bài trình bày.",
+        "has_image": true,
+        "has_chart": false
+      },
+      {
+        "slide_id": "slide-02",
+        "slide_number": 2,
+        "title": "Khái niệm cốt lõi",
+        "intent": "definition",
+        "content_type": "definition",
+        "content_summary": "Định nghĩa và phạm vi của hệ thống.",
+        "text": "Định nghĩa và phạm vi của hệ thống.",
+        "has_image": false,
+        "has_chart": false
+      },
+      {
+        "slide_id": "slide-03",
+        "slide_number": 3,
+        "title": "Các thành phần chính",
+        "intent": "classification",
+        "content_type": "classification",
+        "content_summary": "Phân loại các module và chức năng.",
+        "text": "Phân loại các module và chức năng.",
+        "has_image": false,
+        "has_chart": false
+      },
+      {
+        "slide_id": "slide-04",
+        "slide_number": 4,
+        "title": "Kiến trúc tổng thể",
+        "intent": "structure",
+        "content_type": "structure",
+        "content_summary": "Mối quan hệ giữa các lớp xử lý.",
+        "text": "Mối quan hệ giữa các lớp xử lý.",
+        "has_image": true,
+        "has_chart": false
+      },
+      {
+        "slide_id": "slide-05",
+        "slide_number": 5,
+        "title": "Quy trình vận hành",
+        "intent": "steps",
+        "content_type": "process",
+        "content_summary": "Các bước xử lý dữ liệu theo trình tự.",
+        "text": "Các bước xử lý dữ liệu theo trình tự.",
+        "has_image": false,
+        "has_chart": false
+      },
+      {
+        "slide_id": "slide-06",
+        "slide_number": 6,
+        "title": "Chỉ số minh họa",
+        "intent": "statistics",
+        "content_type": "data",
+        "content_summary": "Một số chỉ số giả lập để minh họa cách đọc dữ liệu.",
+        "text": "Một số chỉ số giả lập để minh họa cách đọc dữ liệu.",
+        "has_image": false,
+        "has_chart": true
+      },
+      {
+        "slide_id": "slide-07",
+        "slide_number": 7,
+        "title": "Đối chiếu phương án",
+        "intent": "comparison",
+        "content_type": "comparison",
+        "content_summary": "So sánh cách tiếp cận và đánh đổi.",
+        "text": "So sánh cách tiếp cận và đánh đổi.",
+        "has_image": false,
+        "has_chart": false
+      },
+      {
+        "slide_id": "slide-08",
+        "slide_number": 8,
+        "title": "Kết luận và bước tiếp theo",
+        "intent": "conclusion",
+        "content_type": "summary",
+        "content_summary": "Tóm tắt thông điệp và hành động tiếp theo.",
+        "text": "Tóm tắt thông điệp và hành động tiếp theo.",
+        "has_image": true,
+        "has_chart": false
+      }
+    ],
+    "image_direction": "Not specified; choose only assets with a clear explanatory, evidential, contextual or narrative role.",
+    "motion_policy": {
+      "requested_profile": "M2 Narrative",
+      "style_guidance": "Fade by default; Morph when cards/charts expand from overview to detail; Push only for linear chapter change.",
+      "verification_default": "V0 – Concept only until implementation evidence exists."
+    },
+    "brand_constraints": {},
+    "assumptions": [],
+    "risk_flags": [],
+    "implementation_status": {
+      "dde_scoring": "implemented",
+      "style_registry": "implemented",
+      "layout_registry": "implemented_v1.0",
+      "layout_selection_engine": "implemented_v1.0",
+      "layout_variation_engine": "implemented_v1.0",
+      "motion_planner": "not_implemented_in_phase_02_6_step_1",
+      "pptx_runtime_verification": "not_performed"
+    }
+  },
+  "selected_style": {
+    "style_id": "SF-02",
+    "name": "Academic Cards",
+    "selection_source": "dde_score",
+    "score_0_to_5": 4.92,
+    "selection_rationale": "Highest weighted score among the ten registered styles."
+  },
+  "asset_library": {},
+  "asset_sources": {},
+  "visual_theme": null,
+  "global_design_tokens": {
+    "palette": {
+      "primary": [
+        "#0D1E39",
+        "#2264AA"
+      ],
+      "secondary": [
+        "#F4F7FB",
+        "#FFFFFF"
+      ],
+      "accent": [
+        "#F5B841"
+      ]
+    },
+    "font_pair": {
+      "title": [
+        "Aptos Display",
+        "Montserrat SemiBold"
+      ],
+      "body": [
+        "Aptos",
+        "Be Vietnam Pro"
+      ]
+    },
+    "spacing": "4 / 8 / 12 / 16 / 24 / 32 / 48 pt",
+    "canvas": "16:9",
+    "safe_area": "5–7% each edge",
+    "grid": "12 logical columns; 2–3% gutter",
+    "typography_reference": {
+      "display": "34–52 pt",
+      "slide_title": "26–34 pt",
+      "section_title": "17–23 pt",
+      "body": "16–21 pt",
+      "caption": "10–13 pt",
+      "data_label": "12–16 pt"
+    }
+  },
+  "slide_structure": [
+    {
+      "slide_id": "slide-01",
+      "slide_number": 1,
+      "title": "Tổng quan hệ thống",
+      "intent": "opening",
+      "content_type": "statement",
+      "content_summary": "Giới thiệu chủ đề và mục tiêu của bài trình bày.",
+      "text": "Giới thiệu chủ đề và mục tiêu của bài trình bày.",
+      "has_image": true,
+      "has_chart": false
+    },
+    {
+      "slide_id": "slide-02",
+      "slide_number": 2,
+      "title": "Khái niệm cốt lõi",
+      "intent": "definition",
+      "content_type": "definition",
+      "content_summary": "Định nghĩa và phạm vi của hệ thống.",
+      "text": "Định nghĩa và phạm vi của hệ thống.",
+      "has_image": false,
+      "has_chart": false
+    },
+    {
+      "slide_id": "slide-03",
+      "slide_number": 3,
+      "title": "Các thành phần chính",
+      "intent": "classification",
+      "content_type": "classification",
+      "content_summary": "Phân loại các module và chức năng.",
+      "text": "Phân loại các module và chức năng.",
+      "has_image": false,
+      "has_chart": false
+    },
+    {
+      "slide_id": "slide-04",
+      "slide_number": 4,
+      "title": "Kiến trúc tổng thể",
+      "intent": "structure",
+      "content_type": "structure",
+      "content_summary": "Mối quan hệ giữa các lớp xử lý.",
+      "text": "Mối quan hệ giữa các lớp xử lý.",
+      "has_image": true,
+      "has_chart": false
+    },
+    {
+      "slide_id": "slide-05",
+      "slide_number": 5,
+      "title": "Quy trình vận hành",
+      "intent": "steps",
+      "content_type": "process",
+      "content_summary": "Các bước xử lý dữ liệu theo trình tự.",
+      "text": "Các bước xử lý dữ liệu theo trình tự.",
+      "has_image": false,
+      "has_chart": false
+    },
+    {
+      "slide_id": "slide-06",
+      "slide_number": 6,
+      "title": "Chỉ số minh họa",
+      "intent": "statistics",
+      "content_type": "data",
+      "content_summary": "Một số chỉ số giả lập để minh họa cách đọc dữ liệu.",
+      "text": "Một số chỉ số giả lập để minh họa cách đọc dữ liệu.",
+      "has_image": false,
+      "has_chart": true
+    },
+    {
+      "slide_id": "slide-07",
+      "slide_number": 7,
+      "title": "Đối chiếu phương án",
+      "intent": "comparison",
+      "content_type": "comparison",
+      "content_summary": "So sánh cách tiếp cận và đánh đổi.",
+      "text": "So sánh cách tiếp cận và đánh đổi.",
+      "has_image": false,
+      "has_chart": false
+    },
+    {
+      "slide_id": "slide-08",
+      "slide_number": 8,
+      "title": "Kết luận và bước tiếp theo",
+      "intent": "conclusion",
+      "content_type": "summary",
+      "content_summary": "Tóm tắt thông điệp và hành động tiếp theo.",
+      "text": "Tóm tắt thông điệp và hành động tiếp theo.",
+      "has_image": true,
+      "has_chart": false
+    }
+  ],
+  "layout_map": {
+    "schema_version": "1.0",
+    "engine": "SLIDEFORGE Layout Selection Engine",
+    "primary_style_id": "SF-02",
+    "slide_layout_map": [
+      {
+        "slide_number": 1,
+        "intent": "opening",
+        "key_message": null,
+        "layout_id": "L-01",
+        "layout_name": "Hero slide",
+        "selection_score": 17.0,
+        "selection_reason": "Highest rule-based content-shape fit after repetition control.",
+        "repetition_avoided": false,
+        "alternative_layout_ids": [
+          "L-09"
+        ],
+        "primary_style_id": "SF-02"
+      },
+      {
+        "slide_number": 2,
+        "intent": "definition",
+        "key_message": null,
+        "layout_id": "L-02",
+        "layout_name": "Split-screen",
+        "selection_score": 17.0,
+        "selection_reason": "Highest rule-based content-shape fit after repetition control.",
+        "repetition_avoided": false,
+        "alternative_layout_ids": [
+          "L-01"
+        ],
+        "primary_style_id": "SF-02"
+      },
+      {
+        "slide_number": 3,
+        "intent": "classification",
+        "key_message": null,
+        "layout_id": "L-03",
+        "layout_name": "Academic cards",
+        "selection_score": 17.0,
+        "selection_reason": "Highest rule-based content-shape fit after repetition control.",
+        "repetition_avoided": false,
+        "alternative_layout_ids": [
+          "L-05"
+        ],
+        "primary_style_id": "SF-02"
+      },
+      {
+        "slide_number": 4,
+        "intent": "structure",
+        "key_message": null,
+        "layout_id": "L-05",
+        "layout_name": "Infographic",
+        "selection_score": 17.0,
+        "selection_reason": "Highest rule-based content-shape fit after repetition control.",
+        "repetition_avoided": false,
+        "alternative_layout_ids": [
+          "L-07"
+        ],
+        "primary_style_id": "SF-02"
+      },
+      {
+        "slide_number": 5,
+        "intent": "steps",
+        "key_message": null,
+        "layout_id": "L-11",
+        "layout_name": "Process diagram",
+        "selection_score": 18.0,
+        "selection_reason": "Highest rule-based content-shape fit after repetition control.",
+        "repetition_avoided": false,
+        "alternative_layout_ids": [
+          "L-01"
+        ],
+        "primary_style_id": "SF-02"
+      },
+      {
+        "slide_number": 6,
+        "intent": "statistics",
+        "key_message": null,
+        "layout_id": "L-06",
+        "layout_name": "Data visualization",
+        "selection_score": 23.0,
+        "selection_reason": "Highest rule-based content-shape fit after repetition control.",
+        "repetition_avoided": false,
+        "alternative_layout_ids": [
+          "L-01"
+        ],
+        "primary_style_id": "SF-02"
+      },
+      {
+        "slide_number": 7,
+        "intent": "comparison",
+        "key_message": null,
+        "layout_id": "L-08",
+        "layout_name": "Comparison",
+        "selection_score": 14.0,
+        "selection_reason": "Highest rule-based content-shape fit after repetition control.",
+        "repetition_avoided": false,
+        "alternative_layout_ids": [
+          "L-01"
+        ],
+        "primary_style_id": "SF-02"
+      },
+      {
+        "slide_number": 8,
+        "intent": "conclusion",
+        "key_message": null,
+        "layout_id": "L-12",
+        "layout_name": "Summary slide",
+        "selection_score": 18.0,
+        "selection_reason": "Highest rule-based content-shape fit after repetition control.",
+        "repetition_avoided": false,
+        "alternative_layout_ids": [
+          "L-07"
+        ],
+        "primary_style_id": "SF-02"
+      }
+    ],
+    "repetition_audit": {
+      "consecutive_duplicate_count": 0,
+      "repetition_control_enabled": true
+    }
+  },
+  "layout_variations": [
+    {
+      "slide_number": 1,
+      "slide_id": "slide-01",
+      "layout_id": "L-01",
+      "requested_variant": "balanced",
+      "fallback_used": false,
+      "variation": {
+        "schema_version": "1.0",
+        "layout_id": "L-01",
+        "layout_name": "Hero slide",
+        "variant": "balanced",
+        "canvas": {
+          "aspect_ratio": "16:9",
+          "coordinate_system": "normalized_0_to_1"
+        },
+        "content_density": "low",
+        "asset_flags": {
+          "has_image": true,
+          "has_chart": false
+        },
+        "zones": {
+          "zone_1": {
+            "role": "title",
+            "x": 0.08,
+            "y": 0.12,
+            "w": 0.62,
+            "h": 0.24
+          },
+          "zone_2": {
+            "role": "message",
+            "x": 0.08,
+            "y": 0.4,
+            "w": 0.56,
+            "h": 0.25
+          },
+          "zone_3": {
+            "role": "visual",
+            "x": 0.68,
+            "y": 0.18,
+            "w": 0.33,
+            "h": 0.7
+          }
+        },
+        "design_tokens": {
+          "palette": {
+            "primary": [
+              "#0D1E39",
+              "#2264AA"
+            ],
+            "secondary": [
+              "#F4F7FB",
+              "#FFFFFF"
+            ],
+            "accent": [
+              "#F5B841"
+            ]
+          },
+          "font_pair": {
+            "title": [
+              "Aptos Display",
+              "Montserrat SemiBold"
+            ],
+            "body": [
+              "Aptos",
+              "Be Vietnam Pro"
+            ]
+          },
+          "spacing": "4 / 8 / 12 / 16 / 24 / 32 / 48 pt",
+          "canvas": "16:9",
+          "safe_area": "5–7% each edge",
+          "grid": "12 logical columns; 2–3% gutter",
+          "typography_reference": {
+            "display": "34–52 pt",
+            "slide_title": "26–34 pt",
+            "section_title": "17–23 pt",
+            "body": "16–21 pt",
+            "caption": "10–13 pt",
+            "data_label": "12–16 pt"
+          }
+        },
+        "consistency_rules": [
+          "Preserve the same typography, palette, spacing scale and safe-area tokens across variants.",
+          "Do not crop or shrink text below the Design Brief typography scale.",
+          "Repositioning must not change semantic reading order."
+        ]
+      }
+    },
+    {
+      "slide_number": 2,
+      "slide_id": "slide-02",
+      "layout_id": "L-02",
+      "requested_variant": "balanced",
+      "fallback_used": false,
+      "variation": {
+        "schema_version": "1.0",
+        "layout_id": "L-02",
+        "layout_name": "Split-screen",
+        "variant": "balanced",
+        "canvas": {
+          "aspect_ratio": "16:9",
+          "coordinate_system": "normalized_0_to_1"
+        },
+        "content_density": "low",
+        "asset_flags": {
+          "has_image": false,
+          "has_chart": false
+        },
+        "zones": {
+          "zone_1": {
+            "role": "content",
+            "x": 0.08,
+            "y": 0.18,
+            "w": 0.4,
+            "h": 0.68
+          },
+          "zone_2": {
+            "role": "support",
+            "x": 0.54,
+            "y": 0.18,
+            "w": 0.38,
+            "h": 0.68
+          },
+          "zone_3": {
+            "role": "visual",
+            "x": 0.56,
+            "y": 0.22,
+            "w": 0.34,
+            "h": 0.58
+          }
+        },
+        "design_tokens": {
+          "palette": {
+            "primary": [
+              "#0D1E39",
+              "#2264AA"
+            ],
+            "secondary": [
+              "#F4F7FB",
+              "#FFFFFF"
+            ],
+            "accent": [
+              "#F5B841"
+            ]
+          },
+          "font_pair": {
+            "title": [
+              "Aptos Display",
+              "Montserrat SemiBold"
+            ],
+            "body": [
+              "Aptos",
+              "Be Vietnam Pro"
+            ]
+          },
+          "spacing": "4 / 8 / 12 / 16 / 24 / 32 / 48 pt",
+          "canvas": "16:9",
+          "safe_area": "5–7% each edge",
+          "grid": "12 logical columns; 2–3% gutter",
+          "typography_reference": {
+            "display": "34–52 pt",
+            "slide_title": "26–34 pt",
+            "section_title": "17–23 pt",
+            "body": "16–21 pt",
+            "caption": "10–13 pt",
+            "data_label": "12–16 pt"
+          }
+        },
+        "consistency_rules": [
+          "Preserve the same typography, palette, spacing scale and safe-area tokens across variants.",
+          "Do not crop or shrink text below the Design Brief typography scale.",
+          "Repositioning must not change semantic reading order."
+        ]
+      }
+    },
+    {
+      "slide_number": 3,
+      "slide_id": "slide-03",
+      "layout_id": "L-03",
+      "requested_variant": "balanced",
+      "fallback_used": false,
+      "variation": {
+        "schema_version": "1.0",
+        "layout_id": "L-03",
+        "layout_name": "Academic cards",
+        "variant": "balanced",
+        "canvas": {
+          "aspect_ratio": "16:9",
+          "coordinate_system": "normalized_0_to_1"
+        },
+        "content_density": "low",
+        "asset_flags": {
+          "has_image": false,
+          "has_chart": false
+        },
+        "zones": {
+          "zone_1": {
+            "role": "cards",
+            "x": 0.08,
+            "y": 0.28,
+            "w": 0.84,
+            "h": 0.58
+          },
+          "zone_2": {
+            "role": "title",
+            "x": 0.08,
+            "y": 0.1,
+            "w": 0.84,
+            "h": 0.13
+          },
+          "zone_3": {
+            "role": "visual",
+            "x": 0.1,
+            "y": 0.34,
+            "w": 0.18,
+            "h": 0.3
+          }
+        },
+        "design_tokens": {
+          "palette": {
+            "primary": [
+              "#0D1E39",
+              "#2264AA"
+            ],
+            "secondary": [
+              "#F4F7FB",
+              "#FFFFFF"
+            ],
+            "accent": [
+              "#F5B841"
+            ]
+          },
+          "font_pair": {
+            "title": [
+              "Aptos Display",
+              "Montserrat SemiBold"
+            ],
+            "body": [
+              "Aptos",
+              "Be Vietnam Pro"
+            ]
+          },
+          "spacing": "4 / 8 / 12 / 16 / 24 / 32 / 48 pt",
+          "canvas": "16:9",
+          "safe_area": "5–7% each edge",
+          "grid": "12 logical columns; 2–3% gutter",
+          "typography_reference": {
+            "display": "34–52 pt",
+            "slide_title": "26–34 pt",
+            "section_title": "17–23 pt",
+            "body": "16–21 pt",
+            "caption": "10–13 pt",
+            "data_label": "12–16 pt"
+          }
+        },
+        "consistency_rules": [
+          "Preserve the same typography, palette, spacing scale and safe-area tokens across variants.",
+          "Do not crop or shrink text below the Design Brief typography scale.",
+          "Repositioning must not change semantic reading order."
+        ]
+      }
+    },
+    {
+      "slide_number": 4,
+      "slide_id": "slide-04",
+      "layout_id": "L-05",
+      "requested_variant": "balanced",
+      "fallback_used": false,
+      "variation": {
+        "schema_version": "1.0",
+        "layout_id": "L-05",
+        "layout_name": "Infographic",
+        "variant": "balanced",
+        "canvas": {
+          "aspect_ratio": "16:9",
+          "coordinate_system": "normalized_0_to_1"
+        },
+        "content_density": "low",
+        "asset_flags": {
+          "has_image": true,
+          "has_chart": false
+        },
+        "zones": {
+          "zone_1": {
+            "role": "diagram",
+            "x": 0.16,
+            "y": 0.24,
+            "w": 0.68,
+            "h": 0.62
+          },
+          "zone_2": {
+            "role": "title",
+            "x": 0.08,
+            "y": 0.08,
+            "w": 0.84,
+            "h": 0.13
+          },
+          "zone_3": {
+            "role": "legend",
+            "x": 0.08,
+            "y": 0.82,
+            "w": 0.84,
+            "h": 0.1
+          }
+        },
+        "design_tokens": {
+          "palette": {
+            "primary": [
+              "#0D1E39",
+              "#2264AA"
+            ],
+            "secondary": [
+              "#F4F7FB",
+              "#FFFFFF"
+            ],
+            "accent": [
+              "#F5B841"
+            ]
+          },
+          "font_pair": {
+            "title": [
+              "Aptos Display",
+              "Montserrat SemiBold"
+            ],
+            "body": [
+              "Aptos",
+              "Be Vietnam Pro"
+            ]
+          },
+          "spacing": "4 / 8 / 12 / 16 / 24 / 32 / 48 pt",
+          "canvas": "16:9",
+          "safe_area": "5–7% each edge",
+          "grid": "12 logical columns; 2–3% gutter",
+          "typography_reference": {
+            "display": "34–52 pt",
+            "slide_title": "26–34 pt",
+            "section_title": "17–23 pt",
+            "body": "16–21 pt",
+            "caption": "10–13 pt",
+            "data_label": "12–16 pt"
+          }
+        },
+        "consistency_rules": [
+          "Preserve the same typography, palette, spacing scale and safe-area tokens across variants.",
+          "Do not crop or shrink text below the Design Brief typography scale.",
+          "Repositioning must not change semantic reading order."
+        ]
+      }
+    },
+    {
+      "slide_number": 5,
+      "slide_id": "slide-05",
+      "layout_id": "L-11",
+      "requested_variant": "balanced",
+      "fallback_used": false,
+      "variation": {
+        "schema_version": "1.0",
+        "layout_id": "L-11",
+        "layout_name": "Process diagram",
+        "variant": "balanced",
+        "canvas": {
+          "aspect_ratio": "16:9",
+          "coordinate_system": "normalized_0_to_1"
+        },
+        "content_density": "low",
+        "asset_flags": {
+          "has_image": false,
+          "has_chart": false
+        },
+        "zones": {
+          "zone_1": {
+            "role": "process",
+            "x": 0.08,
+            "y": 0.28,
+            "w": 0.84,
+            "h": 0.52
+          },
+          "zone_2": {
+            "role": "title",
+            "x": 0.08,
+            "y": 0.1,
+            "w": 0.84,
+            "h": 0.12
+          },
+          "zone_3": {
+            "role": "support",
+            "x": 0.08,
+            "y": 0.83,
+            "w": 0.84,
+            "h": 0.08
+          }
+        },
+        "design_tokens": {
+          "palette": {
+            "primary": [
+              "#0D1E39",
+              "#2264AA"
+            ],
+            "secondary": [
+              "#F4F7FB",
+              "#FFFFFF"
+            ],
+            "accent": [
+              "#F5B841"
+            ]
+          },
+          "font_pair": {
+            "title": [
+              "Aptos Display",
+              "Montserrat SemiBold"
+            ],
+            "body": [
+              "Aptos",
+              "Be Vietnam Pro"
+            ]
+          },
+          "spacing": "4 / 8 / 12 / 16 / 24 / 32 / 48 pt",
+          "canvas": "16:9",
+          "safe_area": "5–7% each edge",
+          "grid": "12 logical columns; 2–3% gutter",
+          "typography_reference": {
+            "display": "34–52 pt",
+            "slide_title": "26–34 pt",
+            "section_title": "17–23 pt",
+            "body": "16–21 pt",
+            "caption": "10–13 pt",
+            "data_label": "12–16 pt"
+          }
+        },
+        "consistency_rules": [
+          "Preserve the same typography, palette, spacing scale and safe-area tokens across variants.",
+          "Do not crop or shrink text below the Design Brief typography scale.",
+          "Repositioning must not change semantic reading order."
+        ]
+      }
+    },
+    {
+      "slide_number": 6,
+      "slide_id": "slide-06",
+      "layout_id": "L-06",
+      "requested_variant": "balanced",
+      "fallback_used": false,
+      "variation": {
+        "schema_version": "1.0",
+        "layout_id": "L-06",
+        "layout_name": "Data visualization",
+        "variant": "balanced",
+        "canvas": {
+          "aspect_ratio": "16:9",
+          "coordinate_system": "normalized_0_to_1"
+        },
+        "content_density": "low",
+        "asset_flags": {
+          "has_image": false,
+          "has_chart": true
+        },
+        "zones": {
+          "zone_1": {
+            "role": "chart",
+            "x": 0.1,
+            "y": 0.24,
+            "w": 0.8,
+            "h": 0.58
+          },
+          "zone_2": {
+            "role": "insight",
+            "x": 0.1,
+            "y": 0.1,
+            "w": 0.8,
+            "h": 0.12
+          },
+          "zone_3": {
+            "role": "source",
+            "x": 0.1,
+            "y": 0.85,
+            "w": 0.8,
+            "h": 0.07
+          }
+        },
+        "design_tokens": {
+          "palette": {
+            "primary": [
+              "#0D1E39",
+              "#2264AA"
+            ],
+            "secondary": [
+              "#F4F7FB",
+              "#FFFFFF"
+            ],
+            "accent": [
+              "#F5B841"
+            ]
+          },
+          "font_pair": {
+            "title": [
+              "Aptos Display",
+              "Montserrat SemiBold"
+            ],
+            "body": [
+              "Aptos",
+              "Be Vietnam Pro"
+            ]
+          },
+          "spacing": "4 / 8 / 12 / 16 / 24 / 32 / 48 pt",
+          "canvas": "16:9",
+          "safe_area": "5–7% each edge",
+          "grid": "12 logical columns; 2–3% gutter",
+          "typography_reference": {
+            "display": "34–52 pt",
+            "slide_title": "26–34 pt",
+            "section_title": "17–23 pt",
+            "body": "16–21 pt",
+            "caption": "10–13 pt",
+            "data_label": "12–16 pt"
+          }
+        },
+        "consistency_rules": [
+          "Preserve the same typography, palette, spacing scale and safe-area tokens across variants.",
+          "Do not crop or shrink text below the Design Brief typography scale.",
+          "Repositioning must not change semantic reading order."
+        ]
+      }
+    },
+    {
+      "slide_number": 7,
+      "slide_id": "slide-07",
+      "layout_id": "L-08",
+      "requested_variant": "balanced",
+      "fallback_used": false,
+      "variation": {
+        "schema_version": "1.0",
+        "layout_id": "L-08",
+        "layout_name": "Comparison",
+        "variant": "balanced",
+        "canvas": {
+          "aspect_ratio": "16:9",
+          "coordinate_system": "normalized_0_to_1"
+        },
+        "content_density": "low",
+        "asset_flags": {
+          "has_image": false,
+          "has_chart": false
+        },
+        "zones": {
+          "zone_1": {
+            "role": "left",
+            "x": 0.08,
+            "y": 0.26,
+            "w": 0.4,
+            "h": 0.58
+          },
+          "zone_2": {
+            "role": "right",
+            "x": 0.52,
+            "y": 0.26,
+            "w": 0.4,
+            "h": 0.58
+          },
+          "zone_3": {
+            "role": "title",
+            "x": 0.08,
+            "y": 0.1,
+            "w": 0.84,
+            "h": 0.12
+          }
+        },
+        "design_tokens": {
+          "palette": {
+            "primary": [
+              "#0D1E39",
+              "#2264AA"
+            ],
+            "secondary": [
+              "#F4F7FB",
+              "#FFFFFF"
+            ],
+            "accent": [
+              "#F5B841"
+            ]
+          },
+          "font_pair": {
+            "title": [
+              "Aptos Display",
+              "Montserrat SemiBold"
+            ],
+            "body": [
+              "Aptos",
+              "Be Vietnam Pro"
+            ]
+          },
+          "spacing": "4 / 8 / 12 / 16 / 24 / 32 / 48 pt",
+          "canvas": "16:9",
+          "safe_area": "5–7% each edge",
+          "grid": "12 logical columns; 2–3% gutter",
+          "typography_reference": {
+            "display": "34–52 pt",
+            "slide_title": "26–34 pt",
+            "section_title": "17–23 pt",
+            "body": "16–21 pt",
+            "caption": "10–13 pt",
+            "data_label": "12–16 pt"
+          }
+        },
+        "consistency_rules": [
+          "Preserve the same typography, palette, spacing scale and safe-area tokens across variants.",
+          "Do not crop or shrink text below the Design Brief typography scale.",
+          "Repositioning must not change semantic reading order."
+        ]
+      }
+    },
+    {
+      "slide_number": 8,
+      "slide_id": "slide-08",
+      "layout_id": "L-12",
+      "requested_variant": "balanced",
+      "fallback_used": false,
+      "variation": {
+        "schema_version": "1.0",
+        "layout_id": "L-12",
+        "layout_name": "Summary slide",
+        "variant": "balanced",
+        "canvas": {
+          "aspect_ratio": "16:9",
+          "coordinate_system": "normalized_0_to_1"
+        },
+        "content_density": "low",
+        "asset_flags": {
+          "has_image": true,
+          "has_chart": false
+        },
+        "zones": {
+          "zone_1": {
+            "role": "takeaways",
+            "x": 0.08,
+            "y": 0.28,
+            "w": 0.62,
+            "h": 0.56
+          },
+          "zone_2": {
+            "role": "headline",
+            "x": 0.08,
+            "y": 0.1,
+            "w": 0.84,
+            "h": 0.13
+          },
+          "zone_3": {
+            "role": "visual",
+            "x": 0.74,
+            "y": 0.32,
+            "w": 0.26,
+            "h": 0.46
+          }
+        },
+        "design_tokens": {
+          "palette": {
+            "primary": [
+              "#0D1E39",
+              "#2264AA"
+            ],
+            "secondary": [
+              "#F4F7FB",
+              "#FFFFFF"
+            ],
+            "accent": [
+              "#F5B841"
+            ]
+          },
+          "font_pair": {
+            "title": [
+              "Aptos Display",
+              "Montserrat SemiBold"
+            ],
+            "body": [
+              "Aptos",
+              "Be Vietnam Pro"
+            ]
+          },
+          "spacing": "4 / 8 / 12 / 16 / 24 / 32 / 48 pt",
+          "canvas": "16:9",
+          "safe_area": "5–7% each edge",
+          "grid": "12 logical columns; 2–3% gutter",
+          "typography_reference": {
+            "display": "34–52 pt",
+            "slide_title": "26–34 pt",
+            "section_title": "17–23 pt",
+            "body": "16–21 pt",
+            "caption": "10–13 pt",
+            "data_label": "12–16 pt"
+          }
+        },
+        "consistency_rules": [
+          "Preserve the same typography, palette, spacing scale and safe-area tokens across variants.",
+          "Do not crop or shrink text below the Design Brief typography scale.",
+          "Repositioning must not change semantic reading order."
+        ]
+      }
+    }
+  ],
+  "motion_map": {
+    "schema_version": "1.0",
+    "planner": "SLIDEFORGE Motion Planner V1.0",
+    "motion_profile": "M2",
+    "verification_level": "V0",
+    "runtime_status": "not_tested",
+    "design_style": "SF-02",
+    "slide_count": 8,
+    "slides": [
+      {
+        "slide_id": "slide-01",
+        "source": {
+          "slide_id": "slide-01",
+          "slide_number": 1,
+          "title": "Tổng quan hệ thống",
+          "intent": "opening",
+          "content_type": "statement",
+          "content_summary": "Giới thiệu chủ đề và mục tiêu của bài trình bày.",
+          "text": "Giới thiệu chủ đề và mục tiêu của bài trình bày.",
+          "has_image": true,
+          "has_chart": false,
+          "objects": [
+            {
+              "object_id": "deck-title",
+              "object_type": "text",
+              "role": "title",
+              "bounds": {
+                "x": 0.08,
+                "y": 0.08,
+                "w": 0.84,
+                "h": 0.14
+              },
+              "state": {
+                "text": "SLIDEFORGE AI"
+              }
+            },
+            {
+              "object_id": "slide-01-content",
+              "object_type": "group",
+              "role": "content",
+              "bounds": {
+                "x": 0.1,
+                "y": 0.3,
+                "w": 0.8,
+                "h": 0.5
+              },
+              "state": {
+                "content": "Giới thiệu chủ đề và mục tiêu của bài trình bày."
+              }
+            }
+          ],
+          "layout_id": "L-01"
+        },
+        "incoming_transition": {
+          "effect": "cut",
+          "duration_seconds": 0.0,
+          "direction": "none",
+          "fallback": "cut",
+          "reason": "first slide has no incoming transition"
+        },
+        "morph": {
+          "eligible": false,
+          "object_transforms": [],
+          "rejected_matches": [],
+          "reason": "no previous slide"
+        },
+        "animations": {
+          "events": [
+            {
+              "event_id": "slide-01-anim-1",
+              "object_id": "deck-title",
+              "kind": "entrance",
+              "effect": "fade",
+              "start_seconds": 0.0,
+              "duration_seconds": 0.35,
+              "order": 1,
+              "role": "title"
+            },
+            {
+              "event_id": "slide-01-anim-2",
+              "object_id": "slide-01-content",
+              "kind": "entrance",
+              "effect": "fade",
+              "start_seconds": 0.16,
+              "duration_seconds": 0.35,
+              "order": 2,
+              "role": "content"
+            }
+          ],
+          "max_concurrent_events": 2,
+          "total_duration_seconds": 0.51
+        }
+      },
+      {
+        "slide_id": "slide-02",
+        "source": {
+          "slide_id": "slide-02",
+          "slide_number": 2,
+          "title": "Khái niệm cốt lõi",
+          "intent": "definition",
+          "content_type": "definition",
+          "content_summary": "Định nghĩa và phạm vi của hệ thống.",
+          "text": "Định nghĩa và phạm vi của hệ thống.",
+          "has_image": false,
+          "has_chart": false,
+          "objects": [
+            {
+              "object_id": "deck-title",
+              "object_type": "text",
+              "role": "title",
+              "bounds": {
+                "x": 0.08,
+                "y": 0.08,
+                "w": 0.84,
+                "h": 0.14
+              },
+              "state": {
+                "text": "SLIDEFORGE AI"
+              }
+            },
+            {
+              "object_id": "slide-02-content",
+              "object_type": "group",
+              "role": "content",
+              "bounds": {
+                "x": 0.1,
+                "y": 0.3,
+                "w": 0.8,
+                "h": 0.5
+              },
+              "state": {
+                "content": "Định nghĩa và phạm vi của hệ thống."
+              }
+            }
+          ],
+          "layout_id": "L-02"
+        },
+        "incoming_transition": {
+          "effect": "morph",
+          "duration_seconds": 0.7,
+          "direction": "none",
+          "fallback": "fade",
+          "reason": "compatible persistent objects allow a continuity transition"
+        },
+        "morph": {
+          "eligible": true,
+          "object_transforms": [
+            {
+              "object_id": "deck-title",
+              "object_type": "text",
+              "from": {
+                "bounds": {
+                  "x": 0.08,
+                  "y": 0.08,
+                  "w": 0.84,
+                  "h": 0.14
+                },
+                "state": {
+                  "text": "SLIDEFORGE AI"
+                }
+              },
+              "to": {
+                "bounds": {
+                  "x": 0.08,
+                  "y": 0.08,
+                  "w": 0.84,
+                  "h": 0.14
+                },
+                "state": {
+                  "text": "SLIDEFORGE AI"
+                }
+              },
+              "changes": []
+            }
+          ],
+          "rejected_matches": [],
+          "reason": "stable object_id and object_type found on both slides"
+        },
+        "animations": {
+          "events": [
+            {
+              "event_id": "slide-02-anim-1",
+              "object_id": "deck-title",
+              "kind": "entrance",
+              "effect": "fade",
+              "start_seconds": 0.0,
+              "duration_seconds": 0.35,
+              "order": 1,
+              "role": "title"
+            },
+            {
+              "event_id": "slide-02-anim-2",
+              "object_id": "slide-02-content",
+              "kind": "entrance",
+              "effect": "fade",
+              "start_seconds": 0.16,
+              "duration_seconds": 0.35,
+              "order": 2,
+              "role": "content"
+            }
+          ],
+          "max_concurrent_events": 2,
+          "total_duration_seconds": 0.51
+        }
+      },
+      {
+        "slide_id": "slide-03",
+        "source": {
+          "slide_id": "slide-03",
+          "slide_number": 3,
+          "title": "Các thành phần chính",
+          "intent": "classification",
+          "content_type": "classification",
+          "content_summary": "Phân loại các module và chức năng.",
+          "text": "Phân loại các module và chức năng.",
+          "has_image": false,
+          "has_chart": false,
+          "objects": [
+            {
+              "object_id": "deck-title",
+              "object_type": "text",
+              "role": "title",
+              "bounds": {
+                "x": 0.08,
+                "y": 0.08,
+                "w": 0.84,
+                "h": 0.14
+              },
+              "state": {
+                "text": "SLIDEFORGE AI"
+              }
+            },
+            {
+              "object_id": "slide-03-content",
+              "object_type": "group",
+              "role": "content",
+              "bounds": {
+                "x": 0.1,
+                "y": 0.3,
+                "w": 0.8,
+                "h": 0.5
+              },
+              "state": {
+                "content": "Phân loại các module và chức năng."
+              }
+            }
+          ],
+          "layout_id": "L-03"
+        },
+        "incoming_transition": {
+          "effect": "morph",
+          "duration_seconds": 0.7,
+          "direction": "none",
+          "fallback": "fade",
+          "reason": "compatible persistent objects allow a continuity transition"
+        },
+        "morph": {
+          "eligible": true,
+          "object_transforms": [
+            {
+              "object_id": "deck-title",
+              "object_type": "text",
+              "from": {
+                "bounds": {
+                  "x": 0.08,
+                  "y": 0.08,
+                  "w": 0.84,
+                  "h": 0.14
+                },
+                "state": {
+                  "text": "SLIDEFORGE AI"
+                }
+              },
+              "to": {
+                "bounds": {
+                  "x": 0.08,
+                  "y": 0.08,
+                  "w": 0.84,
+                  "h": 0.14
+                },
+                "state": {
+                  "text": "SLIDEFORGE AI"
+                }
+              },
+              "changes": []
+            }
+          ],
+          "rejected_matches": [],
+          "reason": "stable object_id and object_type found on both slides"
+        },
+        "animations": {
+          "events": [
+            {
+              "event_id": "slide-03-anim-1",
+              "object_id": "deck-title",
+              "kind": "entrance",
+              "effect": "fade",
+              "start_seconds": 0.0,
+              "duration_seconds": 0.35,
+              "order": 1,
+              "role": "title"
+            },
+            {
+              "event_id": "slide-03-anim-2",
+              "object_id": "slide-03-content",
+              "kind": "entrance",
+              "effect": "fade",
+              "start_seconds": 0.16,
+              "duration_seconds": 0.35,
+              "order": 2,
+              "role": "content"
+            }
+          ],
+          "max_concurrent_events": 2,
+          "total_duration_seconds": 0.51
+        }
+      },
+      {
+        "slide_id": "slide-04",
+        "source": {
+          "slide_id": "slide-04",
+          "slide_number": 4,
+          "title": "Kiến trúc tổng thể",
+          "intent": "structure",
+          "content_type": "structure",
+          "content_summary": "Mối quan hệ giữa các lớp xử lý.",
+          "text": "Mối quan hệ giữa các lớp xử lý.",
+          "has_image": true,
+          "has_chart": false,
+          "objects": [
+            {
+              "object_id": "deck-title",
+              "object_type": "text",
+              "role": "title",
+              "bounds": {
+                "x": 0.08,
+                "y": 0.08,
+                "w": 0.84,
+                "h": 0.14
+              },
+              "state": {
+                "text": "SLIDEFORGE AI"
+              }
+            },
+            {
+              "object_id": "slide-04-content",
+              "object_type": "group",
+              "role": "content",
+              "bounds": {
+                "x": 0.1,
+                "y": 0.3,
+                "w": 0.8,
+                "h": 0.5
+              },
+              "state": {
+                "content": "Mối quan hệ giữa các lớp xử lý."
+              }
+            }
+          ],
+          "layout_id": "L-05"
+        },
+        "incoming_transition": {
+          "effect": "morph",
+          "duration_seconds": 0.7,
+          "direction": "none",
+          "fallback": "fade",
+          "reason": "compatible persistent objects allow a continuity transition"
+        },
+        "morph": {
+          "eligible": true,
+          "object_transforms": [
+            {
+              "object_id": "deck-title",
+              "object_type": "text",
+              "from": {
+                "bounds": {
+                  "x": 0.08,
+                  "y": 0.08,
+                  "w": 0.84,
+                  "h": 0.14
+                },
+                "state": {
+                  "text": "SLIDEFORGE AI"
+                }
+              },
+              "to": {
+                "bounds": {
+                  "x": 0.08,
+                  "y": 0.08,
+                  "w": 0.84,
+                  "h": 0.14
+                },
+                "state": {
+                  "text": "SLIDEFORGE AI"
+                }
+              },
+              "changes": []
+            }
+          ],
+          "rejected_matches": [],
+          "reason": "stable object_id and object_type found on both slides"
+        },
+        "animations": {
+          "events": [
+            {
+              "event_id": "slide-04-anim-1",
+              "object_id": "deck-title",
+              "kind": "entrance",
+              "effect": "fade",
+              "start_seconds": 0.0,
+              "duration_seconds": 0.35,
+              "order": 1,
+              "role": "title"
+            },
+            {
+              "event_id": "slide-04-anim-2",
+              "object_id": "slide-04-content",
+              "kind": "entrance",
+              "effect": "fade",
+              "start_seconds": 0.16,
+              "duration_seconds": 0.35,
+              "order": 2,
+              "role": "content"
+            }
+          ],
+          "max_concurrent_events": 2,
+          "total_duration_seconds": 0.51
+        }
+      },
+      {
+        "slide_id": "slide-05",
+        "source": {
+          "slide_id": "slide-05",
+          "slide_number": 5,
+          "title": "Quy trình vận hành",
+          "intent": "steps",
+          "content_type": "process",
+          "content_summary": "Các bước xử lý dữ liệu theo trình tự.",
+          "text": "Các bước xử lý dữ liệu theo trình tự.",
+          "has_image": false,
+          "has_chart": false,
+          "objects": [
+            {
+              "object_id": "deck-title",
+              "object_type": "text",
+              "role": "title",
+              "bounds": {
+                "x": 0.08,
+                "y": 0.08,
+                "w": 0.84,
+                "h": 0.14
+              },
+              "state": {
+                "text": "SLIDEFORGE AI"
+              }
+            },
+            {
+              "object_id": "slide-05-content",
+              "object_type": "group",
+              "role": "content",
+              "bounds": {
+                "x": 0.1,
+                "y": 0.3,
+                "w": 0.8,
+                "h": 0.5
+              },
+              "state": {
+                "content": "Các bước xử lý dữ liệu theo trình tự."
+              }
+            }
+          ],
+          "layout_id": "L-11"
+        },
+        "incoming_transition": {
+          "effect": "morph",
+          "duration_seconds": 0.7,
+          "direction": "none",
+          "fallback": "fade",
+          "reason": "compatible persistent objects allow a continuity transition"
+        },
+        "morph": {
+          "eligible": true,
+          "object_transforms": [
+            {
+              "object_id": "deck-title",
+              "object_type": "text",
+              "from": {
+                "bounds": {
+                  "x": 0.08,
+                  "y": 0.08,
+                  "w": 0.84,
+                  "h": 0.14
+                },
+                "state": {
+                  "text": "SLIDEFORGE AI"
+                }
+              },
+              "to": {
+                "bounds": {
+                  "x": 0.08,
+                  "y": 0.08,
+                  "w": 0.84,
+                  "h": 0.14
+                },
+                "state": {
+                  "text": "SLIDEFORGE AI"
+                }
+              },
+              "changes": []
+            }
+          ],
+          "rejected_matches": [],
+          "reason": "stable object_id and object_type found on both slides"
+        },
+        "animations": {
+          "events": [
+            {
+              "event_id": "slide-05-anim-1",
+              "object_id": "deck-title",
+              "kind": "entrance",
+              "effect": "fade",
+              "start_seconds": 0.0,
+              "duration_seconds": 0.35,
+              "order": 1,
+              "role": "title"
+            },
+            {
+              "event_id": "slide-05-anim-2",
+              "object_id": "slide-05-content",
+              "kind": "entrance",
+              "effect": "fade",
+              "start_seconds": 0.16,
+              "duration_seconds": 0.35,
+              "order": 2,
+              "role": "content"
+            }
+          ],
+          "max_concurrent_events": 2,
+          "total_duration_seconds": 0.51
+        }
+      },
+      {
+        "slide_id": "slide-06",
+        "source": {
+          "slide_id": "slide-06",
+          "slide_number": 6,
+          "title": "Chỉ số minh họa",
+          "intent": "statistics",
+          "content_type": "data",
+          "content_summary": "Một số chỉ số giả lập để minh họa cách đọc dữ liệu.",
+          "text": "Một số chỉ số giả lập để minh họa cách đọc dữ liệu.",
+          "has_image": false,
+          "has_chart": true,
+          "objects": [
+            {
+              "object_id": "deck-title",
+              "object_type": "text",
+              "role": "title",
+              "bounds": {
+                "x": 0.08,
+                "y": 0.08,
+                "w": 0.84,
+                "h": 0.14
+              },
+              "state": {
+                "text": "SLIDEFORGE AI"
+              }
+            },
+            {
+              "object_id": "slide-06-content",
+              "object_type": "group",
+              "role": "content",
+              "bounds": {
+                "x": 0.1,
+                "y": 0.3,
+                "w": 0.8,
+                "h": 0.5
+              },
+              "state": {
+                "content": "Một số chỉ số giả lập để minh họa cách đọc dữ liệu."
+              }
+            }
+          ],
+          "layout_id": "L-06"
+        },
+        "incoming_transition": {
+          "effect": "morph",
+          "duration_seconds": 0.7,
+          "direction": "none",
+          "fallback": "fade",
+          "reason": "compatible persistent objects allow a continuity transition"
+        },
+        "morph": {
+          "eligible": true,
+          "object_transforms": [
+            {
+              "object_id": "deck-title",
+              "object_type": "text",
+              "from": {
+                "bounds": {
+                  "x": 0.08,
+                  "y": 0.08,
+                  "w": 0.84,
+                  "h": 0.14
+                },
+                "state": {
+                  "text": "SLIDEFORGE AI"
+                }
+              },
+              "to": {
+                "bounds": {
+                  "x": 0.08,
+                  "y": 0.08,
+                  "w": 0.84,
+                  "h": 0.14
+                },
+                "state": {
+                  "text": "SLIDEFORGE AI"
+                }
+              },
+              "changes": []
+            }
+          ],
+          "rejected_matches": [],
+          "reason": "stable object_id and object_type found on both slides"
+        },
+        "animations": {
+          "events": [
+            {
+              "event_id": "slide-06-anim-1",
+              "object_id": "deck-title",
+              "kind": "entrance",
+              "effect": "fade",
+              "start_seconds": 0.0,
+              "duration_seconds": 0.35,
+              "order": 1,
+              "role": "title"
+            },
+            {
+              "event_id": "slide-06-anim-2",
+              "object_id": "slide-06-content",
+              "kind": "entrance",
+              "effect": "fade",
+              "start_seconds": 0.16,
+              "duration_seconds": 0.35,
+              "order": 2,
+              "role": "content"
+            }
+          ],
+          "max_concurrent_events": 2,
+          "total_duration_seconds": 0.51
+        }
+      },
+      {
+        "slide_id": "slide-07",
+        "source": {
+          "slide_id": "slide-07",
+          "slide_number": 7,
+          "title": "Đối chiếu phương án",
+          "intent": "comparison",
+          "content_type": "comparison",
+          "content_summary": "So sánh cách tiếp cận và đánh đổi.",
+          "text": "So sánh cách tiếp cận và đánh đổi.",
+          "has_image": false,
+          "has_chart": false,
+          "objects": [
+            {
+              "object_id": "deck-title",
+              "object_type": "text",
+              "role": "title",
+              "bounds": {
+                "x": 0.08,
+                "y": 0.08,
+                "w": 0.84,
+                "h": 0.14
+              },
+              "state": {
+                "text": "SLIDEFORGE AI"
+              }
+            },
+            {
+              "object_id": "slide-07-content",
+              "object_type": "group",
+              "role": "content",
+              "bounds": {
+                "x": 0.1,
+                "y": 0.3,
+                "w": 0.8,
+                "h": 0.5
+              },
+              "state": {
+                "content": "So sánh cách tiếp cận và đánh đổi."
+              }
+            }
+          ],
+          "layout_id": "L-08"
+        },
+        "incoming_transition": {
+          "effect": "morph",
+          "duration_seconds": 0.7,
+          "direction": "none",
+          "fallback": "fade",
+          "reason": "compatible persistent objects allow a continuity transition"
+        },
+        "morph": {
+          "eligible": true,
+          "object_transforms": [
+            {
+              "object_id": "deck-title",
+              "object_type": "text",
+              "from": {
+                "bounds": {
+                  "x": 0.08,
+                  "y": 0.08,
+                  "w": 0.84,
+                  "h": 0.14
+                },
+                "state": {
+                  "text": "SLIDEFORGE AI"
+                }
+              },
+              "to": {
+                "bounds": {
+                  "x": 0.08,
+                  "y": 0.08,
+                  "w": 0.84,
+                  "h": 0.14
+                },
+                "state": {
+                  "text": "SLIDEFORGE AI"
+                }
+              },
+              "changes": []
+            }
+          ],
+          "rejected_matches": [],
+          "reason": "stable object_id and object_type found on both slides"
+        },
+        "animations": {
+          "events": [
+            {
+              "event_id": "slide-07-anim-1",
+              "object_id": "deck-title",
+              "kind": "entrance",
+              "effect": "fade",
+              "start_seconds": 0.0,
+              "duration_seconds": 0.35,
+              "order": 1,
+              "role": "title"
+            },
+            {
+              "event_id": "slide-07-anim-2",
+              "object_id": "slide-07-content",
+              "kind": "entrance",
+              "effect": "fade",
+              "start_seconds": 0.16,
+              "duration_seconds": 0.35,
+              "order": 2,
+              "role": "content"
+            }
+          ],
+          "max_concurrent_events": 2,
+          "total_duration_seconds": 0.51
+        }
+      },
+      {
+        "slide_id": "slide-08",
+        "source": {
+          "slide_id": "slide-08",
+          "slide_number": 8,
+          "title": "Kết luận và bước tiếp theo",
+          "intent": "conclusion",
+          "content_type": "summary",
+          "content_summary": "Tóm tắt thông điệp và hành động tiếp theo.",
+          "text": "Tóm tắt thông điệp và hành động tiếp theo.",
+          "has_image": true,
+          "has_chart": false,
+          "objects": [
+            {
+              "object_id": "deck-title",
+              "object_type": "text",
+              "role": "title",
+              "bounds": {
+                "x": 0.08,
+                "y": 0.08,
+                "w": 0.84,
+                "h": 0.14
+              },
+              "state": {
+                "text": "SLIDEFORGE AI"
+              }
+            },
+            {
+              "object_id": "slide-08-content",
+              "object_type": "group",
+              "role": "content",
+              "bounds": {
+                "x": 0.1,
+                "y": 0.3,
+                "w": 0.8,
+                "h": 0.5
+              },
+              "state": {
+                "content": "Tóm tắt thông điệp và hành động tiếp theo."
+              }
+            }
+          ],
+          "layout_id": "L-12"
+        },
+        "incoming_transition": {
+          "effect": "morph",
+          "duration_seconds": 0.7,
+          "direction": "none",
+          "fallback": "fade",
+          "reason": "compatible persistent objects allow a continuity transition"
+        },
+        "morph": {
+          "eligible": true,
+          "object_transforms": [
+            {
+              "object_id": "deck-title",
+              "object_type": "text",
+              "from": {
+                "bounds": {
+                  "x": 0.08,
+                  "y": 0.08,
+                  "w": 0.84,
+                  "h": 0.14
+                },
+                "state": {
+                  "text": "SLIDEFORGE AI"
+                }
+              },
+              "to": {
+                "bounds": {
+                  "x": 0.08,
+                  "y": 0.08,
+                  "w": 0.84,
+                  "h": 0.14
+                },
+                "state": {
+                  "text": "SLIDEFORGE AI"
+                }
+              },
+              "changes": []
+            }
+          ],
+          "rejected_matches": [],
+          "reason": "stable object_id and object_type found on both slides"
+        },
+        "animations": {
+          "events": [
+            {
+              "event_id": "slide-08-anim-1",
+              "object_id": "deck-title",
+              "kind": "entrance",
+              "effect": "fade",
+              "start_seconds": 0.0,
+              "duration_seconds": 0.35,
+              "order": 1,
+              "role": "title"
+            },
+            {
+              "event_id": "slide-08-anim-2",
+              "object_id": "slide-08-content",
+              "kind": "entrance",
+              "effect": "fade",
+              "start_seconds": 0.16,
+              "duration_seconds": 0.35,
+              "order": 2,
+              "role": "content"
+            }
+          ],
+          "max_concurrent_events": 2,
+          "total_duration_seconds": 0.51
+        }
+      }
+    ],
+    "sequence_summary": {
+      "morph_transition_count": 7,
+      "fallback_transition_count": 8,
+      "animation_event_count": 16
+    },
+    "verification_note": "This is a motion plan only. No PPTX was generated and no PowerPoint runtime playback was tested.",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "slide_count_matches": true,
+      "variation_count_matches": true,
+      "motion_map_valid": true,
+      "runtime_status_not_tested": true
+    }
+  },
+  "execution": {
+    "started_at": "2026-12-07T15:39:46.631257+00:00",
+    "completed_at": "2026-12-07T15:39:46.635177+00:00",
+    "status": "success",
+    "stage_log": [
+      {
+        "stage": "input_manager",
+        "status": "success",
+        "timestamp": "2026-12-07T15:39:46.631526+00:00"
+      },
+      {
+        "stage": "dde_engine",
+        "status": "success",
+        "timestamp": "2026-12-07T15:39:46.631737+00:00"
+      },
+      {
+        "stage": "layout_selection",
+        "status": "success",
+        "timestamp": "2026-12-07T15:39:46.633649+00:00"
+      },
+      {
+        "stage": "layout_variation",
+        "status": "success",
+        "timestamp": "2026-12-07T15:39:46.634088+00:00"
+      },
+      {
+        "stage": "motion_planner",
+        "status": "success",
+        "timestamp": "2026-12-07T15:39:46.635101+00:00"
+      }
+    ]
+  },
+  "implementation_scope": {
+    "pptx_builder": "not_implemented",
+    "powerpoint_runtime_verification": "not_performed",
+    "motion_verification_level": "V0"
+  }
+}

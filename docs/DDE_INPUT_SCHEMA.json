@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SLIDEFORGE DDE Input",
+  "type": "object",
+  "required": ["topic", "style_scores"],
+  "properties": {
+    "project_title": {"type": "string"},
+    "topic": {"type": "string", "minLength": 1},
+    "purpose": {"type": ["string", "null"]},
+    "audience": {"type": ["string", "null"]},
+    "delivery_context": {"type": ["string", "null"]},
+    "language": {"type": ["string", "null"]},
+    "aspect_ratio": {"type": "string", "default": "16:9"},
+    "requested_style": {"enum": ["SF-01", "SF-02", "SF-03", "SF-04", "SF-05", "SF-06", "SF-07", "SF-08", "SF-09", "SF-10"]},
+    "allow_secondary": {"type": "boolean", "default": false},
+    "brand_constraints": {"type": "object"},
+    "motion_profile": {"type": "string"},
+    "image_direction": {"type": "string"},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "risk_flags": {"type": "array", "items": {"type": "string"}},
+    "style_scores": {
+      "type": "object",
+      "required": ["SF-01", "SF-02", "SF-03", "SF-04", "SF-05", "SF-06", "SF-07", "SF-08", "SF-09", "SF-10"],
+      "properties": {
+        "SF-01": {"$ref": "#/$defs/styleScore"}, "SF-02": {"$ref": "#/$defs/styleScore"},
+        "SF-03": {"$ref": "#/$defs/styleScore"}, "SF-04": {"$ref": "#/$defs/styleScore"},
+        "SF-05": {"$ref": "#/$defs/styleScore"}, "SF-06": {"$ref": "#/$defs/styleScore"},
+        "SF-07": {"$ref": "#/$defs/styleScore"}, "SF-08": {"$ref": "#/$defs/styleScore"},
+        "SF-09": {"$ref": "#/$defs/styleScore"}, "SF-10": {"$ref": "#/$defs/styleScore"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "styleScore": {
+      "type": "object",
+      "required": ["topic_fit", "purpose_fit", "audience_fit", "content_shape_fit", "delivery_brand_fit"],
+      "properties": {
+        "topic_fit": {"type": "number", "minimum": 0, "maximum": 5},
+        "purpose_fit": {"type": "number", "minimum": 0, "maximum": 5},
+        "audience_fit": {"type": "number", "minimum": 0, "maximum": 5},
+        "content_shape_fit": {"type": "number", "minimum": 0, "maximum": 5},
+        "delivery_brand_fit": {"type": "number", "minimum": 0, "maximum": 5},
+        "notes": {"type": "object"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

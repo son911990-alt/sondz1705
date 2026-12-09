@@ -1,0 +1,653 @@
+{
+  "project": {
+    "title": "Việt Nam qua những hành trình có trách nhiệm",
+    "purpose": "Kể một câu chuyện thị giác về trải nghiệm du lịch và lựa chọn có trách nhiệm",
+    "audience": "Học sinh, người trẻ và người yêu khám phá",
+    "delivery_context": "Cinematic 16:9 presentation",
+    "language": "vi-VN",
+    "aspect_ratio": "16:9",
+    "topic": "Du lịch Việt Nam và hành trình có trách nhiệm"
+  },
+  "dde": {
+    "topic": "Du lịch Việt Nam và hành trình có trách nhiệm",
+    "purpose": "Kể một câu chuyện thị giác về trải nghiệm du lịch và lựa chọn có trách nhiệm",
+    "audience": "Học sinh, người trẻ và người yêu khám phá",
+    "delivery_context": "16:9 classroom presentation",
+    "language": "vi-VN",
+    "style_scores": {
+      "SF-01": {
+        "topic_fit": 3.7,
+        "purpose_fit": 3.7,
+        "audience_fit": 3.7,
+        "content_shape_fit": 3.7,
+        "delivery_brand_fit": 3.7
+      },
+      "SF-02": {
+        "topic_fit": 5,
+        "purpose_fit": 5,
+        "audience_fit": 5,
+        "content_shape_fit": 4.8,
+        "delivery_brand_fit": 4.5
+      },
+      "SF-03": {
+        "topic_fit": 3.5,
+        "purpose_fit": 3.5,
+        "audience_fit": 3.5,
+        "content_shape_fit": 3.5,
+        "delivery_brand_fit": 3.5
+      },
+      "SF-04": {
+        "topic_fit": 3.5,
+        "purpose_fit": 3.5,
+        "audience_fit": 3.5,
+        "content_shape_fit": 3.5,
+        "delivery_brand_fit": 3.5
+      },
+      "SF-05": {
+        "topic_fit": 3.5,
+        "purpose_fit": 3.5,
+        "audience_fit": 3.5,
+        "content_shape_fit": 3.5,
+        "delivery_brand_fit": 3.5
+      },
+      "SF-06": {
+        "topic_fit": 3.5,
+        "purpose_fit": 3.5,
+        "audience_fit": 3.5,
+        "content_shape_fit": 3.5,
+        "delivery_brand_fit": 3.5
+      },
+      "SF-07": {
+        "topic_fit": 3.5,
+        "purpose_fit": 3.5,
+        "audience_fit": 3.5,
+        "content_shape_fit": 3.5,
+        "delivery_brand_fit": 3.5
+      },
+      "SF-08": {
+        "topic_fit": 3.5,
+        "purpose_fit": 3.5,
+        "audience_fit": 3.5,
+        "content_shape_fit": 3.5,
+        "delivery_brand_fit": 3.5
+      },
+      "SF-09": {
+        "topic_fit": 3.5,
+        "purpose_fit": 3.5,
+        "audience_fit": 3.5,
+        "content_shape_fit": 3.5,
+        "delivery_brand_fit": 3.5
+      },
+      "SF-10": {
+        "topic_fit": 3.5,
+        "purpose_fit": 3.5,
+        "audience_fit": 3.5,
+        "content_shape_fit": 3.5,
+        "delivery_brand_fit": 3.5
+      }
+    },
+    "allow_secondary": true,
+    "motion_profile": "M2 Narrative",
+    "project_title": "Việt Nam qua những hành trình có trách nhiệm"
+  },
+  "slides": [
+    {
+      "title": "VIỆT NAM, QUA NHỮNG HÀNH TRÌNH",
+      "intent": "opening",
+      "content_type": "statement",
+      "preferred_layout": "L-01",
+      "text": "Đi chậm hơn một nhịp. Nhìn sâu hơn một chút. Để mỗi chuyến đi trở thành một kết nối có ý nghĩa.",
+      "image_asset": "ha_long_cinematic",
+      "eyebrow": "A CINEMATIC FIELD JOURNEY",
+      "tag": "TRAVEL / CULTURE / CARE",
+      "objects": [
+        {
+          "object_id": "deck-title",
+          "object_type": "text",
+          "role": "title",
+          "bounds": {
+            "x": 0.08,
+            "y": 0.12,
+            "w": 0.78,
+            "h": 0.2
+          },
+          "state": {
+            "text": "VIỆT NAM, QUA NHỮNG HÀNH TRÌNH"
+          }
+        }
+      ],
+      "animations": [
+        {
+          "object_id": "deck-title",
+          "kind": "entrance",
+          "effect": "fade",
+          "start_seconds": 0.0,
+          "duration_seconds": 0.42
+        }
+      ],
+      "same_scene": true
+    },
+    {
+      "title": "Một nơi chốn không chỉ là điểm đến",
+      "intent": "definition",
+      "content_type": "definition",
+      "preferred_layout": "L-02",
+      "text": "Du lịch là cuộc gặp giữa cảnh quan, con người và những câu chuyện địa phương. Trải nghiệm trọn vẹn không dừng ở việc “đã đến”, mà nằm ở điều ta hiểu và mang theo.",
+      "image_asset": "ha_long",
+      "eyebrow": "THE IDEA",
+      "pull_quote": "Đi để gặp một vùng đất, không chỉ để đánh dấu một tọa độ.",
+      "objects": [
+        {
+          "object_id": "deck-title",
+          "object_type": "text",
+          "role": "title",
+          "bounds": {
+            "x": 0.08,
+            "y": 0.12,
+            "w": 0.78,
+            "h": 0.2
+          },
+          "state": {
+            "text": "Một nơi chốn không chỉ là điểm đến"
+          }
+        }
+      ],
+      "animations": [
+        {
+          "object_id": "deck-title",
+          "kind": "entrance",
+          "effect": "fade",
+          "start_seconds": 0.0,
+          "duration_seconds": 0.42
+        }
+      ],
+      "transition_preference": "morph"
+    },
+    {
+      "title": "Ba lớp tạo nên một trải nghiệm",
+      "intent": "classification",
+      "content_type": "classification",
+      "preferred_layout": "L-03",
+      "text": "Một chuyến đi có chiều sâu thường kết nối cảnh quan, văn hóa và con người.",
+      "eyebrow": "THE EXPERIENCE",
+      "cards": [
+        {
+          "label": "01 / PLACE",
+          "title": "Cảnh quan",
+          "detail": "Địa hình, mặt nước, khí hậu và nhịp điệu tự nhiên tạo nên bản sắc nơi chốn."
+        },
+        {
+          "label": "02 / CULTURE",
+          "title": "Văn hóa",
+          "detail": "Kiến trúc, tập quán, ký ức và những câu chuyện được gìn giữ qua thời gian."
+        },
+        {
+          "label": "03 / PEOPLE",
+          "title": "Con người",
+          "detail": "Sự hiếu khách, sinh kế và góc nhìn của cộng đồng địa phương."
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "deck-title",
+          "object_type": "text",
+          "role": "title",
+          "bounds": {
+            "x": 0.08,
+            "y": 0.12,
+            "w": 0.78,
+            "h": 0.2
+          },
+          "state": {
+            "text": "Ba lớp tạo nên một trải nghiệm"
+          }
+        }
+      ],
+      "animations": [
+        {
+          "object_id": "deck-title",
+          "kind": "entrance",
+          "effect": "fade",
+          "start_seconds": 0.0,
+          "duration_seconds": 0.42
+        }
+      ],
+      "transition_preference": "fade"
+    },
+    {
+      "title": "Một ngày, nhiều nhịp khám phá",
+      "intent": "chronology",
+      "content_type": "timeline",
+      "preferred_layout": "L-04",
+      "text": "Lịch trình dưới đây là ví dụ minh họa cho nhịp đi chậm, không phải tour cố định.",
+      "eyebrow": "A DAY IN MOTION",
+      "timeline": [
+        {
+          "title": "Bắt đầu",
+          "detail": "Quan sát và tìm hiểu nơi chốn"
+        },
+        {
+          "title": "Khám phá",
+          "detail": "Đi bộ, ngắm cảnh, ghi lại chi tiết"
+        },
+        {
+          "title": "Gặp gỡ",
+          "detail": "Lắng nghe câu chuyện địa phương"
+        },
+        {
+          "title": "Thưởng thức",
+          "detail": "Ẩm thực và sản vật bản địa"
+        },
+        {
+          "title": "Khép ngày",
+          "detail": "Nhìn lại điều đã học"
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "deck-title",
+          "object_type": "text",
+          "role": "title",
+          "bounds": {
+            "x": 0.08,
+            "y": 0.12,
+            "w": 0.78,
+            "h": 0.2
+          },
+          "state": {
+            "text": "Một ngày, nhiều nhịp khám phá"
+          }
+        }
+      ],
+      "animations": [
+        {
+          "object_id": "deck-title",
+          "kind": "entrance",
+          "effect": "fade",
+          "start_seconds": 0.0,
+          "duration_seconds": 0.42
+        }
+      ],
+      "transition_preference": "fade"
+    },
+    {
+      "title": "Bản đồ trải nghiệm: từ thiên nhiên đến văn hóa",
+      "intent": "structure",
+      "content_type": "structure",
+      "preferred_layout": "L-05",
+      "text": "Các điểm chạm không phải một tuyến địa lý chính xác; đây là sơ đồ khái niệm để tổ chức câu chuyện.",
+      "eyebrow": "THE BIG PICTURE",
+      "center_label": "HÀNH TRÌNH",
+      "nodes": [
+        {
+          "title": "Cảnh quan"
+        },
+        {
+          "title": "Di sản"
+        },
+        {
+          "title": "Ẩm thực"
+        },
+        {
+          "title": "Cộng đồng"
+        },
+        {
+          "title": "Sinh thái"
+        },
+        {
+          "title": "Ký ức"
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "deck-title",
+          "object_type": "text",
+          "role": "title",
+          "bounds": {
+            "x": 0.08,
+            "y": 0.12,
+            "w": 0.78,
+            "h": 0.2
+          },
+          "state": {
+            "text": "Bản đồ trải nghiệm: từ thiên nhiên đến văn hóa"
+          }
+        }
+      ],
+      "animations": [
+        {
+          "object_id": "deck-title",
+          "kind": "entrance",
+          "effect": "fade",
+          "start_seconds": 0.0,
+          "duration_seconds": 0.42
+        }
+      ],
+      "transition_preference": "fade"
+    },
+    {
+      "title": "Giá trị được tạo ra qua những kết nối",
+      "intent": "mechanism",
+      "content_type": "process",
+      "preferred_layout": "L-11",
+      "text": "Một lựa chọn du lịch có ý thức có thể tạo ra chuỗi tác động tích cực khi nhiều bên cùng tham gia.",
+      "eyebrow": "HOW VALUE CONNECTS",
+      "steps": [
+        {
+          "title": "Khám phá",
+          "detail": "Tìm hiểu điểm đến và giới hạn của nơi chốn"
+        },
+        {
+          "title": "Tôn trọng",
+          "detail": "Ứng xử phù hợp với văn hóa và môi trường"
+        },
+        {
+          "title": "Ủng hộ",
+          "detail": "Ưu tiên dịch vụ, sản phẩm địa phương"
+        },
+        {
+          "title": "Chia sẻ",
+          "detail": "Lan tỏa trải nghiệm có trách nhiệm"
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "deck-title",
+          "object_type": "text",
+          "role": "title",
+          "bounds": {
+            "x": 0.08,
+            "y": 0.12,
+            "w": 0.78,
+            "h": 0.2
+          },
+          "state": {
+            "text": "Giá trị được tạo ra qua những kết nối"
+          }
+        }
+      ],
+      "animations": [
+        {
+          "object_id": "deck-title",
+          "kind": "entrance",
+          "effect": "fade",
+          "start_seconds": 0.0,
+          "duration_seconds": 0.42
+        }
+      ],
+      "transition_preference": "fade"
+    },
+    {
+      "title": "Một lát cắt dữ liệu để đọc câu chuyện",
+      "intent": "statistics",
+      "content_type": "data",
+      "preferred_layout": "L-06",
+      "text": "Biểu đồ minh họa cách phân bổ một trải nghiệm du lịch giả định. Không đại diện cho khảo sát hay số liệu ngành.",
+      "eyebrow": "ILLUSTRATIVE DATA",
+      "chart": {
+        "type": "column",
+        "categories": [
+          "Thiên nhiên",
+          "Văn hóa",
+          "Ẩm thực"
+        ],
+        "values": [
+          40,
+          35,
+          25
+        ],
+        "series_name": "Tỷ trọng giả định (%)"
+      },
+      "insight_label": "READ THE STORY",
+      "insight": "Một trải nghiệm cân bằng có thể chạm đến nhiều lớp giá trị.",
+      "chart_note": "DỮ LIỆU GIẢ LẬP CHO MỤC ĐÍCH MINH HỌA · KHÔNG PHẢI THỐNG KÊ THỰC TẾ",
+      "objects": [
+        {
+          "object_id": "deck-title",
+          "object_type": "text",
+          "role": "title",
+          "bounds": {
+            "x": 0.08,
+            "y": 0.12,
+            "w": 0.78,
+            "h": 0.2
+          },
+          "state": {
+            "text": "Một lát cắt dữ liệu để đọc câu chuyện"
+          }
+        }
+      ],
+      "animations": [
+        {
+          "object_id": "deck-title",
+          "kind": "entrance",
+          "effect": "fade",
+          "start_seconds": 0.0,
+          "duration_seconds": 0.42
+        }
+      ],
+      "transition_preference": "fade"
+    },
+    {
+      "title": "Ẩm thực là một cách đọc vùng đất",
+      "intent": "visual_story",
+      "content_type": "image_story",
+      "preferred_layout": "L-07",
+      "text": "Ẩm thực địa phương lưu giữ nguyên liệu, mùa vụ, kỹ thuật và ký ức của cộng đồng.",
+      "image_asset": "food",
+      "eyebrow": "A MOMENT, HELD",
+      "caption": "Một bàn ăn có thể kể câu chuyện về nguyên liệu, mùa vụ và cách con người gắn bó với nơi mình sống.",
+      "objects": [
+        {
+          "object_id": "deck-title",
+          "object_type": "text",
+          "role": "title",
+          "bounds": {
+            "x": 0.08,
+            "y": 0.12,
+            "w": 0.78,
+            "h": 0.2
+          },
+          "state": {
+            "text": "Ẩm thực là một cách đọc vùng đất"
+          }
+        }
+      ],
+      "animations": [
+        {
+          "object_id": "deck-title",
+          "kind": "entrance",
+          "effect": "fade",
+          "start_seconds": 0.0,
+          "duration_seconds": 0.42
+        }
+      ],
+      "transition_preference": "fade"
+    },
+    {
+      "title": "Đi nhanh hay đi sâu?",
+      "intent": "comparison",
+      "content_type": "comparison",
+      "preferred_layout": "L-08",
+      "text": "Không có một nhịp đi phù hợp với tất cả. So sánh này là khung suy nghĩ, không phải kết luận tuyệt đối.",
+      "eyebrow": "TWO WAYS TO TRAVEL",
+      "comparison": [
+        {
+          "title": "Lịch trình dày",
+          "points": [
+            "Nhiều điểm đến trong thời gian ngắn",
+            "Ưu tiên di chuyển và check-in",
+            "Ít khoảng trống cho khám phá tự phát",
+            "Dễ bỏ lỡ câu chuyện địa phương"
+          ]
+        },
+        {
+          "title": "Nhịp đi chậm",
+          "points": [
+            "Ít điểm đến, nhiều thời gian quan sát",
+            "Có không gian trò chuyện và tìm hiểu",
+            "Dễ điều chỉnh theo bối cảnh thực tế",
+            "Tập trung vào chiều sâu trải nghiệm"
+          ]
+        }
+      ],
+      "conclusion": "CHỌN NHỊP ĐI PHÙ HỢP VỚI MỤC ĐÍCH VÀ ĐIỀU KIỆN CỦA CHUYẾN ĐI.",
+      "objects": [
+        {
+          "object_id": "deck-title",
+          "object_type": "text",
+          "role": "title",
+          "bounds": {
+            "x": 0.08,
+            "y": 0.12,
+            "w": 0.78,
+            "h": 0.2
+          },
+          "state": {
+            "text": "Đi nhanh hay đi sâu?"
+          }
+        }
+      ],
+      "animations": [
+        {
+          "object_id": "deck-title",
+          "kind": "entrance",
+          "effect": "fade",
+          "start_seconds": 0.0,
+          "duration_seconds": 0.42
+        }
+      ],
+      "transition_preference": "fade"
+    },
+    {
+      "title": "Từ ngắm nhìn đến gìn giữ",
+      "intent": "chapter",
+      "content_type": "chapter",
+      "preferred_layout": "L-10",
+      "text": "Chuyến đi trở nên ý nghĩa hơn khi sự tò mò đi cùng trách nhiệm.",
+      "image_asset": "culture",
+      "eyebrow": "CHAPTER TWO / TRAVEL WITH CARE",
+      "objects": [
+        {
+          "object_id": "deck-title",
+          "object_type": "text",
+          "role": "title",
+          "bounds": {
+            "x": 0.08,
+            "y": 0.12,
+            "w": 0.78,
+            "h": 0.2
+          },
+          "state": {
+            "text": "Từ ngắm nhìn đến gìn giữ"
+          }
+        }
+      ],
+      "animations": [
+        {
+          "object_id": "deck-title",
+          "kind": "entrance",
+          "effect": "fade",
+          "start_seconds": 0.0,
+          "duration_seconds": 0.42
+        }
+      ],
+      "transition_preference": "push",
+      "transition_direction": "left"
+    },
+    {
+      "title": "“Để lại dấu chân nhẹ, mang về ký ức sâu.”",
+      "intent": "key_message",
+      "content_type": "quote",
+      "preferred_layout": "L-09",
+      "text": "Để lại dấu chân nhẹ, mang về ký ức sâu.",
+      "eyebrow": "A THOUGHT TO KEEP",
+      "quote": "Để lại dấu chân nhẹ, mang về ký ức sâu.",
+      "attribution": "NGUYÊN TẮC GỢI NHỚ CHO MỌI HÀNH TRÌNH",
+      "objects": [
+        {
+          "object_id": "deck-title",
+          "object_type": "text",
+          "role": "title",
+          "bounds": {
+            "x": 0.08,
+            "y": 0.12,
+            "w": 0.78,
+            "h": 0.2
+          },
+          "state": {
+            "text": "“Để lại dấu chân nhẹ, mang về ký ức sâu.”"
+          }
+        }
+      ],
+      "animations": [
+        {
+          "object_id": "deck-title",
+          "kind": "entrance",
+          "effect": "fade",
+          "start_seconds": 0.0,
+          "duration_seconds": 0.42
+        }
+      ],
+      "transition_preference": "fade"
+    },
+    {
+      "title": "Một hành trình đáng nhớ bắt đầu từ lựa chọn nhỏ",
+      "intent": "conclusion",
+      "content_type": "summary",
+      "preferred_layout": "L-12",
+      "text": "Tìm hiểu trước khi đi. Tôn trọng nơi mình đến. Ủng hộ cộng đồng địa phương.",
+      "image_asset": "ha_long_cinematic",
+      "eyebrow": "THE LASTING IMPRESSION",
+      "takeaways": [
+        "Đi để hiểu, không chỉ để nhìn thấy.",
+        "Tôn trọng thiên nhiên và văn hóa bản địa.",
+        "Để giá trị chuyến đi tiếp tục sau khi ta rời đi."
+      ],
+      "objects": [
+        {
+          "object_id": "deck-title",
+          "object_type": "text",
+          "role": "title",
+          "bounds": {
+            "x": 0.08,
+            "y": 0.12,
+            "w": 0.78,
+            "h": 0.2
+          },
+          "state": {
+            "text": "Một hành trình đáng nhớ bắt đầu từ lựa chọn nhỏ"
+          }
+        }
+      ],
+      "animations": [
+        {
+          "object_id": "deck-title",
+          "kind": "entrance",
+          "effect": "fade",
+          "start_seconds": 0.0,
+          "duration_seconds": 0.42
+        }
+      ],
+      "transition_preference": "fade"
+    }
+  ],
+  "pipeline": {
+    "enable_fallbacks": true
+  },
+  "visual_theme": "nature_cinematic",
+  "asset_library": {
+    "ha_long": "../assets/user_reference/ha_long_bay.png",
+    "culture": "../assets/user_reference/cultural_house.png",
+    "food": "../assets/user_reference/vietnam_cuisine.png",
+    "community": "../assets/user_reference/cultural_gathering.png",
+    "ha_long_cinematic": "../assets/user_reference/ha_long_bay_cinematic.jpg"
+  },
+  "asset_sources": {
+    "ha_long": "Image extracted from user-provided reference presentation Du Lịch.pptx; no external source metadata supplied.",
+    "culture": "Image extracted from user-provided reference presentation Du Lịch.pptx; no external source metadata supplied.",
+    "food": "Image extracted from user-provided reference presentation Du Lịch.pptx; no external source metadata supplied.",
+    "community": "Image extracted from user-provided reference presentation Du Lịch.pptx; no external source metadata supplied.",
+    "rights_note": "User-provided reference assets reused within this project. External licensing status was not independently verified."
+  }
+}

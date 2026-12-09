@@ -1,0 +1,40 @@
+{
+  "motion_profile": "M2",
+  "slides": [
+    {
+      "slide_id": "slide-01",
+      "layout_id": "L-01",
+      "intent": "opening",
+      "objects": [
+        {"object_id": "project-title", "object_type": "text", "role": "title", "bounds": {"x": 0.08, "y": 0.12, "w": 0.62, "h": 0.2}, "state": {"text": "SLIDEFORGE AI"}},
+        {"object_id": "hero-visual", "object_type": "image", "role": "visual", "bounds": {"x": 0.68, "y": 0.18, "w": 0.24, "h": 0.58}}
+      ]
+    },
+    {
+      "slide_id": "slide-02",
+      "layout_id": "L-02",
+      "intent": "definition",
+      "objects": [
+        {"object_id": "project-title", "object_type": "text", "role": "title", "bounds": {"x": 0.08, "y": 0.08, "w": 0.82, "h": 0.16}, "state": {"text": "Design Intelligence"}},
+        {"object_id": "hero-visual", "object_type": "image", "role": "visual", "bounds": {"x": 0.54, "y": 0.24, "w": 0.34, "h": 0.52}},
+        {"object_id": "definition-copy", "object_type": "text", "role": "content", "bounds": {"x": 0.08, "y": 0.3, "w": 0.4, "h": 0.48}}
+      ],
+      "animations": [
+        {"object_id": "definition-copy", "kind": "entrance", "effect": "fade", "start_seconds": 0.0, "duration_seconds": 0.4},
+        {"object_id": "hero-visual", "kind": "entrance", "effect": "fade", "start_seconds": 0.2, "duration_seconds": 0.45},
+        {"object_id": "project-title", "kind": "emphasis", "effect": "pulse", "start_seconds": 0.9, "duration_seconds": 0.3}
+      ]
+    },
+    {
+      "slide_id": "slide-03",
+      "layout_id": "L-11",
+      "intent": "steps",
+      "transition_preference": "push",
+      "transition_direction": "left",
+      "objects": [
+        {"object_id": "process-title", "object_type": "text", "role": "title", "bounds": {"x": 0.08, "y": 0.1, "w": 0.84, "h": 0.14}},
+        {"object_id": "process-flow", "object_type": "diagram", "role": "content", "bounds": {"x": 0.08, "y": 0.28, "w": 0.84, "h": 0.52}}
+      ]
+    }
+  ]
+}

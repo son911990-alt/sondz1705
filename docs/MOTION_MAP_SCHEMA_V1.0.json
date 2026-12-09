@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://slideforge.local/schemas/motion-map-v1.0.json",
+  "title": "SLIDEFORGE Motion Map V1.0",
+  "type": "object",
+  "required": ["schema_version", "planner", "motion_profile", "verification_level", "runtime_status", "slide_count", "slides", "validation"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "planner": {"const": "SLIDEFORGE Motion Planner V1.0"},
+    "motion_profile": {"enum": ["M0", "M1", "M2", "M3"]},
+    "verification_level": {"enum": ["V0", "V1", "V2", "V3", "V4"]},
+    "runtime_status": {"const": "not_tested"},
+    "slide_count": {"type": "integer", "minimum": 1},
+    "slides": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["slide_id", "source", "incoming_transition", "morph", "animations"]}},
+    "validation": {"type": "object", "required": ["valid", "errors", "warnings"], "properties": {"valid": {"type": "boolean"}, "errors": {"type": "array", "items": {"type": "string"}}, "warnings": {"type": "array", "items": {"type": "string"}}}}
+  }
+}

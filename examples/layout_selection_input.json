@@ -1,0 +1,650 @@
+{
+  "design_brief": {
+    "schema_version": "1.0",
+    "engine": "SLIDEFORGE DDE Engine",
+    "generated_at": "2026-12-07T14:26:22.776769+00:00",
+    "project": {
+      "project_title": "Bài học kinh tế: Vai trò doanh nghiệp nhà nước",
+      "topic": "Kinh tế học và vai trò doanh nghiệp nhà nước",
+      "purpose": "Giải thích khái niệm, phân loại và đánh giá vai trò hai chiều",
+      "audience": "Học sinh trung học phổ thông",
+      "delivery_context": "Trình chiếu trong lớp học bằng máy chiếu",
+      "language": "vi-VN",
+      "aspect_ratio": "16:9"
+    },
+    "design_decision": {
+      "scoring_formula": "sum((criterion_score / 5) * criterion_weight * 5)",
+      "weights": {
+        "topic_fit": 0.3,
+        "purpose_fit": 0.25,
+        "audience_fit": 0.2,
+        "content_shape_fit": 0.15,
+        "delivery_brand_fit": 0.1
+      },
+      "all_style_scores": [
+        {
+          "style_id": "SF-02",
+          "name": "Academic Cards",
+          "score_0_to_5": 4.9,
+          "criteria": {
+            "topic_fit": {
+              "label": "Topic fit",
+              "score_0_to_5": 5.0,
+              "weight": 0.3,
+              "weighted_contribution": 1.5,
+              "rationale": "Chủ đề kinh tế và khái niệm học thuật khớp trực tiếp."
+            },
+            "purpose_fit": {
+              "label": "Purpose fit",
+              "score_0_to_5": 5.0,
+              "weight": 0.25,
+              "weighted_contribution": 1.25,
+              "rationale": "Cards và comparison hỗ trợ giải thích, phân loại, đánh giá."
+            },
+            "audience_fit": {
+              "label": "Audience fit",
+              "score_0_to_5": 5.0,
+              "weight": 0.2,
+              "weighted_contribution": 1.0,
+              "rationale": "Upstream assessment supplied 5/5; no criterion-specific rationale was provided."
+            },
+            "content_shape_fit": {
+              "label": "Content-shape fit",
+              "score_0_to_5": 5.0,
+              "weight": 0.15,
+              "weighted_contribution": 0.75,
+              "rationale": "Upstream assessment supplied 5/5; no criterion-specific rationale was provided."
+            },
+            "delivery_brand_fit": {
+              "label": "Delivery/brand fit",
+              "score_0_to_5": 4.0,
+              "weight": 0.1,
+              "weighted_contribution": 0.4,
+              "rationale": "Upstream assessment supplied 4/5; no criterion-specific rationale was provided."
+            }
+          },
+          "selection_notes": "Phù hợp nhất cho deck học thuật."
+        },
+        {
+          "style_id": "SF-10",
+          "name": "Educational Motion",
+          "score_0_to_5": 4.6,
+          "criteria": {
+            "topic_fit": {
+              "label": "Topic fit",
+              "score_0_to_5": 4.5,
+              "weight": 0.3,
+              "weighted_contribution": 1.35,
+              "rationale": "Upstream assessment supplied 4.5/5; no criterion-specific rationale was provided."
+            },
+            "purpose_fit": {
+              "label": "Purpose fit",
+              "score_0_to_5": 5.0,
+              "weight": 0.25,
+              "weighted_contribution": 1.25,
+              "rationale": "Upstream assessment supplied 5/5; no criterion-specific rationale was provided."
+            },
+            "audience_fit": {
+              "label": "Audience fit",
+              "score_0_to_5": 5.0,
+              "weight": 0.2,
+              "weighted_contribution": 1.0,
+              "rationale": "Upstream assessment supplied 5/5; no criterion-specific rationale was provided."
+            },
+            "content_shape_fit": {
+              "label": "Content-shape fit",
+              "score_0_to_5": 4.0,
+              "weight": 0.15,
+              "weighted_contribution": 0.6,
+              "rationale": "Upstream assessment supplied 4/5; no criterion-specific rationale was provided."
+            },
+            "delivery_brand_fit": {
+              "label": "Delivery/brand fit",
+              "score_0_to_5": 4.0,
+              "weight": 0.1,
+              "weighted_contribution": 0.4,
+              "rationale": "Upstream assessment supplied 4/5; no criterion-specific rationale was provided."
+            }
+          },
+          "selection_notes": "Bổ trợ tốt cho slide giải thích và kết luận hành động."
+        },
+        {
+          "style_id": "SF-01",
+          "name": "Minimal Product Story",
+          "score_0_to_5": 3.3,
+          "criteria": {
+            "topic_fit": {
+              "label": "Topic fit",
+              "score_0_to_5": 3.0,
+              "weight": 0.3,
+              "weighted_contribution": 0.9,
+              "rationale": "Upstream assessment supplied 3/5; no criterion-specific rationale was provided."
+            },
+            "purpose_fit": {
+              "label": "Purpose fit",
+              "score_0_to_5": 3.0,
+              "weight": 0.25,
+              "weighted_contribution": 0.75,
+              "rationale": "Upstream assessment supplied 3/5; no criterion-specific rationale was provided."
+            },
+            "audience_fit": {
+              "label": "Audience fit",
+              "score_0_to_5": 4.0,
+              "weight": 0.2,
+              "weighted_contribution": 0.8,
+              "rationale": "Upstream assessment supplied 4/5; no criterion-specific rationale was provided."
+            },
+            "content_shape_fit": {
+              "label": "Content-shape fit",
+              "score_0_to_5": 3.0,
+              "weight": 0.15,
+              "weighted_contribution": 0.45,
+              "rationale": "Upstream assessment supplied 3/5; no criterion-specific rationale was provided."
+            },
+            "delivery_brand_fit": {
+              "label": "Delivery/brand fit",
+              "score_0_to_5": 4.0,
+              "weight": 0.1,
+              "weighted_contribution": 0.4,
+              "rationale": "Upstream assessment supplied 4/5; no criterion-specific rationale was provided."
+            }
+          },
+          "selection_notes": "Phong cách tối giản phù hợp giới thiệu, nhưng ít tối ưu cho phân loại học thuật."
+        },
+        {
+          "style_id": "SF-04",
+          "name": "Aqua Morph Narrative",
+          "score_0_to_5": 3.0,
+          "criteria": {
+            "topic_fit": {
+              "label": "Topic fit",
+              "score_0_to_5": 2.0,
+              "weight": 0.3,
+              "weighted_contribution": 0.6,
+              "rationale": "Upstream assessment supplied 2/5; no criterion-specific rationale was provided."
+            },
+            "purpose_fit": {
+              "label": "Purpose fit",
+              "score_0_to_5": 3.0,
+              "weight": 0.25,
+              "weighted_contribution": 0.75,
+              "rationale": "Upstream assessment supplied 3/5; no criterion-specific rationale was provided."
+            },
+            "audience_fit": {
+              "label": "Audience fit",
+              "score_0_to_5": 4.0,
+              "weight": 0.2,
+              "weighted_contribution": 0.8,
+              "rationale": "Upstream assessment supplied 4/5; no criterion-specific rationale was provided."
+            },
+            "content_shape_fit": {
+              "label": "Content-shape fit",
+              "score_0_to_5": 3.0,
+              "weight": 0.15,
+              "weighted_contribution": 0.45,
+              "rationale": "Upstream assessment supplied 3/5; no criterion-specific rationale was provided."
+            },
+            "delivery_brand_fit": {
+              "label": "Delivery/brand fit",
+              "score_0_to_5": 4.0,
+              "weight": 0.1,
+              "weighted_contribution": 0.4,
+              "rationale": "Upstream assessment supplied 4/5; no criterion-specific rationale was provided."
+            }
+          },
+          "selection_notes": "Có thể dùng cho một quy trình nhưng không cần làm ngôn ngữ chủ đạo."
+        },
+        {
+          "style_id": "SF-05",
+          "name": "Editorial / Historical",
+          "score_0_to_5": 3.0,
+          "criteria": {
+            "topic_fit": {
+              "label": "Topic fit",
+              "score_0_to_5": 3.0,
+              "weight": 0.3,
+              "weighted_contribution": 0.9,
+              "rationale": "Upstream assessment supplied 3/5; no criterion-specific rationale was provided."
+            },
+            "purpose_fit": {
+              "label": "Purpose fit",
+              "score_0_to_5": 3.0,
+              "weight": 0.25,
+              "weighted_contribution": 0.75,
+              "rationale": "Upstream assessment supplied 3/5; no criterion-specific rationale was provided."
+            },
+            "audience_fit": {
+              "label": "Audience fit",
+              "score_0_to_5": 3.0,
+              "weight": 0.2,
+              "weighted_contribution": 0.6,
+              "rationale": "Upstream assessment supplied 3/5; no criterion-specific rationale was provided."
+            },
+            "content_shape_fit": {
+              "label": "Content-shape fit",
+              "score_0_to_5": 3.0,
+              "weight": 0.15,
+              "weighted_contribution": 0.45,
+              "rationale": "Upstream assessment supplied 3/5; no criterion-specific rationale was provided."
+            },
+            "delivery_brand_fit": {
+              "label": "Delivery/brand fit",
+              "score_0_to_5": 3.0,
+              "weight": 0.1,
+              "weighted_contribution": 0.3,
+              "rationale": "Upstream assessment supplied 3/5; no criterion-specific rationale was provided."
+            }
+          },
+          "selection_notes": "Có thể hợp với phân tích chính sách dài, nhưng ít trực quan hơn academic cards."
+        },
+        {
+          "style_id": "SF-07",
+          "name": "Pastel Playful",
+          "score_0_to_5": 3.0,
+          "criteria": {
+            "topic_fit": {
+              "label": "Topic fit",
+              "score_0_to_5": 2.0,
+              "weight": 0.3,
+              "weighted_contribution": 0.6,
+              "rationale": "Upstream assessment supplied 2/5; no criterion-specific rationale was provided."
+            },
+            "purpose_fit": {
+              "label": "Purpose fit",
+              "score_0_to_5": 3.0,
+              "weight": 0.25,
+              "weighted_contribution": 0.75,
+              "rationale": "Upstream assessment supplied 3/5; no criterion-specific rationale was provided."
+            },
+            "audience_fit": {
+              "label": "Audience fit",
+              "score_0_to_5": 4.0,
+              "weight": 0.2,
+              "weighted_contribution": 0.8,
+              "rationale": "Upstream assessment supplied 4/5; no criterion-specific rationale was provided."
+            },
+            "content_shape_fit": {
+              "label": "Content-shape fit",
+              "score_0_to_5": 3.0,
+              "weight": 0.15,
+              "weighted_contribution": 0.45,
+              "rationale": "Upstream assessment supplied 3/5; no criterion-specific rationale was provided."
+            },
+            "delivery_brand_fit": {
+              "label": "Delivery/brand fit",
+              "score_0_to_5": 4.0,
+              "weight": 0.1,
+              "weighted_contribution": 0.4,
+              "rationale": "Upstream assessment supplied 4/5; no criterion-specific rationale was provided."
+            }
+          },
+          "selection_notes": "Có thể vui mắt nhưng không cần playful."
+        },
+        {
+          "style_id": "SF-03",
+          "name": "Cinematic Nature",
+          "score_0_to_5": 2.0,
+          "criteria": {
+            "topic_fit": {
+              "label": "Topic fit",
+              "score_0_to_5": 1.0,
+              "weight": 0.3,
+              "weighted_contribution": 0.3,
+              "rationale": "Upstream assessment supplied 1/5; no criterion-specific rationale was provided."
+            },
+            "purpose_fit": {
+              "label": "Purpose fit",
+              "score_0_to_5": 2.0,
+              "weight": 0.25,
+              "weighted_contribution": 0.5,
+              "rationale": "Upstream assessment supplied 2/5; no criterion-specific rationale was provided."
+            },
+            "audience_fit": {
+              "label": "Audience fit",
+              "score_0_to_5": 3.0,
+              "weight": 0.2,
+              "weighted_contribution": 0.6,
+              "rationale": "Upstream assessment supplied 3/5; no criterion-specific rationale was provided."
+            },
+            "content_shape_fit": {
+              "label": "Content-shape fit",
+              "score_0_to_5": 2.0,
+              "weight": 0.15,
+              "weighted_contribution": 0.3,
+              "rationale": "Upstream assessment supplied 2/5; no criterion-specific rationale was provided."
+            },
+            "delivery_brand_fit": {
+              "label": "Delivery/brand fit",
+              "score_0_to_5": 3.0,
+              "weight": 0.1,
+              "weighted_contribution": 0.3,
+              "rationale": "Upstream assessment supplied 3/5; no criterion-specific rationale was provided."
+            }
+          },
+          "selection_notes": "Không có trọng tâm thiên nhiên hoặc môi trường."
+        },
+        {
+          "style_id": "SF-09",
+          "name": "Warm Memory",
+          "score_0_to_5": 1.75,
+          "criteria": {
+            "topic_fit": {
+              "label": "Topic fit",
+              "score_0_to_5": 1.0,
+              "weight": 0.3,
+              "weighted_contribution": 0.3,
+              "rationale": "Upstream assessment supplied 1/5; no criterion-specific rationale was provided."
+            },
+            "purpose_fit": {
+              "label": "Purpose fit",
+              "score_0_to_5": 1.0,
+              "weight": 0.25,
+              "weighted_contribution": 0.25,
+              "rationale": "Upstream assessment supplied 1/5; no criterion-specific rationale was provided."
+            },
+            "audience_fit": {
+              "label": "Audience fit",
+              "score_0_to_5": 3.0,
+              "weight": 0.2,
+              "weighted_contribution": 0.6,
+              "rationale": "Upstream assessment supplied 3/5; no criterion-specific rationale was provided."
+            },
+            "content_shape_fit": {
+              "label": "Content-shape fit",
+              "score_0_to_5": 2.0,
+              "weight": 0.15,
+              "weighted_contribution": 0.3,
+              "rationale": "Upstream assessment supplied 2/5; no criterion-specific rationale was provided."
+            },
+            "delivery_brand_fit": {
+              "label": "Delivery/brand fit",
+              "score_0_to_5": 3.0,
+              "weight": 0.1,
+              "weighted_contribution": 0.3,
+              "rationale": "Upstream assessment supplied 3/5; no criterion-specific rationale was provided."
+            }
+          },
+          "selection_notes": "Không phải câu chuyện hồi ức."
+        },
+        {
+          "style_id": "SF-08",
+          "name": "Stage Outro",
+          "score_0_to_5": 1.6,
+          "criteria": {
+            "topic_fit": {
+              "label": "Topic fit",
+              "score_0_to_5": 1.0,
+              "weight": 0.3,
+              "weighted_contribution": 0.3,
+              "rationale": "Upstream assessment supplied 1/5; no criterion-specific rationale was provided."
+            },
+            "purpose_fit": {
+              "label": "Purpose fit",
+              "score_0_to_5": 1.0,
+              "weight": 0.25,
+              "weighted_contribution": 0.25,
+              "rationale": "Upstream assessment supplied 1/5; no criterion-specific rationale was provided."
+            },
+            "audience_fit": {
+              "label": "Audience fit",
+              "score_0_to_5": 3.0,
+              "weight": 0.2,
+              "weighted_contribution": 0.6,
+              "rationale": "Upstream assessment supplied 3/5; no criterion-specific rationale was provided."
+            },
+            "content_shape_fit": {
+              "label": "Content-shape fit",
+              "score_0_to_5": 1.0,
+              "weight": 0.15,
+              "weighted_contribution": 0.15,
+              "rationale": "Upstream assessment supplied 1/5; no criterion-specific rationale was provided."
+            },
+            "delivery_brand_fit": {
+              "label": "Delivery/brand fit",
+              "score_0_to_5": 3.0,
+              "weight": 0.1,
+              "weighted_contribution": 0.3,
+              "rationale": "Upstream assessment supplied 3/5; no criterion-specific rationale was provided."
+            }
+          },
+          "selection_notes": "Chỉ phù hợp outro, không phù hợp toàn deck."
+        },
+        {
+          "style_id": "SF-06",
+          "name": "Sepia Mystery",
+          "score_0_to_5": 1.45,
+          "criteria": {
+            "topic_fit": {
+              "label": "Topic fit",
+              "score_0_to_5": 1.0,
+              "weight": 0.3,
+              "weighted_contribution": 0.3,
+              "rationale": "Upstream assessment supplied 1/5; no criterion-specific rationale was provided."
+            },
+            "purpose_fit": {
+              "label": "Purpose fit",
+              "score_0_to_5": 1.0,
+              "weight": 0.25,
+              "weighted_contribution": 0.25,
+              "rationale": "Upstream assessment supplied 1/5; no criterion-specific rationale was provided."
+            },
+            "audience_fit": {
+              "label": "Audience fit",
+              "score_0_to_5": 2.0,
+              "weight": 0.2,
+              "weighted_contribution": 0.4,
+              "rationale": "Upstream assessment supplied 2/5; no criterion-specific rationale was provided."
+            },
+            "content_shape_fit": {
+              "label": "Content-shape fit",
+              "score_0_to_5": 2.0,
+              "weight": 0.15,
+              "weighted_contribution": 0.3,
+              "rationale": "Upstream assessment supplied 2/5; no criterion-specific rationale was provided."
+            },
+            "delivery_brand_fit": {
+              "label": "Delivery/brand fit",
+              "score_0_to_5": 2.0,
+              "weight": 0.1,
+              "weighted_contribution": 0.2,
+              "rationale": "Upstream assessment supplied 2/5; no criterion-specific rationale was provided."
+            }
+          },
+          "selection_notes": "Sắc thái mystery không phù hợp chủ đề."
+        }
+      ],
+      "primary_style": {
+        "style_id": "SF-02",
+        "name": "Academic Cards",
+        "selection_source": "dde_score",
+        "score_0_to_5": 4.9,
+        "selection_rationale": "Highest weighted score among the ten registered styles. The top scores are within 0.4/5; the lower-risk style is preferred for readability and lower delivery risk."
+      },
+      "secondary_style": {
+        "style_id": "SF-10",
+        "name": "Educational Motion",
+        "selection_rationale": "Optional accent only: compatible style and score gap 0.30/5 is below 0.4. Use only for a clearly bounded segment; do not blend conflicting visual grammars."
+      },
+      "confidence": "high",
+      "missing_fields": []
+    },
+    "design_tokens": {
+      "palette": {
+        "primary": [
+          "#0D1E39",
+          "#2264AA"
+        ],
+        "secondary": [
+          "#F4F7FB",
+          "#FFFFFF"
+        ],
+        "accent": [
+          "#F5B841"
+        ]
+      },
+      "font_pair": {
+        "title": [
+          "Aptos Display",
+          "Montserrat SemiBold"
+        ],
+        "body": [
+          "Aptos",
+          "Be Vietnam Pro"
+        ]
+      },
+      "spacing": "4 / 8 / 12 / 16 / 24 / 32 / 48 pt",
+      "canvas": "16:9",
+      "safe_area": "5–7% each edge",
+      "grid": "12 logical columns; 2–3% gutter",
+      "typography_reference": {
+        "display": "34–52 pt",
+        "slide_title": "26–34 pt",
+        "section_title": "17–23 pt",
+        "body": "16–21 pt",
+        "caption": "10–13 pt",
+        "data_label": "12–16 pt"
+      }
+    },
+    "style_guidance": {
+      "use_cases": [
+        "lesson",
+        "concept",
+        "economics",
+        "law",
+        "report",
+        "classification",
+        "roles"
+      ],
+      "content_affinity": [
+        "definition",
+        "classification",
+        "pros and cons",
+        "roles",
+        "statistics",
+        "academic"
+      ],
+      "anti_patterns": [
+        "long paragraphs inside cards",
+        "too many cards on one slide"
+      ],
+      "motion_policy": "Fade by default; Morph when cards/charts expand from overview to detail; Push only for linear chapter change."
+    },
+    "narrative_plan": [],
+    "slide_plan": [
+      {
+        "slide_number": 1,
+        "intent": "opening",
+        "content_type": "topic_intro",
+        "key_message": "Đặt vấn đề",
+        "text": "Mở đầu ngắn."
+      },
+      {
+        "slide_number": 2,
+        "intent": "definition",
+        "content_type": "definition",
+        "key_message": "Khái niệm",
+        "text": "Giải thích."
+      },
+      {
+        "slide_number": 3,
+        "intent": "classification",
+        "content_type": "classification",
+        "key_message": "Phân loại",
+        "text": "Bốn nhóm."
+      },
+      {
+        "slide_number": 4,
+        "intent": "statistics",
+        "content_type": "statistics",
+        "key_message": "Xu hướng",
+        "has_chart": true,
+        "text": "Số liệu."
+      },
+      {
+        "slide_number": 5,
+        "intent": "steps",
+        "content_type": "process",
+        "key_message": "Quy trình",
+        "has_process": true,
+        "text": "Các bước."
+      },
+      {
+        "slide_number": 6,
+        "intent": "summary",
+        "content_type": "summary",
+        "key_message": "Tổng kết",
+        "text": "Ba ý chính."
+      }
+    ],
+    "image_direction": "Ưu tiên sơ đồ, icon có nghĩa và hình ảnh minh họa đúng chủ đề; không dùng ảnh stock chung chung.",
+    "motion_policy": {
+      "requested_profile": "M1 Subtle",
+      "style_guidance": "Fade by default; Morph when cards/charts expand from overview to detail; Push only for linear chapter change.",
+      "verification_default": "V0 – Concept only until implementation evidence exists."
+    },
+    "brand_constraints": {
+      "logo_required": false,
+      "mandatory_colors": [],
+      "font_constraints": []
+    },
+    "assumptions": [],
+    "risk_flags": [
+      "Cần gắn nguồn cho số liệu và ví dụ thực tế trước khi dựng PPTX."
+    ],
+    "implementation_status": {
+      "dde_scoring": "implemented",
+      "style_registry": "implemented",
+      "layout_registry": "implemented_v1.0",
+      "layout_selection_engine": "implemented_v1.0",
+      "layout_variation_engine": "implemented_v1.0",
+      "motion_planner": "not_implemented_in_phase_02_6_step_1",
+      "pptx_runtime_verification": "not_performed"
+    }
+  },
+  "slides": [
+    {
+      "slide_number": 1,
+      "intent": "opening",
+      "content_type": "topic_intro",
+      "key_message": "Đặt vấn đề",
+      "text": "Mở đầu ngắn."
+    },
+    {
+      "slide_number": 2,
+      "intent": "definition",
+      "content_type": "definition",
+      "key_message": "Khái niệm",
+      "text": "Giải thích."
+    },
+    {
+      "slide_number": 3,
+      "intent": "classification",
+      "content_type": "classification",
+      "key_message": "Phân loại",
+      "text": "Bốn nhóm."
+    },
+    {
+      "slide_number": 4,
+      "intent": "statistics",
+      "content_type": "statistics",
+      "key_message": "Xu hướng",
+      "has_chart": true,
+      "text": "Số liệu."
+    },
+    {
+      "slide_number": 5,
+      "intent": "steps",
+      "content_type": "process",
+      "key_message": "Quy trình",
+      "has_process": true,
+      "text": "Các bước."
+    },
+    {
+      "slide_number": 6,
+      "intent": "summary",
+      "content_type": "summary",
+      "key_message": "Tổng kết",
+      "text": "Ba ý chính."
+    }
+  ]
+}

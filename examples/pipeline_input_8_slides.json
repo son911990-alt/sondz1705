@@ -1,0 +1,424 @@
+{
+  "project": {
+    "title": "Hệ thống quản lý tri thức số",
+    "purpose": "Giải thích kiến trúc và quy trình vận hành",
+    "audience": "Học sinh và người mới tìm hiểu công nghệ",
+    "delivery_context": "16:9 classroom presentation",
+    "language": "vi-VN",
+    "aspect_ratio": "16:9"
+  },
+  "dde": {
+    "topic": "Kiến trúc hệ thống quản lý tri thức số",
+    "purpose": "Giải thích kiến trúc và quy trình vận hành",
+    "audience": "Học sinh và người mới tìm hiểu công nghệ",
+    "delivery_context": "16:9 classroom presentation",
+    "language": "vi-VN",
+    "style_scores": {
+      "SF-01": {
+        "topic_fit": 3.7,
+        "purpose_fit": 3.7,
+        "audience_fit": 3.7,
+        "content_shape_fit": 3.7,
+        "delivery_brand_fit": 3.7
+      },
+      "SF-02": {
+        "topic_fit": 5,
+        "purpose_fit": 5,
+        "audience_fit": 5,
+        "content_shape_fit": 4.8,
+        "delivery_brand_fit": 4.5
+      },
+      "SF-03": {
+        "topic_fit": 3.5,
+        "purpose_fit": 3.5,
+        "audience_fit": 3.5,
+        "content_shape_fit": 3.5,
+        "delivery_brand_fit": 3.5
+      },
+      "SF-04": {
+        "topic_fit": 3.5,
+        "purpose_fit": 3.5,
+        "audience_fit": 3.5,
+        "content_shape_fit": 3.5,
+        "delivery_brand_fit": 3.5
+      },
+      "SF-05": {
+        "topic_fit": 3.5,
+        "purpose_fit": 3.5,
+        "audience_fit": 3.5,
+        "content_shape_fit": 3.5,
+        "delivery_brand_fit": 3.5
+      },
+      "SF-06": {
+        "topic_fit": 3.5,
+        "purpose_fit": 3.5,
+        "audience_fit": 3.5,
+        "content_shape_fit": 3.5,
+        "delivery_brand_fit": 3.5
+      },
+      "SF-07": {
+        "topic_fit": 3.5,
+        "purpose_fit": 3.5,
+        "audience_fit": 3.5,
+        "content_shape_fit": 3.5,
+        "delivery_brand_fit": 3.5
+      },
+      "SF-08": {
+        "topic_fit": 3.5,
+        "purpose_fit": 3.5,
+        "audience_fit": 3.5,
+        "content_shape_fit": 3.5,
+        "delivery_brand_fit": 3.5
+      },
+      "SF-09": {
+        "topic_fit": 3.5,
+        "purpose_fit": 3.5,
+        "audience_fit": 3.5,
+        "content_shape_fit": 3.5,
+        "delivery_brand_fit": 3.5
+      },
+      "SF-10": {
+        "topic_fit": 3.5,
+        "purpose_fit": 3.5,
+        "audience_fit": 3.5,
+        "content_shape_fit": 3.5,
+        "delivery_brand_fit": 3.5
+      }
+    },
+    "allow_secondary": true,
+    "motion_profile": "M2 Narrative"
+  },
+  "slides": [
+    {
+      "slide_id": "slide-01",
+      "slide_number": 1,
+      "title": "Tổng quan hệ thống",
+      "intent": "opening",
+      "content_type": "statement",
+      "content_summary": "Giới thiệu chủ đề và mục tiêu của bài trình bày.",
+      "text": "Giới thiệu chủ đề và mục tiêu của bài trình bày.",
+      "has_image": true,
+      "has_chart": false,
+      "objects": [
+        {
+          "object_id": "deck-title",
+          "object_type": "text",
+          "role": "title",
+          "bounds": {
+            "x": 0.08,
+            "y": 0.08,
+            "w": 0.84,
+            "h": 0.14
+          },
+          "state": {
+            "text": "SLIDEFORGE AI"
+          }
+        },
+        {
+          "object_id": "slide-01-content",
+          "object_type": "group",
+          "role": "content",
+          "bounds": {
+            "x": 0.1,
+            "y": 0.3,
+            "w": 0.8,
+            "h": 0.5
+          },
+          "state": {
+            "content": "Giới thiệu chủ đề và mục tiêu của bài trình bày."
+          }
+        }
+      ]
+    },
+    {
+      "slide_id": "slide-02",
+      "slide_number": 2,
+      "title": "Khái niệm cốt lõi",
+      "intent": "definition",
+      "content_type": "definition",
+      "content_summary": "Định nghĩa và phạm vi của hệ thống.",
+      "text": "Định nghĩa và phạm vi của hệ thống.",
+      "has_image": false,
+      "has_chart": false,
+      "objects": [
+        {
+          "object_id": "deck-title",
+          "object_type": "text",
+          "role": "title",
+          "bounds": {
+            "x": 0.08,
+            "y": 0.08,
+            "w": 0.84,
+            "h": 0.14
+          },
+          "state": {
+            "text": "SLIDEFORGE AI"
+          }
+        },
+        {
+          "object_id": "slide-02-content",
+          "object_type": "group",
+          "role": "content",
+          "bounds": {
+            "x": 0.1,
+            "y": 0.3,
+            "w": 0.8,
+            "h": 0.5
+          },
+          "state": {
+            "content": "Định nghĩa và phạm vi của hệ thống."
+          }
+        }
+      ]
+    },
+    {
+      "slide_id": "slide-03",
+      "slide_number": 3,
+      "title": "Các thành phần chính",
+      "intent": "classification",
+      "content_type": "classification",
+      "content_summary": "Phân loại các module và chức năng.",
+      "text": "Phân loại các module và chức năng.",
+      "has_image": false,
+      "has_chart": false,
+      "objects": [
+        {
+          "object_id": "deck-title",
+          "object_type": "text",
+          "role": "title",
+          "bounds": {
+            "x": 0.08,
+            "y": 0.08,
+            "w": 0.84,
+            "h": 0.14
+          },
+          "state": {
+            "text": "SLIDEFORGE AI"
+          }
+        },
+        {
+          "object_id": "slide-03-content",
+          "object_type": "group",
+          "role": "content",
+          "bounds": {
+            "x": 0.1,
+            "y": 0.3,
+            "w": 0.8,
+            "h": 0.5
+          },
+          "state": {
+            "content": "Phân loại các module và chức năng."
+          }
+        }
+      ]
+    },
+    {
+      "slide_id": "slide-04",
+      "slide_number": 4,
+      "title": "Kiến trúc tổng thể",
+      "intent": "structure",
+      "content_type": "structure",
+      "content_summary": "Mối quan hệ giữa các lớp xử lý.",
+      "text": "Mối quan hệ giữa các lớp xử lý.",
+      "has_image": true,
+      "has_chart": false,
+      "objects": [
+        {
+          "object_id": "deck-title",
+          "object_type": "text",
+          "role": "title",
+          "bounds": {
+            "x": 0.08,
+            "y": 0.08,
+            "w": 0.84,
+            "h": 0.14
+          },
+          "state": {
+            "text": "SLIDEFORGE AI"
+          }
+        },
+        {
+          "object_id": "slide-04-content",
+          "object_type": "group",
+          "role": "content",
+          "bounds": {
+            "x": 0.1,
+            "y": 0.3,
+            "w": 0.8,
+            "h": 0.5
+          },
+          "state": {
+            "content": "Mối quan hệ giữa các lớp xử lý."
+          }
+        }
+      ]
+    },
+    {
+      "slide_id": "slide-05",
+      "slide_number": 5,
+      "title": "Quy trình vận hành",
+      "intent": "steps",
+      "content_type": "process",
+      "content_summary": "Các bước xử lý dữ liệu theo trình tự.",
+      "text": "Các bước xử lý dữ liệu theo trình tự.",
+      "has_image": false,
+      "has_chart": false,
+      "objects": [
+        {
+          "object_id": "deck-title",
+          "object_type": "text",
+          "role": "title",
+          "bounds": {
+            "x": 0.08,
+            "y": 0.08,
+            "w": 0.84,
+            "h": 0.14
+          },
+          "state": {
+            "text": "SLIDEFORGE AI"
+          }
+        },
+        {
+          "object_id": "slide-05-content",
+          "object_type": "group",
+          "role": "content",
+          "bounds": {
+            "x": 0.1,
+            "y": 0.3,
+            "w": 0.8,
+            "h": 0.5
+          },
+          "state": {
+            "content": "Các bước xử lý dữ liệu theo trình tự."
+          }
+        }
+      ]
+    },
+    {
+      "slide_id": "slide-06",
+      "slide_number": 6,
+      "title": "Chỉ số minh họa",
+      "intent": "statistics",
+      "content_type": "data",
+      "content_summary": "Một số chỉ số giả lập để minh họa cách đọc dữ liệu.",
+      "text": "Một số chỉ số giả lập để minh họa cách đọc dữ liệu.",
+      "has_image": false,
+      "has_chart": true,
+      "objects": [
+        {
+          "object_id": "deck-title",
+          "object_type": "text",
+          "role": "title",
+          "bounds": {
+            "x": 0.08,
+            "y": 0.08,
+            "w": 0.84,
+            "h": 0.14
+          },
+          "state": {
+            "text": "SLIDEFORGE AI"
+          }
+        },
+        {
+          "object_id": "slide-06-content",
+          "object_type": "group",
+          "role": "content",
+          "bounds": {
+            "x": 0.1,
+            "y": 0.3,
+            "w": 0.8,
+            "h": 0.5
+          },
+          "state": {
+            "content": "Một số chỉ số giả lập để minh họa cách đọc dữ liệu."
+          }
+        }
+      ]
+    },
+    {
+      "slide_id": "slide-07",
+      "slide_number": 7,
+      "title": "Đối chiếu phương án",
+      "intent": "comparison",
+      "content_type": "comparison",
+      "content_summary": "So sánh cách tiếp cận và đánh đổi.",
+      "text": "So sánh cách tiếp cận và đánh đổi.",
+      "has_image": false,
+      "has_chart": false,
+      "objects": [
+        {
+          "object_id": "deck-title",
+          "object_type": "text",
+          "role": "title",
+          "bounds": {
+            "x": 0.08,
+            "y": 0.08,
+            "w": 0.84,
+            "h": 0.14
+          },
+          "state": {
+            "text": "SLIDEFORGE AI"
+          }
+        },
+        {
+          "object_id": "slide-07-content",
+          "object_type": "group",
+          "role": "content",
+          "bounds": {
+            "x": 0.1,
+            "y": 0.3,
+            "w": 0.8,
+            "h": 0.5
+          },
+          "state": {
+            "content": "So sánh cách tiếp cận và đánh đổi."
+          }
+        }
+      ]
+    },
+    {
+      "slide_id": "slide-08",
+      "slide_number": 8,
+      "title": "Kết luận và bước tiếp theo",
+      "intent": "conclusion",
+      "content_type": "summary",
+      "content_summary": "Tóm tắt thông điệp và hành động tiếp theo.",
+      "text": "Tóm tắt thông điệp và hành động tiếp theo.",
+      "has_image": true,
+      "has_chart": false,
+      "objects": [
+        {
+          "object_id": "deck-title",
+          "object_type": "text",
+          "role": "title",
+          "bounds": {
+            "x": 0.08,
+            "y": 0.08,
+            "w": 0.84,
+            "h": 0.14
+          },
+          "state": {
+            "text": "SLIDEFORGE AI"
+          }
+        },
+        {
+          "object_id": "slide-08-content",
+          "object_type": "group",
+          "role": "content",
+          "bounds": {
+            "x": 0.1,
+            "y": 0.3,
+            "w": 0.8,
+            "h": 0.5
+          },
+          "state": {
+            "content": "Tóm tắt thông điệp và hành động tiếp theo."
+          }
+        }
+      ]
+    }
+  ],
+  "pipeline": {
+    "enable_fallbacks": true
+  }
+}

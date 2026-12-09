@@ -1,0 +1,872 @@
+{
+  "pptx": "/mnt/data/slideforge_step541/final_archive_test/slideforge_step5_4/output/SLIDEFORGE_STEP5_4_SMART_DESIGN_DEMO.pptx",
+  "slide_count": 15,
+  "editable_shapes": 152,
+  "native_chart_count": 3,
+  "image_count": 9,
+  "analysis": {
+    "schema_version": "1.0",
+    "engine": "SLIDEFORGE Smart Content Analyzer",
+    "topic": "Du lịch Việt Nam: đi để hiểu, đến để trân trọng",
+    "purpose": "inform",
+    "audience": "Học sinh, giáo viên và người quan tâm du lịch",
+    "audience_status": "provided",
+    "source_word_count": 127,
+    "paragraph_count": 5,
+    "key_message": "Du lịch có trách nhiệm cần tôn trọng cộng đồng, gìn giữ văn hóa, giảm tác động lên thiên nhiên và ưu tiên giá trị địa phương.",
+    "key_claims": [
+      "Du lịch Việt Nam đang phục hồi.",
+      "Năm 2019 Việt Nam đón 18,0 triệu lượt khách quốc tế.",
+      "Năm 2023 đón 12,6 triệu lượt.",
+      "Năm 2024 đón 17,6 triệu lượt khách quốc tế, tăng 39,5% so với năm 2023.",
+      "Năm 2024, khách đến bằng đường hàng không chiếm 84,4%, đường bộ 14,2% và đường biển 1,4%.",
+      "Thị trường gửi khách lớn gồm Hàn Quốc 4,5 triệu lượt, Trung Quốc 3,7 triệu lượt và Đài Loan 1,29 triệu lượt.",
+      "Du lịch có trách nhiệm cần tôn trọng cộng đồng, gìn giữ văn hóa, giảm tác động lên thiên nhiên và ưu tiên giá trị địa phương.",
+      "Quy trình: tìm hiểu trước chuyến đi, lên kế hoạch phù hợp, tôn trọng quy tắc địa phương, gìn giữ tài nguyên."
+    ],
+    "evidence": {
+      "numeric_mentions": [
+        {
+          "value": "2019",
+          "start": 36,
+          "end": 40
+        },
+        {
+          "value": "18,0",
+          "start": 54,
+          "end": 58
+        },
+        {
+          "value": "2023",
+          "start": 89,
+          "end": 93
+        },
+        {
+          "value": "12,6",
+          "start": 98,
+          "end": 102
+        },
+        {
+          "value": "2024",
+          "start": 119,
+          "end": 123
+        },
+        {
+          "value": "17,6",
+          "start": 128,
+          "end": 132
+        },
+        {
+          "value": "39,5%",
+          "start": 164,
+          "end": 169
+        },
+        {
+          "value": "2023",
+          "start": 181,
+          "end": 185
+        },
+        {
+          "value": "2024",
+          "start": 192,
+          "end": 196
+        },
+        {
+          "value": "84,4%",
+          "start": 236,
+          "end": 241
+        },
+        {
+          "value": "14,2%",
+          "start": 252,
+          "end": 257
+        },
+        {
+          "value": "1,4%",
+          "start": 272,
+          "end": 276
+        },
+        {
+          "value": "4,5",
+          "start": 317,
+          "end": 320
+        },
+        {
+          "value": "3,7",
+          "start": 344,
+          "end": 347
+        },
+        {
+          "value": "1,29",
+          "start": 371,
+          "end": 375
+        }
+      ],
+      "dates": [
+        "2019",
+        "2023",
+        "2024"
+      ],
+      "numeric_data_present": true
+    },
+    "content_groups": [
+      {
+        "type": "evidence",
+        "items": [
+          "Du lịch Việt Nam đang phục hồi. Năm 2019 Việt Nam đón 18,0 triệu lượt khách quốc tế. Năm 2023 đón 12,6 triệu lượt. Năm 2024 đón 17,6 triệu lượt khách quốc tế, tăng 39,5% so với năm 2023.",
+          "Năm 2024, khách đến bằng đường hàng không chiếm 84,4%, đường bộ 14,2% và đường biển 1,4%.",
+          "Thị trường gửi khách lớn gồm Hàn Quốc 4,5 triệu lượt, Trung Quốc 3,7 triệu lượt và Đài Loan 1,29 triệu lượt."
+        ],
+        "count": 3
+      },
+      {
+        "type": "chronology",
+        "items": [
+          "Du lịch Việt Nam đang phục hồi. Năm 2019 Việt Nam đón 18,0 triệu lượt khách quốc tế. Năm 2023 đón 12,6 triệu lượt. Năm 2024 đón 17,6 triệu lượt khách quốc tế, tăng 39,5% so với năm 2023.",
+          "Năm 2024, khách đến bằng đường hàng không chiếm 84,4%, đường bộ 14,2% và đường biển 1,4%."
+        ],
+        "count": 2
+      },
+      {
+        "type": "process",
+        "items": [
+          "Quy trình: tìm hiểu trước chuyến đi, lên kế hoạch phù hợp, tôn trọng quy tắc địa phương, gìn giữ tài nguyên."
+        ],
+        "count": 1
+      }
+    ],
+    "visual_needs": [
+      {
+        "visual": "chart",
+        "reason": "Source contains numeric evidence; chart only when values and categories are paired."
+      },
+      {
+        "visual": "timeline",
+        "reason": "Source contains dates or chronological markers."
+      },
+      {
+        "visual": "process_diagram",
+        "reason": "Source describes ordered steps."
+      }
+    ],
+    "story_arc": [
+      {
+        "stage": "context",
+        "content_group": "evidence"
+      },
+      {
+        "stage": "evidence",
+        "content_group": "chronology"
+      },
+      {
+        "stage": "interpretation",
+        "content_group": "process"
+      }
+    ],
+    "source_integrity": {
+      "facts_invented": false,
+      "numeric_values_generated": false,
+      "note": "Only source-provided facts are extracted; inferred fields are labelled."
+    }
+  },
+  "layout_decisions": {
+    "engine": "SLIDEFORGE Intelligent Layout Engine",
+    "slides": [
+      {
+        "title": "Mở đầu",
+        "intent": "opening",
+        "content_type": "photography",
+        "full_bleed": true,
+        "image_path": "ha_long_bay_cinematic.jpg",
+        "visual_family": "full_bleed_photography",
+        "preferred_layout": "L-13",
+        "slide_number": 1,
+        "has_image": true,
+        "layout_id": "L-13",
+        "layout_name": "Full-bleed photography",
+        "selection_reason": "Selected Full-bleed photography (L-13) for full_bleed_photography; compatible registry candidates ['L-13'].",
+        "repetition_avoided": false
+      },
+      {
+        "title": "Câu hỏi dẫn chuyện",
+        "text": "Điều gì làm nên một hành trình đáng nhớ?",
+        "minimal": true,
+        "visual_family": "split_screen",
+        "preferred_layout": "L-02",
+        "content_type": "question",
+        "slide_number": 2,
+        "layout_id": "L-02",
+        "layout_name": "Split-screen",
+        "selection_reason": "Selected Split-screen (L-02) for split_screen; compatible registry candidates ['L-02', 'L-08'].",
+        "repetition_avoided": false
+      },
+      {
+        "title": "Cảnh quan",
+        "text": "Vịnh Hạ Long và giá trị cảnh quan",
+        "image_path": "ha_long_bay.png",
+        "visual_family": "asymmetric_composition",
+        "preferred_layout": "L-07",
+        "content_type": "image_story",
+        "slide_number": 3,
+        "has_image": true,
+        "layout_id": "L-07",
+        "layout_name": "Image storytelling",
+        "selection_reason": "Selected Image storytelling (L-07) for asymmetric_composition; compatible registry candidates ['L-07', 'L-03'].",
+        "repetition_avoided": false
+      },
+      {
+        "title": "Trải nghiệm",
+        "text": "Một điểm đến, nhiều góc nhìn",
+        "image_path": "ha_long_bay.png",
+        "visual_family": "asymmetric_composition",
+        "preferred_layout": "L-07",
+        "content_type": "photo_narrative",
+        "slide_number": 4,
+        "has_image": true,
+        "layout_id": "L-07",
+        "layout_name": "Image storytelling",
+        "selection_reason": "Selected Image storytelling (L-07) for asymmetric_composition; compatible registry candidates ['L-07', 'L-03'].",
+        "repetition_avoided": false
+      },
+      {
+        "title": "Các câu chuyện địa phương",
+        "cards": [
+          "Di sản",
+          "Cộng đồng",
+          "Ẩm thực"
+        ],
+        "visual_family": "infographic",
+        "preferred_layout": "L-03",
+        "content_type": "categories",
+        "slide_number": 5,
+        "layout_id": "L-03",
+        "layout_name": "Academic cards",
+        "selection_reason": "Selected Academic cards (L-03) for infographic; compatible registry candidates ['L-03', 'L-05'].",
+        "repetition_avoided": false
+      },
+      {
+        "title": "Các cột mốc phục hồi",
+        "dates": [
+          "2019",
+          "2020–21",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "visual_family": "timeline",
+        "preferred_layout": "L-04",
+        "content_type": "timeline",
+        "slide_number": 6,
+        "layout_id": "L-04",
+        "layout_name": "Timeline",
+        "selection_reason": "Selected Timeline (L-04) for timeline; compatible registry candidates ['L-04'].",
+        "repetition_avoided": false
+      },
+      {
+        "title": "Lượt khách quốc tế",
+        "chart": {
+          "categories": [
+            "2019",
+            "2023",
+            "2024"
+          ],
+          "values": [
+            18.0,
+            12.6,
+            17.6
+          ]
+        },
+        "visual_family": "data_visualization",
+        "preferred_layout": "L-06",
+        "content_type": "data",
+        "slide_number": 7,
+        "has_chart": true,
+        "layout_id": "L-06",
+        "layout_name": "Data visualization",
+        "selection_reason": "Selected Data visualization (L-06) for data_visualization; compatible registry candidates ['L-06'].",
+        "repetition_avoided": false
+      },
+      {
+        "title": "Phương tiện nhập cảnh",
+        "chart": {
+          "categories": [
+            "Air",
+            "Road",
+            "Sea"
+          ],
+          "values": [
+            84.4,
+            14.2,
+            1.4
+          ]
+        },
+        "visual_family": "data_visualization",
+        "preferred_layout": "L-06",
+        "content_type": "data",
+        "slide_number": 8,
+        "has_chart": true,
+        "layout_id": "L-06",
+        "layout_name": "Data visualization",
+        "selection_reason": "Selected Data visualization (L-06) for data_visualization; compatible registry candidates ['L-06'].",
+        "repetition_avoided": false
+      },
+      {
+        "title": "Thị trường gửi khách",
+        "chart": {
+          "categories": [
+            "Korea",
+            "China",
+            "Taiwan"
+          ],
+          "values": [
+            4.5,
+            3.7,
+            1.29
+          ]
+        },
+        "visual_family": "data_visualization",
+        "preferred_layout": "L-06",
+        "content_type": "data",
+        "slide_number": 9,
+        "has_chart": true,
+        "layout_id": "L-06",
+        "layout_name": "Data visualization",
+        "selection_reason": "Selected Data visualization (L-06) for data_visualization; compatible registry candidates ['L-06'].",
+        "repetition_avoided": false
+      },
+      {
+        "title": "So sánh cách tiếp cận",
+        "comparison": true,
+        "visual_family": "comparison",
+        "preferred_layout": "L-08",
+        "content_type": "comparison",
+        "slide_number": 10,
+        "layout_id": "L-08",
+        "layout_name": "Comparison",
+        "selection_reason": "Selected Comparison (L-08) for comparison; compatible registry candidates ['L-08'].",
+        "repetition_avoided": false
+      },
+      {
+        "title": "Quy trình",
+        "steps": [
+          "Tìm hiểu",
+          "Lên kế hoạch",
+          "Tôn trọng",
+          "Gìn giữ"
+        ],
+        "visual_family": "process_diagram",
+        "preferred_layout": "L-11",
+        "content_type": "process",
+        "slide_number": 11,
+        "has_process": true,
+        "layout_id": "L-11",
+        "layout_name": "Process diagram",
+        "selection_reason": "Selected Process diagram (L-11) for process_diagram; compatible registry candidates ['L-11'].",
+        "repetition_avoided": false
+      },
+      {
+        "title": "Văn hóa",
+        "image_path": "cultural_gathering.png",
+        "visual_family": "asymmetric_composition",
+        "preferred_layout": "L-07",
+        "content_type": "image_story",
+        "slide_number": 12,
+        "has_image": true,
+        "layout_id": "L-07",
+        "layout_name": "Image storytelling",
+        "selection_reason": "Selected Image storytelling (L-07) for asymmetric_composition; compatible registry candidates ['L-07', 'L-03'].",
+        "repetition_avoided": false
+      },
+      {
+        "title": "Lắng nghe",
+        "text": "Tôn trọng cộng đồng địa phương",
+        "image_path": "cultural_gathering.png",
+        "visual_family": "asymmetric_composition",
+        "preferred_layout": "L-07",
+        "content_type": "image_story",
+        "slide_number": 13,
+        "has_image": true,
+        "layout_id": "L-07",
+        "layout_name": "Image storytelling",
+        "selection_reason": "Selected Image storytelling (L-07) for asymmetric_composition; compatible registry candidates ['L-07', 'L-03'].",
+        "repetition_avoided": false
+      },
+      {
+        "title": "Nguyên tắc",
+        "cards": [
+          "Con người",
+          "Văn hóa",
+          "Thiên nhiên",
+          "Kinh tế"
+        ],
+        "visual_family": "infographic",
+        "preferred_layout": "L-05",
+        "content_type": "relationship",
+        "slide_number": 14,
+        "layout_id": "L-05",
+        "layout_name": "Infographic",
+        "selection_reason": "Selected Infographic (L-05) for infographic; compatible registry candidates ['L-03', 'L-05'].",
+        "repetition_avoided": false
+      },
+      {
+        "title": "Kết luận",
+        "closing": true,
+        "minimal": true,
+        "visual_family": "closing_statement",
+        "preferred_layout": "L-14",
+        "content_type": "closing_statement",
+        "slide_number": 15,
+        "layout_id": "L-14",
+        "layout_name": "Closing statement",
+        "selection_reason": "Selected Closing statement (L-14) for closing_statement; compatible registry candidates ['L-14'].",
+        "repetition_avoided": false
+      }
+    ],
+    "layout_diversity": 10,
+    "consecutive_repeats": 4,
+    "family_counts": {
+      "full_bleed_photography": 1,
+      "editorial": 0,
+      "split_screen": 1,
+      "asymmetric_composition": 4,
+      "data_visualization": 3,
+      "timeline": 1,
+      "infographic": 2,
+      "comparison": 1,
+      "process_diagram": 1,
+      "minimal_typography": 0,
+      "closing_statement": 1
+    }
+  },
+  "quality": {
+    "engine": "SLIDEFORGE Design Quality Engine",
+    "overall_score": 88.5,
+    "grade": "B",
+    "layout_diversity_ratio": 0.667,
+    "consecutive_layout_repeats": 4,
+    "slide_scores": [
+      {
+        "slide": 1,
+        "score": 89.0,
+        "metrics": {
+          "layout_balance": 90,
+          "typography": 90,
+          "contrast": 80,
+          "whitespace": 90,
+          "color_consistency": 90,
+          "readability": 92,
+          "image_quality": 90,
+          "layout_variety": 88,
+          "content_fit": 92
+        }
+      },
+      {
+        "slide": 2,
+        "score": 88.1,
+        "metrics": {
+          "layout_balance": 90,
+          "typography": 90,
+          "contrast": 80,
+          "whitespace": 90,
+          "color_consistency": 90,
+          "readability": 92,
+          "image_quality": 85,
+          "layout_variety": 88,
+          "content_fit": 84
+        }
+      },
+      {
+        "slide": 3,
+        "score": 89.0,
+        "metrics": {
+          "layout_balance": 90,
+          "typography": 90,
+          "contrast": 80,
+          "whitespace": 90,
+          "color_consistency": 90,
+          "readability": 92,
+          "image_quality": 90,
+          "layout_variety": 88,
+          "content_fit": 92
+        }
+      },
+      {
+        "slide": 4,
+        "score": 89.0,
+        "metrics": {
+          "layout_balance": 90,
+          "typography": 90,
+          "contrast": 80,
+          "whitespace": 90,
+          "color_consistency": 90,
+          "readability": 92,
+          "image_quality": 90,
+          "layout_variety": 88,
+          "content_fit": 92
+        }
+      },
+      {
+        "slide": 5,
+        "score": 88.1,
+        "metrics": {
+          "layout_balance": 90,
+          "typography": 90,
+          "contrast": 80,
+          "whitespace": 90,
+          "color_consistency": 90,
+          "readability": 92,
+          "image_quality": 85,
+          "layout_variety": 88,
+          "content_fit": 84
+        }
+      },
+      {
+        "slide": 6,
+        "score": 88.1,
+        "metrics": {
+          "layout_balance": 90,
+          "typography": 90,
+          "contrast": 80,
+          "whitespace": 90,
+          "color_consistency": 90,
+          "readability": 92,
+          "image_quality": 85,
+          "layout_variety": 88,
+          "content_fit": 84
+        }
+      },
+      {
+        "slide": 7,
+        "score": 88.5,
+        "metrics": {
+          "layout_balance": 90,
+          "typography": 90,
+          "contrast": 80,
+          "whitespace": 90,
+          "color_consistency": 90,
+          "readability": 92,
+          "image_quality": 85,
+          "layout_variety": 88,
+          "content_fit": 92
+        }
+      },
+      {
+        "slide": 8,
+        "score": 88.5,
+        "metrics": {
+          "layout_balance": 90,
+          "typography": 90,
+          "contrast": 80,
+          "whitespace": 90,
+          "color_consistency": 90,
+          "readability": 92,
+          "image_quality": 85,
+          "layout_variety": 88,
+          "content_fit": 92
+        }
+      },
+      {
+        "slide": 9,
+        "score": 88.5,
+        "metrics": {
+          "layout_balance": 90,
+          "typography": 90,
+          "contrast": 80,
+          "whitespace": 90,
+          "color_consistency": 90,
+          "readability": 92,
+          "image_quality": 85,
+          "layout_variety": 88,
+          "content_fit": 92
+        }
+      },
+      {
+        "slide": 10,
+        "score": 88.1,
+        "metrics": {
+          "layout_balance": 90,
+          "typography": 90,
+          "contrast": 80,
+          "whitespace": 90,
+          "color_consistency": 90,
+          "readability": 92,
+          "image_quality": 85,
+          "layout_variety": 88,
+          "content_fit": 84
+        }
+      },
+      {
+        "slide": 11,
+        "score": 88.1,
+        "metrics": {
+          "layout_balance": 90,
+          "typography": 90,
+          "contrast": 80,
+          "whitespace": 90,
+          "color_consistency": 90,
+          "readability": 92,
+          "image_quality": 85,
+          "layout_variety": 88,
+          "content_fit": 84
+        }
+      },
+      {
+        "slide": 12,
+        "score": 89.0,
+        "metrics": {
+          "layout_balance": 90,
+          "typography": 90,
+          "contrast": 80,
+          "whitespace": 90,
+          "color_consistency": 90,
+          "readability": 92,
+          "image_quality": 90,
+          "layout_variety": 88,
+          "content_fit": 92
+        }
+      },
+      {
+        "slide": 13,
+        "score": 89.0,
+        "metrics": {
+          "layout_balance": 90,
+          "typography": 90,
+          "contrast": 80,
+          "whitespace": 90,
+          "color_consistency": 90,
+          "readability": 92,
+          "image_quality": 90,
+          "layout_variety": 88,
+          "content_fit": 92
+        }
+      },
+      {
+        "slide": 14,
+        "score": 88.1,
+        "metrics": {
+          "layout_balance": 90,
+          "typography": 90,
+          "contrast": 80,
+          "whitespace": 90,
+          "color_consistency": 90,
+          "readability": 92,
+          "image_quality": 85,
+          "layout_variety": 88,
+          "content_fit": 84
+        }
+      },
+      {
+        "slide": 15,
+        "score": 88.1,
+        "metrics": {
+          "layout_balance": 90,
+          "typography": 90,
+          "contrast": 80,
+          "whitespace": 90,
+          "color_consistency": 90,
+          "readability": 92,
+          "image_quality": 85,
+          "layout_variety": 88,
+          "content_fit": 84
+        }
+      }
+    ],
+    "repairs_required": [],
+    "auto_repair_applied": false,
+    "note": "Heuristic preflight only. Render inspection is separately required; scores are not objective human design ratings.",
+    "repair_log": []
+  },
+  "asset_selection_benchmark": [
+    {
+      "query": "vịnh biển cảnh quan",
+      "asset": {
+        "path": "/mnt/data/slideforge_step541/final_archive_test/slideforge_step5_4/assets/user_reference/ha_long_bay.png",
+        "score": 42.0,
+        "resolution": [
+          2000,
+          1125
+        ],
+        "semantic_matches": 4,
+        "reason": "Best semantic match among supplied assets; resolution used as a quality tie-breaker."
+      }
+    },
+    {
+      "query": "văn hóa kiến trúc di sản",
+      "asset": {
+        "path": "/mnt/data/slideforge_step541/final_archive_test/slideforge_step5_4/assets/user_reference/cultural_house.png",
+        "score": 62.0,
+        "resolution": [
+          2000,
+          1125
+        ],
+        "semantic_matches": 6,
+        "reason": "Best semantic match among supplied assets; resolution used as a quality tie-breaker."
+      }
+    },
+    {
+      "query": "ẩm thực món ăn",
+      "asset": {
+        "path": "/mnt/data/slideforge_step541/final_archive_test/slideforge_step5_4/assets/user_reference/vietnam_cuisine.png",
+        "score": 42.0,
+        "resolution": [
+          2000,
+          1125
+        ],
+        "semantic_matches": 4,
+        "reason": "Best semantic match among supplied assets; resolution used as a quality tie-breaker."
+      }
+    }
+  ],
+  "data_visualization_recommendations": [
+    {
+      "visual": "native_chart",
+      "chart_type": "line",
+      "editable": "native_powerpoint_chart",
+      "categories": [
+        "2019",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        18.0,
+        12.6,
+        17.6
+      ],
+      "source_required": true,
+      "reason": "Paired source-provided categories and numeric values support an editable native chart."
+    },
+    {
+      "visual": "native_chart",
+      "chart_type": "bar",
+      "editable": "native_powerpoint_chart",
+      "categories": [
+        "Air",
+        "Road",
+        "Sea"
+      ],
+      "values": [
+        84.4,
+        14.2,
+        1.4
+      ],
+      "source_required": true,
+      "reason": "Paired source-provided categories and numeric values support an editable native chart."
+    },
+    {
+      "visual": "infographic",
+      "editable": "native_shapes",
+      "reason": "Conceptual content has no numeric dataset; do not fabricate chart values."
+    }
+  ],
+  "click_only_policy": {
+    "valid": true,
+    "issues": [],
+    "slides": [
+      {
+        "part": "ppt/slides/slide1.xml",
+        "transition_count": 0,
+        "timed_advance": false,
+        "click_advance": true
+      },
+      {
+        "part": "ppt/slides/slide10.xml",
+        "transition_count": 0,
+        "timed_advance": false,
+        "click_advance": true
+      },
+      {
+        "part": "ppt/slides/slide11.xml",
+        "transition_count": 0,
+        "timed_advance": false,
+        "click_advance": true
+      },
+      {
+        "part": "ppt/slides/slide12.xml",
+        "transition_count": 0,
+        "timed_advance": false,
+        "click_advance": true
+      },
+      {
+        "part": "ppt/slides/slide13.xml",
+        "transition_count": 2,
+        "timed_advance": false,
+        "click_advance": true
+      },
+      {
+        "part": "ppt/slides/slide14.xml",
+        "transition_count": 0,
+        "timed_advance": false,
+        "click_advance": true
+      },
+      {
+        "part": "ppt/slides/slide15.xml",
+        "transition_count": 0,
+        "timed_advance": false,
+        "click_advance": true
+      },
+      {
+        "part": "ppt/slides/slide2.xml",
+        "transition_count": 0,
+        "timed_advance": false,
+        "click_advance": true
+      },
+      {
+        "part": "ppt/slides/slide3.xml",
+        "transition_count": 2,
+        "timed_advance": false,
+        "click_advance": true
+      },
+      {
+        "part": "ppt/slides/slide4.xml",
+        "transition_count": 2,
+        "timed_advance": false,
+        "click_advance": true
+      },
+      {
+        "part": "ppt/slides/slide5.xml",
+        "transition_count": 0,
+        "timed_advance": false,
+        "click_advance": true
+      },
+      {
+        "part": "ppt/slides/slide6.xml",
+        "transition_count": 0,
+        "timed_advance": false,
+        "click_advance": true
+      },
+      {
+        "part": "ppt/slides/slide7.xml",
+        "transition_count": 0,
+        "timed_advance": false,
+        "click_advance": true
+      },
+      {
+        "part": "ppt/slides/slide8.xml",
+        "transition_count": 0,
+        "timed_advance": false,
+        "click_advance": true
+      },
+      {
+        "part": "ppt/slides/slide9.xml",
+        "transition_count": 0,
+        "timed_advance": false,
+        "click_advance": true
+      }
+    ],
+    "media_parts": [
+      "ppt/media/image1.jpg",
+      "ppt/media/image2.png",
+      "ppt/media/image3.png",
+      "ppt/media/image4.png",
+      "ppt/media/image5.png"
+    ],
+    "scope": "Package XML policy inspection only; does not verify Microsoft PowerPoint runtime interaction."
+  },
+  "runtime_playback": "NOT_TESTED_IN_MICROSOFT_POWERPOINT",
+  "morph_runtime": "NOT_TESTED_IN_MICROSOFT_POWERPOINT",
+  "xml_well_formed": true,
+  "morph_transition_count": 3,
+  "animation_effect_count": 10,
+  "timed_advancement_parts": [],
+  "sha256": "2e9abc96be58a1f161a90a2034c3369d16456011005080cbf480c91fbef3b5b7"
+}

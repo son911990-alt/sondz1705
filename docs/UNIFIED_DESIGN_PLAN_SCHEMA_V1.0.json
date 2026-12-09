@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://slideforge.local/schemas/unified-design-plan-v1.0.json",
+  "title": "SLIDEFORGE Unified Design Plan V1.0",
+  "type": "object",
+  "required": ["schema_version", "plan_type", "project_metadata", "design_brief", "selected_style", "global_design_tokens", "slide_structure", "layout_map", "layout_variations", "motion_map", "validation", "execution", "implementation_scope"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "plan_type": {"const": "SLIDEFORGE Unified Design Plan"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "project_metadata": {"type": "object", "required": ["title", "topic", "slide_count", "aspect_ratio"], "properties": {"title": {"type": "string", "minLength": 1}, "topic": {"type": "string"}, "slide_count": {"type": "integer", "minimum": 1}, "aspect_ratio": {"type": "string"}}, "additionalProperties": true},
+    "design_brief": {"type": "object"},
+    "selected_style": {"type": "object", "required": ["style_id", "name"], "properties": {"style_id": {"type": "string", "pattern": "^SF-[0-9]{2}$"}, "name": {"type": "string"}}, "additionalProperties": true},
+    "global_design_tokens": {"type": "object"},
+    "slide_structure": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["slide_id", "slide_number", "title"], "properties": {"slide_id": {"type": "string"}, "slide_number": {"type": "integer", "minimum": 1}, "title": {"type": "string", "minLength": 1}}, "additionalProperties": true}},
+    "layout_map": {"type": "object", "required": ["slide_layout_map", "repetition_audit"]},
+    "layout_variations": {"type": "array", "items": {"type": "object", "required": ["slide_id", "layout_id", "variation", "fallback_used"]}},
+    "motion_map": {"type": "object", "required": ["verification_level", "runtime_status", "slides"]},
+    "validation": {"type": "object", "required": ["valid", "errors", "warnings", "checks"], "properties": {"valid": {"type": "boolean"}, "errors": {"type": "array", "items": {"type": "string"}}, "warnings": {"type": "array", "items": {"type": "string"}}, "checks": {"type": "object"}}},
+    "execution": {"type": "object", "required": ["status", "stage_log"]},
+    "implementation_scope": {"type": "object", "required": ["pptx_builder", "powerpoint_runtime_verification", "motion_verification_level"]}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,101 @@
+name: SLIDEFORGE Step 5.7 Production Quality
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - ci/step-5-7-production-quality
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install OCR and rendering system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice poppler-utils tesseract-ocr
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install project and test dependencies in clean virtual environment
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install -e '.[test,ocr]'
+      - name: Run regression and real-world ingestion suite
+        run: |
+          set -o pipefail
+          .venv/bin/python -m pytest -q | tee STEP5_7_TEST_LOG.txt
+          grep -Eq '(^|[[:space:]])161 passed([,[:space:]]|$)' STEP5_7_TEST_LOG.txt
+      - name: Build multi-source demo and render final PPTX
+        run: .venv/bin/python STEP5_7_DEMO_BUILD.py | tee STEP5_7_BUILD_LOG.txt
+      - name: Verify acceptance invariants
+        run: |
+          .venv/bin/python - <<'PY'
+          import json, zipfile
+          from pathlib import Path
+          from pptx import Presentation
+          from pptx.enum.shapes import MSO_SHAPE_TYPE
+          out=Path('output/step5_7')
+          v=json.loads((out/'STEP5_7_FINAL_VERIFICATION.json').read_text())
+          p=out/'SLIDEFORGE_STEP5_7_REAL_WORLD_DEMO.pptx'
+          assert v['pptx']['slides'] >= 8
+          assert v['pptx']['native_charts'] >= 1
+          assert v['pptx']['click_only'] is True
+          assert v['pptx']['autoplay_attributes'] == 0
+          assert v['render']['pdf_pages'] == v['render']['png_count'] == v['pptx']['slides']
+          assert zipfile.ZipFile(p).testzip() is None
+          prs=Presentation(p)
+          assert sum(1 for s in prs.slides for sh in s.shapes if sh.shape_type==MSO_SHAPE_TYPE.CHART) >= 1
+          assert (out/'STEP5_7_SOURCE_TRACEABILITY_REPORT.json').is_file()
+          assert (out/'STEP5_7_DATA_INTEGRITY_REPORT.json').is_file()
+          assert (out/'STEP5_7_PERFORMANCE_REPORT.json').is_file()
+          PY
+      - name: Package source archive and evidence
+        if: always()
+        run: |
+          mkdir -p ci-evidence
+          cp STEP5_7_TEST_LOG.txt STEP5_7_BUILD_LOG.txt ci-evidence/ 2>/dev/null || true
+          cp -r output/step5_7 ci-evidence/ 2>/dev/null || true
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, zipfile
+          root=Path('.')
+          files=['pyproject.toml','README.md','README_STEP5_3.md','requirements-test.txt','STEP5_3_BUILD.py','STEP5_4_DEMO_BUILD.py','STEP5_5_DEMO_BUILD.py','STEP5_5_VERIFY.py','STEP5_6_FINALIZE.py','STEP5_6_1_DEMO_BUILD.py','STEP5_7_DEMO_BUILD.py','src','tests','examples','docs','.github','assets','tools','output/sample_design_brief.json','output/unified_design_plan_8_slides.json','output/visual_quality_12_slides_plan.json','output/STEP5_4_DEMO_REPORT.json','output/SLIDEFORGE_STEP5_4_SMART_DESIGN_DEMO.pptx','output/SLIDEFORGE_STEP5_3_VISUAL_MOTION_TRUE_MORPH_DEMO.pptx']
+          with zipfile.ZipFile('SLIDEFORGE_STEP5_7_SOURCE.zip','w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+              for item in files:
+                  p=root/item
+                  if p.is_file(): z.write(p,p.as_posix())
+                  elif p.exists():
+                      for f in p.rglob('*'):
+                          if f.is_file() and '__pycache__' not in f.parts and '.pytest_cache' not in f.parts:
+                              z.write(f,f.as_posix())
+          h=hashlib.sha256(Path('SLIDEFORGE_STEP5_7_SOURCE.zip').read_bytes()).hexdigest()
+          Path('ci-evidence/SOURCE_SHA256.txt').write_text(h+'  SLIDEFORGE_STEP5_7_SOURCE.zip\n')
+          PY
+          cp SLIDEFORGE_STEP5_7_SOURCE.zip ci-evidence/ 2>/dev/null || true
+          (cd ci-evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - name: Verify source archive from a clean extraction
+        if: success()
+        run: |
+          mkdir clean-source
+          unzip -q SLIDEFORGE_STEP5_7_SOURCE.zip -d clean-source
+          cd clean-source
+          PYTHONPATH=src ../.venv/bin/python -m pytest -q | tee ../ci-evidence/STEP5_7_FRESH_ARCHIVE_TEST_LOG.txt
+          grep -Eq '(^|[[:space:]])161 passed([,[:space:]]|$)' ../ci-evidence/STEP5_7_FRESH_ARCHIVE_TEST_LOG.txt
+      - name: Upload complete evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: slideforge-step5-7-evidence
+          path: ci-evidence/
+          if-no-files-found: warn
+          retention-days: 30

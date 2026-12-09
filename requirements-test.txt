@@ -1,0 +1,2 @@
+# Installs the project runtime dependencies and every test-only dependency.
+-e .[test]

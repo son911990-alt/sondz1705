@@ -1,0 +1,547 @@
+{
+  "schema_version": "1.0",
+  "engine": "SLIDEFORGE DDE Engine",
+  "generated_at": "2026-12-07T15:39:46.630463+00:00",
+  "project": {
+    "project_title": "Hệ thống quản lý tri thức số",
+    "topic": "Kiến trúc hệ thống quản lý tri thức số",
+    "purpose": "Giải thích kiến trúc và quy trình vận hành",
+    "audience": "Học sinh và người mới tìm hiểu công nghệ",
+    "delivery_context": "16:9 classroom presentation",
+    "language": "vi-VN",
+    "aspect_ratio": "16:9"
+  },
+  "design_decision": {
+    "scoring_formula": "sum((criterion_score / 5) * criterion_weight * 5)",
+    "weights": {
+      "topic_fit": 0.3,
+      "purpose_fit": 0.25,
+      "audience_fit": 0.2,
+      "content_shape_fit": 0.15,
+      "delivery_brand_fit": 0.1
+    },
+    "all_style_scores": [
+      {
+        "style_id": "SF-02",
+        "name": "Academic Cards",
+        "score_0_to_5": 4.92,
+        "criteria": {
+          "topic_fit": {
+            "label": "Topic fit",
+            "score_0_to_5": 5.0,
+            "weight": 0.3,
+            "weighted_contribution": 1.5,
+            "rationale": "Upstream assessment supplied 5/5; no criterion-specific rationale was provided."
+          },
+          "purpose_fit": {
+            "label": "Purpose fit",
+            "score_0_to_5": 5.0,
+            "weight": 0.25,
+            "weighted_contribution": 1.25,
+            "rationale": "Upstream assessment supplied 5/5; no criterion-specific rationale was provided."
+          },
+          "audience_fit": {
+            "label": "Audience fit",
+            "score_0_to_5": 5.0,
+            "weight": 0.2,
+            "weighted_contribution": 1.0,
+            "rationale": "Upstream assessment supplied 5/5; no criterion-specific rationale was provided."
+          },
+          "content_shape_fit": {
+            "label": "Content-shape fit",
+            "score_0_to_5": 4.8,
+            "weight": 0.15,
+            "weighted_contribution": 0.72,
+            "rationale": "Upstream assessment supplied 4.8/5; no criterion-specific rationale was provided."
+          },
+          "delivery_brand_fit": {
+            "label": "Delivery/brand fit",
+            "score_0_to_5": 4.5,
+            "weight": 0.1,
+            "weighted_contribution": 0.45,
+            "rationale": "Upstream assessment supplied 4.5/5; no criterion-specific rationale was provided."
+          }
+        },
+        "selection_notes": null
+      },
+      {
+        "style_id": "SF-01",
+        "name": "Minimal Product Story",
+        "score_0_to_5": 3.7,
+        "criteria": {
+          "topic_fit": {
+            "label": "Topic fit",
+            "score_0_to_5": 3.7,
+            "weight": 0.3,
+            "weighted_contribution": 1.11,
+            "rationale": "Upstream assessment supplied 3.7/5; no criterion-specific rationale was provided."
+          },
+          "purpose_fit": {
+            "label": "Purpose fit",
+            "score_0_to_5": 3.7,
+            "weight": 0.25,
+            "weighted_contribution": 0.925,
+            "rationale": "Upstream assessment supplied 3.7/5; no criterion-specific rationale was provided."
+          },
+          "audience_fit": {
+            "label": "Audience fit",
+            "score_0_to_5": 3.7,
+            "weight": 0.2,
+            "weighted_contribution": 0.74,
+            "rationale": "Upstream assessment supplied 3.7/5; no criterion-specific rationale was provided."
+          },
+          "content_shape_fit": {
+            "label": "Content-shape fit",
+            "score_0_to_5": 3.7,
+            "weight": 0.15,
+            "weighted_contribution": 0.555,
+            "rationale": "Upstream assessment supplied 3.7/5; no criterion-specific rationale was provided."
+          },
+          "delivery_brand_fit": {
+            "label": "Delivery/brand fit",
+            "score_0_to_5": 3.7,
+            "weight": 0.1,
+            "weighted_contribution": 0.37,
+            "rationale": "Upstream assessment supplied 3.7/5; no criterion-specific rationale was provided."
+          }
+        },
+        "selection_notes": null
+      },
+      {
+        "style_id": "SF-10",
+        "name": "Educational Motion",
+        "score_0_to_5": 3.5,
+        "criteria": {
+          "topic_fit": {
+            "label": "Topic fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.3,
+            "weighted_contribution": 1.05,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "purpose_fit": {
+            "label": "Purpose fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.25,
+            "weighted_contribution": 0.875,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "audience_fit": {
+            "label": "Audience fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.2,
+            "weighted_contribution": 0.7,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "content_shape_fit": {
+            "label": "Content-shape fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.15,
+            "weighted_contribution": 0.525,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "delivery_brand_fit": {
+            "label": "Delivery/brand fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.1,
+            "weighted_contribution": 0.35,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          }
+        },
+        "selection_notes": null
+      },
+      {
+        "style_id": "SF-04",
+        "name": "Aqua Morph Narrative",
+        "score_0_to_5": 3.5,
+        "criteria": {
+          "topic_fit": {
+            "label": "Topic fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.3,
+            "weighted_contribution": 1.05,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "purpose_fit": {
+            "label": "Purpose fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.25,
+            "weighted_contribution": 0.875,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "audience_fit": {
+            "label": "Audience fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.2,
+            "weighted_contribution": 0.7,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "content_shape_fit": {
+            "label": "Content-shape fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.15,
+            "weighted_contribution": 0.525,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "delivery_brand_fit": {
+            "label": "Delivery/brand fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.1,
+            "weighted_contribution": 0.35,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          }
+        },
+        "selection_notes": null
+      },
+      {
+        "style_id": "SF-05",
+        "name": "Editorial / Historical",
+        "score_0_to_5": 3.5,
+        "criteria": {
+          "topic_fit": {
+            "label": "Topic fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.3,
+            "weighted_contribution": 1.05,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "purpose_fit": {
+            "label": "Purpose fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.25,
+            "weighted_contribution": 0.875,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "audience_fit": {
+            "label": "Audience fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.2,
+            "weighted_contribution": 0.7,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "content_shape_fit": {
+            "label": "Content-shape fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.15,
+            "weighted_contribution": 0.525,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "delivery_brand_fit": {
+            "label": "Delivery/brand fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.1,
+            "weighted_contribution": 0.35,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          }
+        },
+        "selection_notes": null
+      },
+      {
+        "style_id": "SF-08",
+        "name": "Stage Outro",
+        "score_0_to_5": 3.5,
+        "criteria": {
+          "topic_fit": {
+            "label": "Topic fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.3,
+            "weighted_contribution": 1.05,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "purpose_fit": {
+            "label": "Purpose fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.25,
+            "weighted_contribution": 0.875,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "audience_fit": {
+            "label": "Audience fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.2,
+            "weighted_contribution": 0.7,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "content_shape_fit": {
+            "label": "Content-shape fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.15,
+            "weighted_contribution": 0.525,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "delivery_brand_fit": {
+            "label": "Delivery/brand fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.1,
+            "weighted_contribution": 0.35,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          }
+        },
+        "selection_notes": null
+      },
+      {
+        "style_id": "SF-03",
+        "name": "Cinematic Nature",
+        "score_0_to_5": 3.5,
+        "criteria": {
+          "topic_fit": {
+            "label": "Topic fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.3,
+            "weighted_contribution": 1.05,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "purpose_fit": {
+            "label": "Purpose fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.25,
+            "weighted_contribution": 0.875,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "audience_fit": {
+            "label": "Audience fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.2,
+            "weighted_contribution": 0.7,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "content_shape_fit": {
+            "label": "Content-shape fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.15,
+            "weighted_contribution": 0.525,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "delivery_brand_fit": {
+            "label": "Delivery/brand fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.1,
+            "weighted_contribution": 0.35,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          }
+        },
+        "selection_notes": null
+      },
+      {
+        "style_id": "SF-06",
+        "name": "Sepia Mystery",
+        "score_0_to_5": 3.5,
+        "criteria": {
+          "topic_fit": {
+            "label": "Topic fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.3,
+            "weighted_contribution": 1.05,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "purpose_fit": {
+            "label": "Purpose fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.25,
+            "weighted_contribution": 0.875,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "audience_fit": {
+            "label": "Audience fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.2,
+            "weighted_contribution": 0.7,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "content_shape_fit": {
+            "label": "Content-shape fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.15,
+            "weighted_contribution": 0.525,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "delivery_brand_fit": {
+            "label": "Delivery/brand fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.1,
+            "weighted_contribution": 0.35,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          }
+        },
+        "selection_notes": null
+      },
+      {
+        "style_id": "SF-07",
+        "name": "Pastel Playful",
+        "score_0_to_5": 3.5,
+        "criteria": {
+          "topic_fit": {
+            "label": "Topic fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.3,
+            "weighted_contribution": 1.05,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "purpose_fit": {
+            "label": "Purpose fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.25,
+            "weighted_contribution": 0.875,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "audience_fit": {
+            "label": "Audience fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.2,
+            "weighted_contribution": 0.7,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "content_shape_fit": {
+            "label": "Content-shape fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.15,
+            "weighted_contribution": 0.525,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "delivery_brand_fit": {
+            "label": "Delivery/brand fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.1,
+            "weighted_contribution": 0.35,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          }
+        },
+        "selection_notes": null
+      },
+      {
+        "style_id": "SF-09",
+        "name": "Warm Memory",
+        "score_0_to_5": 3.5,
+        "criteria": {
+          "topic_fit": {
+            "label": "Topic fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.3,
+            "weighted_contribution": 1.05,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "purpose_fit": {
+            "label": "Purpose fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.25,
+            "weighted_contribution": 0.875,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "audience_fit": {
+            "label": "Audience fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.2,
+            "weighted_contribution": 0.7,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "content_shape_fit": {
+            "label": "Content-shape fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.15,
+            "weighted_contribution": 0.525,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          },
+          "delivery_brand_fit": {
+            "label": "Delivery/brand fit",
+            "score_0_to_5": 3.5,
+            "weight": 0.1,
+            "weighted_contribution": 0.35,
+            "rationale": "Upstream assessment supplied 3.5/5; no criterion-specific rationale was provided."
+          }
+        },
+        "selection_notes": null
+      }
+    ],
+    "primary_style": {
+      "style_id": "SF-02",
+      "name": "Academic Cards",
+      "selection_source": "dde_score",
+      "score_0_to_5": 4.92,
+      "selection_rationale": "Highest weighted score among the ten registered styles."
+    },
+    "secondary_style": null,
+    "confidence": "high",
+    "missing_fields": []
+  },
+  "design_tokens": {
+    "palette": {
+      "primary": [
+        "#0D1E39",
+        "#2264AA"
+      ],
+      "secondary": [
+        "#F4F7FB",
+        "#FFFFFF"
+      ],
+      "accent": [
+        "#F5B841"
+      ]
+    },
+    "font_pair": {
+      "title": [
+        "Aptos Display",
+        "Montserrat SemiBold"
+      ],
+      "body": [
+        "Aptos",
+        "Be Vietnam Pro"
+      ]
+    },
+    "spacing": "4 / 8 / 12 / 16 / 24 / 32 / 48 pt",
+    "canvas": "16:9",
+    "safe_area": "5–7% each edge",
+    "grid": "12 logical columns; 2–3% gutter",
+    "typography_reference": {
+      "display": "34–52 pt",
+      "slide_title": "26–34 pt",
+      "section_title": "17–23 pt",
+      "body": "16–21 pt",
+      "caption": "10–13 pt",
+      "data_label": "12–16 pt"
+    }
+  },
+  "style_guidance": {
+    "use_cases": [
+      "lesson",
+      "concept",
+      "economics",
+      "law",
+      "report",
+      "classification",
+      "roles"
+    ],
+    "content_affinity": [
+      "definition",
+      "classification",
+      "pros and cons",
+      "roles",
+      "statistics",
+      "academic"
+    ],
+    "anti_patterns": [
+      "long paragraphs inside cards",
+      "too many cards on one slide"
+    ],
+    "motion_policy": "Fade by default; Morph when cards/charts expand from overview to detail; Push only for linear chapter change."
+  },
+  "narrative_plan": [],
+  "slide_plan": [],
+  "image_direction": "Not specified; choose only assets with a clear explanatory, evidential, contextual or narrative role.",
+  "motion_policy": {
+    "requested_profile": "M2 Narrative",
+    "style_guidance": "Fade by default; Morph when cards/charts expand from overview to detail; Push only for linear chapter change.",
+    "verification_default": "V0 – Concept only until implementation evidence exists."
+  },
+  "brand_constraints": {},
+  "assumptions": [],
+  "risk_flags": [],
+  "implementation_status": {
+    "dde_scoring": "implemented",
+    "style_registry": "implemented",
+    "layout_registry": "implemented_v1.0",
+    "layout_selection_engine": "implemented_v1.0",
+    "layout_variation_engine": "implemented_v1.0",
+    "motion_planner": "not_implemented_in_phase_02_6_step_1",
+    "pptx_runtime_verification": "not_performed"
+  }
+}
