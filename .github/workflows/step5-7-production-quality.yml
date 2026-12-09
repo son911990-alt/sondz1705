@@ -169,10 +169,14 @@ jobs:
           (root/'STEP5_7_CI_EXECUTION_REPORT.json').write_text(json.dumps(report,indent=2)+'\n')
           verification_path=out/'STEP5_7_FINAL_VERIFICATION.json'
           verification=json.loads(verification_path.read_text()) if verification_path.is_file() else {}
-          verification.update({'status':status,'acceptance_status':report['acceptance_status'],
+          test_report=verification.setdefault('tests',{})
+          test_report.update({'github_actions_status':'success' if passed else 'failed_or_blocked',
+                              'ci_test_counts':counts})
+          verification.update({'step':'5.7.2','status':status,'acceptance_status':report['acceptance_status'],
                                'github_actions_status':'success' if passed else 'failed_or_blocked',
                                'github_actions':report['github_actions'],
                                'ci_test_counts':counts,
+                               'reasons':[] if passed else ['One or more required CI outcomes failed; see step_outcomes in STEP5_7_CI_EXECUTION_REPORT.json.'],
                                'runtime':{'powerpoint_desktop':'NOT_TESTED_IN_UBUNTU_CI'}})
           verification_path.write_text(json.dumps(verification,indent=2)+'\n')
           files=sorted(p for p in root.rglob('*') if p.is_file() and p.name!='SHA256SUMS.txt')
