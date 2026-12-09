@@ -18,6 +18,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Install OCR and rendering system dependencies
+        id: system_deps
         run: |
           sudo apt-get update
           sudo apt-get install -y libreoffice poppler-utils tesseract-ocr
@@ -26,11 +27,13 @@ jobs:
         with:
           python-version: '3.13'
       - name: Install project and test dependencies in clean virtual environment
+        id: install_deps
         run: |
           python -m venv .venv
           .venv/bin/python -m pip install --upgrade pip
           .venv/bin/python -m pip install -e '.[test,ocr]'
       - name: Run regression and real-world ingestion suite
+        id: regression_tests
         run: |
           set -o pipefail
           .venv/bin/python -m pytest -q | tee STEP5_7_TEST_LOG.txt
@@ -43,8 +46,10 @@ jobs:
           assert not re.search(r'(?m)\b\d+ failed\b',log), 'Pytest reported failures'
           PY
       - name: Build multi-source demo and render final PPTX
+        id: demo_build
         run: .venv/bin/python STEP5_7_DEMO_BUILD.py | tee STEP5_7_BUILD_LOG.txt
       - name: Verify acceptance invariants
+        id: acceptance
         run: |
           .venv/bin/python - <<'PY'
           import json, zipfile
@@ -74,6 +79,7 @@ jobs:
           assert not any(w.get('code') in {'TITLE_OVER_IMAGE_WITHOUT_BACKPLATE','SOURCE_TRACE_FONT_TOO_SMALL'} for w in visual['warnings'])
           PY
       - name: Package source archive and evidence
+        id: package_evidence
         if: always()
         run: |
           mkdir -p ci-evidence
@@ -98,6 +104,7 @@ jobs:
           cp SLIDEFORGE_STEP5_7_SOURCE.zip ci-evidence/ 2>/dev/null || true
           (cd ci-evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
       - name: Verify source archive from a clean extraction
+        id: fresh_extraction
         if: success()
         run: |
           mkdir clean-source
@@ -111,6 +118,70 @@ jobs:
           match=re.search(r'(?m)(\d+) passed(?:,|\s|$)',log)
           assert match and int(match.group(1)) >= 161, f'Expected at least 161 passing tests; got {match.group(1) if match else "no summary"}'
           assert not re.search(r'(?m)\b\d+ failed\b',log), 'Pytest reported failures in clean extraction'
+          PY
+      - name: Finalize CI status and checksum manifest
+        if: always()
+        env:
+          SYSTEM_DEPS: ${{ steps.system_deps.outcome }}
+          DEPENDENCY_INSTALL: ${{ steps.install_deps.outcome }}
+          REGRESSION_TESTS: ${{ steps.regression_tests.outcome }}
+          DEMO_BUILD: ${{ steps.demo_build.outcome }}
+          ACCEPTANCE_CHECKS: ${{ steps.acceptance.outcome }}
+          EVIDENCE_PACKAGE: ${{ steps.package_evidence.outcome }}
+          CLEAN_EXTRACTION: ${{ steps.fresh_extraction.outcome }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, re, sys
+          from pathlib import Path
+          root=Path('ci-evidence'); root.mkdir(exist_ok=True)
+          out=root/'step5_7'; out.mkdir(exist_ok=True)
+          statuses={
+              'system_dependencies':os.getenv('SYSTEM_DEPS','unknown'),
+              'clean_dependency_install':os.getenv('DEPENDENCY_INSTALL','unknown'),
+              'regression_tests':os.getenv('REGRESSION_TESTS','unknown'),
+              'demo_build_pdf_png_render':os.getenv('DEMO_BUILD','unknown'),
+              'acceptance_checks':os.getenv('ACCEPTANCE_CHECKS','unknown'),
+              'evidence_package':os.getenv('EVIDENCE_PACKAGE','unknown'),
+              'clean_source_extraction_tests':os.getenv('CLEAN_EXTRACTION','unknown'),
+          }
+          def test_count(name):
+              p=root/name
+              m=re.search(r'(?m)(\d+) passed(?:,|\s|$)',p.read_text() if p.is_file() else '')
+              return int(m.group(1)) if m else None
+          counts={'working_tree':test_count('STEP5_7_TEST_LOG.txt'),
+                  'clean_archive':test_count('STEP5_7_FRESH_ARCHIVE_TEST_LOG.txt')}
+          passed=all(v=='success' for v in statuses.values()) and all(v and v>=161 for v in counts.values())
+          status='CI_PASS' if passed else 'CI_FAILED_OR_BLOCKED'
+          report={
+              'workflow':'SLIDEFORGE Step 5.7 Production Quality',
+              'step':'5.7.2',
+              'status':status,
+              'acceptance_status':'ACCEPTED_CI' if passed else 'BLOCKED',
+              'github_actions':{'run_id':os.getenv('GITHUB_RUN_ID'),
+                                'commit':os.getenv('GITHUB_SHA'),
+                                'url':f"https://github.com/{os.getenv('GITHUB_REPOSITORY')}/actions/runs/{os.getenv('GITHUB_RUN_ID')}"},
+              'step_outcomes':statuses,
+              'test_counts':counts,
+              'python':sys.version,
+              'powerpoint_desktop_runtime':'NOT_TESTED_IN_UBUNTU_CI',
+          }
+          (root/'STEP5_7_CI_EXECUTION_REPORT.json').write_text(json.dumps(report,indent=2)+'\n')
+          verification_path=out/'STEP5_7_FINAL_VERIFICATION.json'
+          verification=json.loads(verification_path.read_text()) if verification_path.is_file() else {}
+          verification.update({'status':status,'acceptance_status':report['acceptance_status'],
+                               'github_actions_status':'success' if passed else 'failed_or_blocked',
+                               'github_actions':report['github_actions'],
+                               'ci_test_counts':counts,
+                               'runtime':{'powerpoint_desktop':'NOT_TESTED_IN_UBUNTU_CI'}})
+          verification_path.write_text(json.dumps(verification,indent=2)+'\n')
+          files=sorted(p for p in root.rglob('*') if p.is_file() and p.name!='SHA256SUMS.txt')
+          manifest=''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(root).as_posix()}\n' for p in files)
+          (root/'SHA256SUMS.txt').write_text(manifest)
+          if not passed:
+              print(json.dumps(report,indent=2))
+              raise SystemExit('CI report finalized as blocked/failed; inspect step outcomes.')
+          print(json.dumps(report,indent=2))
           PY
       - name: Upload complete evidence
         if: always()
