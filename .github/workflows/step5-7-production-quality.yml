@@ -22,16 +22,21 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libreoffice poppler-utils tesseract-ocr
+          command -v soffice
+          command -v pdftoppm
+          command -v tesseract
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
           python-version: '3.13'
+      - name: Verify Python runtime
+        run: python -c "import sys; assert sys.version_info[:2] == (3, 13), sys.version; print(sys.version)"
       - name: Install project and test dependencies in clean virtual environment
         id: install_deps
         run: |
           python -m venv .venv
           .venv/bin/python -m pip install --upgrade pip
-          .venv/bin/python -m pip install -e '.[test,ocr]'
+          .venv/bin/python -m pip install -e '.[test,ocr,api]'
       - name: Run regression and real-world ingestion suite
         id: regression_tests
         run: |
@@ -45,6 +50,19 @@ jobs:
           assert match and int(match.group(1)) >= 161, f'Expected at least 161 passing tests; got {match.group(1) if match else "no summary"}'
           assert not re.search(r'(?m)\b\d+ failed\b',log), 'Pytest reported failures'
           PY
+      - name: Run authenticated DOCX to PPTX PDF PNG API E2E
+        id: api_e2e
+        env:
+          SLIDEFORGE_API_E2E_ARTIFACT_DIR: output/step6_api_e2e
+        run: |
+          mkdir -p output/step6_api_e2e
+          set -o pipefail
+          .venv/bin/python -m pytest tests/test_api.py::test_document_to_pptx_pdf_png_and_secure_download -q | tee STEP6_API_E2E_LOG.txt
+          test -s output/step6_api_e2e/presentation.pptx
+          test -s output/step6_api_e2e/presentation.pdf
+          test -s output/step6_api_e2e/preview.zip
+          test -s output/step6_api_e2e/contact-sheet.png
+          test -s output/step6_api_e2e/SHA256SUMS.txt
       - name: Build multi-source demo and render final PPTX
         id: demo_build
         run: .venv/bin/python STEP5_7_DEMO_BUILD.py | tee STEP5_7_BUILD_LOG.txt
@@ -84,7 +102,9 @@ jobs:
         run: |
           mkdir -p ci-evidence
           cp STEP5_7_TEST_LOG.txt STEP5_7_BUILD_LOG.txt ci-evidence/ 2>/dev/null || true
+          cp STEP6_API_E2E_LOG.txt ci-evidence/ 2>/dev/null || true
           cp -r output/step5_7 ci-evidence/ 2>/dev/null || true
+          cp -r output/step6_api_e2e ci-evidence/ 2>/dev/null || true
           python - <<'PY'
           from pathlib import Path
           import hashlib, zipfile
@@ -119,6 +139,14 @@ jobs:
           assert match and int(match.group(1)) >= 161, f'Expected at least 161 passing tests; got {match.group(1) if match else "no summary"}'
           assert not re.search(r'(?m)\b\d+ failed\b',log), 'Pytest reported failures in clean extraction'
           PY
+      - name: Validate deployment image build
+        id: docker_image
+        run: docker build --tag slideforge-api:ci .
+      - name: Validate Compose configuration
+        id: compose_config
+        run: |
+          export SLIDEFORGE_API_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+          docker compose config --quiet
       - name: Finalize CI status and checksum manifest
         if: always()
         env:
@@ -129,6 +157,9 @@ jobs:
           ACCEPTANCE_CHECKS: ${{ steps.acceptance.outcome }}
           EVIDENCE_PACKAGE: ${{ steps.package_evidence.outcome }}
           CLEAN_EXTRACTION: ${{ steps.fresh_extraction.outcome }}
+          API_E2E: ${{ steps.api_e2e.outcome }}
+          DOCKER_IMAGE: ${{ steps.docker_image.outcome }}
+          COMPOSE_CONFIG: ${{ steps.compose_config.outcome }}
         shell: bash
         run: |
           python - <<'PY'
@@ -144,14 +175,18 @@ jobs:
               'acceptance_checks':os.getenv('ACCEPTANCE_CHECKS','unknown'),
               'evidence_package':os.getenv('EVIDENCE_PACKAGE','unknown'),
               'clean_source_extraction_tests':os.getenv('CLEAN_EXTRACTION','unknown'),
+              'api_docx_pptx_pdf_png_authenticated_download_e2e':os.getenv('API_E2E','unknown'),
+              'docker_image_build':os.getenv('DOCKER_IMAGE','unknown'),
+              'compose_configuration':os.getenv('COMPOSE_CONFIG','unknown'),
           }
           def test_count(name):
               p=root/name
               m=re.search(r'(?m)(\d+) passed(?:,|\s|$)',p.read_text() if p.is_file() else '')
               return int(m.group(1)) if m else None
           counts={'working_tree':test_count('STEP5_7_TEST_LOG.txt'),
-                  'clean_archive':test_count('STEP5_7_FRESH_ARCHIVE_TEST_LOG.txt')}
-          passed=all(v=='success' for v in statuses.values()) and all(v and v>=161 for v in counts.values())
+                  'clean_archive':test_count('STEP5_7_FRESH_ARCHIVE_TEST_LOG.txt'),
+                  'api_e2e':test_count('STEP6_API_E2E_LOG.txt')}
+          passed=all(v=='success' for v in statuses.values()) and counts['working_tree'] and counts['working_tree']>=161 and counts['clean_archive'] and counts['clean_archive']>=161 and counts['api_e2e']==1
           status='CI_PASS' if passed else 'CI_FAILED_OR_BLOCKED'
           report={
               'workflow':'SLIDEFORGE Step 5.7 Production Quality',
@@ -163,6 +198,7 @@ jobs:
                                 'url':f"https://github.com/{os.getenv('GITHUB_REPOSITORY')}/actions/runs/{os.getenv('GITHUB_RUN_ID')}"},
               'step_outcomes':statuses,
               'test_counts':counts,
+              'api_e2e_artifacts':'ci-evidence/step6_api_e2e' if counts['api_e2e']==1 else None,
               'python':sys.version,
               'powerpoint_desktop_runtime':'NOT_TESTED_IN_UBUNTU_CI',
           }

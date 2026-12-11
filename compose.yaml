@@ -1,0 +1,36 @@
+services:
+  slideforge-api:
+    build: .
+    image: slideforge-api:step6
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+    mem_limit: 2g
+    environment:
+      SLIDEFORGE_API_TOKEN: ${SLIDEFORGE_API_TOKEN:?Set SLIDEFORGE_API_TOKEN in the deployment environment}
+      SLIDEFORGE_HOST: 0.0.0.0
+      SLIDEFORGE_PORT: 8000
+      SLIDEFORGE_DATA_DIR: /var/lib/slideforge/data
+    volumes:
+      - slideforge-data:/var/lib/slideforge/data
+    tmpfs:
+      - /tmp:size=768m,mode=1777
+    ports:
+      - 127.0.0.1:8000:8000
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)
+      interval: 30s
+      timeout: 4s
+      start_period: 30s
+      retries: 3
+
+volumes:
+  slideforge-data:

@@ -1,0 +1,13 @@
+.git
+.github
+.pytest_cache
+.venv
+__pycache__
+*.py[cod]
+evidence
+output
+tests
+examples
+assets
+slideforge-data
+*.egg-info
