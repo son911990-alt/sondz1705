@@ -131,7 +131,7 @@ def test_api_rejects_unsupported_extension(api_environment):
         assert "Unsupported file extension" in status["error"]
 
 
-@pytest.mark.skipif(shutil.which("soffice"), reason="LibreOffice is present; run the real render E2E instead")
+@pytest.mark.skipif(bool(shutil.which("soffice")), reason="LibreOffice is present; run the real render E2E instead")
 def test_real_ingestion_and_pptx_generation_reports_missing_pdf_renderer(tmp_path, monkeypatch, api_environment):
     from pptx import Presentation
 
